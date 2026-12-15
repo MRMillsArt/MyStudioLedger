@@ -30,15 +30,15 @@ A free, simple program for artists to keep track of their paintings, sales, expe
 
 ### Step 1: Download the file
 
-1. On this GitHub page, click the file named **`mystudioledger.html`** (or `index.html`) in the list of files.
+1. On this GitHub page, click the file named `index.html` in the list of files.
 2. Look for the **download button** (a small arrow pointing down, usually near the top right of the file view) and click it. If you see **"Download raw file"**, choose that.
 3. Your browser saves the file in your **Downloads** folder.
 
 > Tip: if you see a lot of code on the screen instead of a download, don't copy it. Use the download button instead.
 
-### Step 2: Rename the file (only if needed)
+### Step 2: Rename the file
 
-If the file is called `index.html`, rename it so it's easy to find:
+The file is called `index.html`, rename it so it's easy to find:
 
 1. Open your **Downloads** folder.
 2. Right-click the file and choose **Rename** (on a Mac: right-click, then **Rename**).
