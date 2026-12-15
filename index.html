@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Studio Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Palette taken from "Fence Walker": cloud white + lavender shadow, storm & mountain blue,
+     golden shirt, olive grass, chestnut horse. */
+  :root{
+    color-scheme: light dark;
+    --sky:#dfe3ef; --bg:#f1eee9; --card:#fcfbf8; --ink:#27283a; --muted:#666982; --line:#dcd8e0;
+    --accent:#3d5e95; --accent2:#2f4b7a; --on-accent:#ffffff; --title:#8c4a20; --gold:#dba52e; --pop:#c85a1c;
+    --ok:#5b7a2a; --sold:#a3472a;
+    --banner-bg:#f6e3a6; --banner-ink:#4a3809; --banner-line:#dfc474;
+    --bar:#3d5e95; --on-bar:#ffffff;
+    --shadow:0 1px 2px rgba(35,45,90,.07), 0 4px 14px rgba(35,45,90,.05);
+    --accent-soft:color-mix(in srgb, var(--accent) 11%, var(--card));
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sky:#2b3350; --bg:#1c1f2d; --card:#272a3b; --ink:#f0ece6; --muted:#a6a8c0; --line:#3d4259;
+      --accent:#e3a92c; --accent2:#f0bd55; --on-accent:#241d0c; --title:#e8b04a; --gold:#e3a92c; --pop:#f2a03a;
+      --ok:#a9c264; --sold:#ec9068;
+      --banner-bg:#3d3516; --banner-ink:#f3e3b0; --banner-line:#5f5122;
+      --bar:#2b3350; --on-bar:#f0ece6;
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+    }
+  }
+  a{color:var(--accent)}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,var(--sky) 0,var(--bg) 420px) no-repeat,var(--bg);color:var(--ink);font:15px/1.5 Epilogue,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  /* ---- app shell: solid top bar, icon sidebar, white cards on a pale page ---- */
+  .topbar{display:flex;align-items:center;gap:16px;height:64px;padding:0 24px;background:var(--bar);color:var(--on-bar);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
+  .brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+  .brand svg{width:30px;height:30px;flex:none}
+  h1{font:500 26px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;margin:0;color:var(--on-bar);white-space:nowrap}
+  #yearpick select{width:auto;background:rgba(255,255,255,.14);color:var(--on-bar);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px}
+  #yearpick select option{color:var(--ink);background:var(--card)}
+  .shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;max-width:1500px;margin:0 auto;padding:16px 20px 28px;align-items:start}
+  .side{position:sticky;top:80px;display:flex;flex-direction:column;min-height:calc(100vh - 112px);padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  #nav{display:flex;flex-direction:column;gap:2px}
+  #nav button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;background:none;border:0;border-radius:8px;color:var(--muted);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+  #nav button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #nav button:hover{background:var(--bg);color:var(--ink)}
+  #nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  #nav .nb{margin-left:auto}
+  .sidefoot{margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--line)}
+  #filestatus{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:var(--muted)}
+  #filestatus::before{content:"";flex:none;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--muted)}
+  #filestatus.ok{color:var(--ok)} #filestatus.ok::before{background:var(--ok)}
+  #filestatus.warn{color:var(--sold)} #filestatus.warn::before{background:var(--sold)}
+  .content{min-width:0}
+  #banner:not(:empty){margin-bottom:16px}
+  main{padding:4px 0 0}
+  .card,.stat,.settings,.tablewrap table{box-shadow:var(--shadow)}
+
+  /* ---- Home dashboard ---- */
+  .home{display:grid;gap:16px}
+  .hrow1{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+  .hrow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.8fr);gap:16px}
+  .panel{min-width:0;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 14px;font:500 21px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+  .greet{text-align:center}
+  .greet h3{font-size:26px;margin-bottom:12px}
+  .avatar{display:block;width:68px;height:68px;margin:0 auto 6px;border-radius:50%;object-fit:cover;background:var(--sky);box-shadow:0 0 0 3px var(--card), 0 0 0 4px var(--line)}
+  .avatarph{display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .avatarph svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .avatar-cap{margin-bottom:20px;font-size:12px;color:var(--muted)}
+  .agenda{text-align:left}
+  .agenda h4{margin:0 0 6px;font-size:15px}
+  .arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .arow:last-of-type{border-bottom:0}
+  .arow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+  .qas{display:grid;grid-template-rows:repeat(3,1fr);gap:16px}
+  .qa{display:flex;align-items:center;gap:22px;width:100%;min-height:96px;padding:0 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);color:var(--ink);font:600 19px Epilogue,system-ui,sans-serif;text-align:left;cursor:pointer}
+  .qa:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent), var(--shadow)}
+  .qa svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .cal-top h3{margin:0}
+  .cal-top .mo{color:var(--accent);font-size:13px;font-weight:600}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+  .cal .dow{padding:6px 0;color:var(--muted);font-weight:600}
+  .cal .d{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 auto;border-radius:50%}
+  .cal .d.today{background:var(--accent);color:var(--on-accent);font-weight:700}
+  .cal .d.tax{box-shadow:inset 0 0 0 2px var(--gold)}
+  .cal .d.sale::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--pop)}
+  .cal .d.today.sale::after{background:var(--on-accent)}
+  .cal-nav{display:flex;justify-content:space-between;margin-top:6px}
+  .cal-nav button{padding:0 8px;background:none;border:0;color:var(--accent);font-size:24px;line-height:1;cursor:pointer}
+  .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}
+  .cal-legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;vertical-align:-1px}
+  .srow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .srow:last-child{border-bottom:0}
+  .srow .av{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--sky);color:var(--accent);font-weight:700}
+  .srow .tx{min-width:0;font-size:14px;line-height:1.35}
+  .srow .tx b{color:var(--accent)}
+  .ins{display:grid;gap:20px}
+  .ins .item{display:flex;flex-direction:column;gap:2px}
+  .ins .lab{font-size:14px;line-height:1.3}
+  .ins .big{font:500 38px/1.05 Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;color:var(--accent)}
+  @media (max-width:1180px){ .hrow2{grid-template-columns:1fr 1fr} .hrow2 > :first-child{grid-column:1/-1} }
+  @media (max-width:900px){ .hrow1,.hrow2{grid-template-columns:1fr} .qas{grid-template-rows:none} }
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;gap:12px;padding:12px}
+    .topbar{padding:0 14px} h1{font-size:20px}
+    .side{position:static;flex-direction:row;align-items:center;gap:8px;min-height:0;padding:8px;overflow-x:auto}
+    #nav{flex-direction:row;gap:4px}
+    #nav button{width:auto;gap:8px;padding:9px 12px;font-size:14px;white-space:nowrap}
+    #nav button svg{width:18px;height:18px}
+    .sidefoot{flex:none;margin:0 0 0 auto;padding:0 8px 0 12px;border-top:0;border-left:1px solid var(--line)}
+    #filestatus{white-space:nowrap}
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  .btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+  .btn:hover{background:var(--accent2)}
+  .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--bg)}
+  .btn.small{padding:5px 10px;font-size:13px}
+  .btn.danger{background:none;border:1px solid var(--line);color:var(--sold)}
+  input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+  textarea{min-height:80px;resize:vertical}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 3px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .bar input[type=search]{max-width:260px}
+  .bar select{width:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .thumb{aspect-ratio:4/3;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .card .body{padding:12px 14px;flex:1}
+  .card h3{margin:0 0 4px;font:500 19px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em}
+  .meta{color:var(--muted);font-size:13px}
+  .price{font-weight:600;margin-top:6px}
+  .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid currentColor}
+  .badge.available{color:var(--ok)} .badge.sold{color:var(--sold)}
+  .actions{display:flex;gap:6px;padding:0 14px 12px;flex-wrap:wrap}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tfoot td{font-weight:600;background:var(--bg)}
+  .tablewrap{overflow-x:auto;margin-bottom:24px}
+  h2{font:500 21px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;margin:24px 0 10px;color:var(--pop)}
+  .stat .v{color:var(--accent2)}
+  @media (prefers-color-scheme: dark){ .stat .v{color:var(--accent)} }
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .stat .v{font:500 24px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;margin-top:2px}
+  dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,94vw);max-height:92vh}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
+  dialog h2{margin-top:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 90px;gap:12px}
+  .dlgactions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+  .preview{max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;display:block}
+  .note{color:var(--muted);font-size:13px}
+  .empty{text-align:center;color:var(--muted);padding:60px 20px}
+  .viewer img{max-width:100%;max-height:70vh;display:block;margin:0 auto;border-radius:8px}
+  .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .settings label{margin-top:0}
+  .past{color:var(--muted)}
+  .paidh,.paidc{text-align:center;white-space:nowrap}
+  .paidbox{display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px}
+  .paidbox input{width:18px;height:18px;margin:0;accent-color:var(--ok);cursor:pointer}
+  .paidc input[type=date]{width:auto;margin-top:4px;padding:3px 6px;font-size:13px}
+  .paidc input[hidden]{display:none}
+  tr.ispaid td{color:var(--muted)}
+  .paidsum small{color:var(--muted)}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:10px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+  #toast.show{opacity:1}
+  .archivebar{gap:12px}
+  .archivebar label{display:inline;margin:0;font-size:14px;color:var(--ink);font-weight:600}
+  #dlgMsg{width:min(500px,92vw)}
+  #dlgMsg h2{margin-bottom:6px}
+  #mText{white-space:pre-line;margin:6px 0 0;line-height:1.5}
+  .chev{background:none;border:1px solid var(--line);border-radius:6px;width:24px;height:24px;line-height:1;margin-right:10px;cursor:pointer;color:var(--muted)}
+  .chev:hover{background:var(--bg);color:var(--ink)}
+  tr.subrow td{background:var(--bg);padding:12px 16px}
+  .taxsplit{display:flex;gap:40px;flex-wrap:wrap;justify-content:flex-end}
+  .taxsplit div{display:flex;flex-direction:column;align-items:flex-end}
+  .taxsplit span{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .taxsplit strong{font:500 19px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em}
+  .taxsplit small{font-size:12px;color:var(--muted)}
+  .subnav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .subnav button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 14px;color:var(--muted);cursor:pointer}
+  .subnav button.on{color:var(--pop);border-bottom-color:var(--pop)}
+  .subnav .navbadge{margin-left:4px}
+  /* Profit & loss report: always a light "paper" page so it reads and prints the same in dark mode */
+  .pl{background:#fff;color:#1d1d1d;border:1px solid var(--line);border-radius:12px;padding:34px 38px;max-width:880px;margin:0 auto}
+  .pl .plt{font:500 28px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;color:#1d1d1d}
+  .pl .plwho{font:500 18px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;margin-top:4px}
+  .pl .plwho:empty{display:none}
+  .pl .meta{color:#666}
+  .pl h3{font:500 18px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;color:#1d1d1d;margin:30px 0 8px}
+  .pl table{background:#fff;border:0;border-radius:0;margin-top:14px}
+  .pl h3 + table{margin-top:0}
+  .pl th{background:#f3f1ee;color:#555}
+  .pl td,.pl th{border-bottom:1px solid #e6e2dc}
+  .pl td.ln{color:#777;font-size:12px;white-space:nowrap}
+  .pl tr.sec td{font-weight:600;background:#f8f6f2;text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:#555}
+  .pl tr.tot td{font-weight:600;border-top:2px solid #1d1d1d}
+  .pl tr.grand td{font-weight:700;font-size:17px;border-top:2px solid #1d1d1d;border-bottom:4px double #1d1d1d}
+  .pl .plnotes{font-size:12px;margin-top:26px;line-height:1.5}
+  @media print{
+    body{background:#fff !important}
+    header,.side,#banner,.noprint,.subnav{display:none !important}
+    .shell{display:block;padding:0;max-width:none}
+    main{padding:0;max-width:none}
+    .pl{border:0;border-radius:0;padding:0;max-width:none}
+    .pl h3.pagebreak{break-before:page;margin-top:0}
+    .pl tr{break-inside:avoid}
+    @page{margin:16mm}
+  }
+  .navbadge{background:var(--pop);color:#fff;border-radius:20px;padding:1px 7px;font-size:12px;margin-left:4px}
+
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto}
+  .seg button{background:var(--card);border:0;padding:7px 14px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:var(--accent);color:var(--on-accent)}
+  .rthumb{width:56px;height:56px;border-radius:6px;overflow:hidden;background:var(--bg);border:1px solid var(--line);cursor:pointer}
+  .rthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  td.acts{text-align:right;white-space:nowrap}
+  .thumb{position:relative}
+  .thumb .count{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;padding:2px 8px;border-radius:20px}
+  .imgstrip{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+  .imgslot{width:112px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+  .imgslot img{width:100%;height:84px;object-fit:cover;display:block}
+  .slotbar{display:flex;flex-direction:column;gap:2px;padding:4px;font-size:12px;text-align:center}
+  .slotbar span{color:var(--ok);font-weight:600}
+  .slotbar button{font-size:12px;padding:2px 4px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
+  #vThumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:2px solid transparent;cursor:pointer}
+  #vThumbs img.on{border-color:var(--accent)}
+  .banner{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--banner-bg);color:var(--banner-ink);border-bottom:1px solid var(--banner-line);padding:12px 20px}
+  .bannerbtns{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="18" height="14" rx="1.5"/><path d="M11 14l3-4 3 3 2-2 3 3M16 18v8M10 28l6-10 6 10"/></svg>
+    <h1>My Studio Ledger</h1>
+  </div>
+  <div id="yearpick" style="display:none"><select id="year"></select></div>
+</header>
+<div class="shell">
+  <aside class="side">
+  <nav id="nav" aria-label="Main">
+    <button data-tab="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span class="lbl">Home</span><span class="nb"></span></button>
+    <button data-tab="paintings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg><span class="lbl">Paintings</span><span class="nb"></span></button>
+    <button data-tab="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.1 0 3 6 1.4 6 4.3 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/></svg><span class="lbl">Sales &amp; Expenses</span><span class="nb"></span></button>
+    <button data-tab="taxes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span class="lbl">Quarterly Taxes</span><span class="nb"></span></button>
+    <button data-tab="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="lbl">Admin</span><span class="nb"></span></button>
+  </nav>
+  <div class="sidefoot"><div id="filestatus"></div></div>
+  </aside>
+  <div class="content">
+    <div id="banner"></div>
+    <main id="main"></main>
+  </div>
+</div>
+
+<!-- Add / edit painting -->
+<dialog id="dlgPainting">
+  <form method="dialog" id="fPainting">
+    <h2 id="dlgTitle">Add painting</h2>
+    <label>Title *</label><input id="pTitle" required>
+    <div class="row">
+      <div><label>Inventory number</label><input id="pInv" placeholder="e.g. 2026-014"></div>
+      <div><label>Year added</label><input id="pYear" type="number" min="1900" max="2100" step="1"></div>
+    </div>
+    <div class="row3">
+      <div><label>Height</label><input id="pH" type="number" step="any" min="0"></div>
+      <div><label>Width</label><input id="pW" type="number" step="any" min="0"></div>
+      <div><label>Unit</label><select id="pU"><option>in</option><option>cm</option></select></div>
+    </div>
+    <label>Description</label><textarea id="pDesc" placeholder="Subject, surface (canvas, panel), year painted, framing…"></textarea>
+    <div class="row">
+      <div><label>Asking price ($)</label><input id="pPrice" type="number" step="0.01" min="0"></div>
+      <div><label>Location</label><select id="pLoc"></select></div>
+    </div>
+    <label>Images (up to 3; the first is the main image)</label>
+    <div id="pImgs" class="imgstrip"></div>
+    <input id="pImg" type="file" accept="image/*" multiple>
+    <div class="note" id="pImgNote"></div>
+    <div class="dlgactions">
+      <button type="button" class="btn ghost" id="pCancel">Cancel</button>
+      <button type="submit" class="btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Mark sold -->
+<dialog id="dlgSold">
+  <form method="dialog" id="fSold">
+    <h2>Mark as sold</h2>
+    <div class="note" id="soldName"></div>
+    <div class="row">
+      <div><label>Sale date</label><input id="sDate" type="date" required></div>
+      <div><label>Sale price ($)</label><input id="sPrice" type="number" step="0.01" min="0" required></div>
+    </div>
+    <label>Sold through *</label><select id="sThrough" required></select>
+    <div class="row">
+      <div><label>Commission ($)</label><input id="sComm" type="number" step="0.01" min="0" value="0"></div>
+      <div><label>Other fees: shipping etc. ($)</label><input id="sFees" type="number" step="0.01" min="0" value="0"></div>
+    </div>
+    <div class="note" id="sNote"></div>
+    <label>Buyer (optional)</label><input id="sBuyer">
+    <div class="dlgactions">
+      <button type="button" class="btn ghost" id="sCancel">Cancel</button>
+      <button type="submit" class="btn">Record sale</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Message / confirm (replaces the browser's alert and confirm pop-ups) -->
+<dialog id="dlgMsg">
+  <h2 id="mTitle" hidden></h2>
+  <p id="mText"></p>
+  <div class="dlgactions"><button type="button" class="btn ghost" id="mCancel">Cancel</button><button type="button" class="btn" id="mOk">OK</button></div>
+</dialog>
+<input type="file" id="importInput" accept=".json,application/json" hidden>
+<div id="toast" class="noprint" role="status" aria-live="polite"></div>
+
+<!-- Which painting was sold? (Home quick action) -->
+<dialog id="dlgPick">
+  <h2>Mark a painting sold</h2>
+  <label for="pickSel">Which painting?</label><select id="pickSel"></select>
+  <div class="dlgactions"><button type="button" class="btn ghost" id="pickCancel">Cancel</button><button type="button" class="btn" id="pickGo">Continue</button></div>
+</dialog>
+
+<!-- Add / edit location -->
+<dialog id="dlgLoc">
+  <form method="dialog" id="fLocDlg">
+    <h2 id="lTitle">Add location</h2>
+    <label>Name *</label><input id="lcName" required placeholder="Gallery, studio, or show name">
+    <label>Commission % *</label><input id="lcComm" type="number" required min="0" max="100" step="any" placeholder="0 for your own studio">
+    <div class="note">The share of each sale this location keeps. It's applied automatically when you mark a painting sold.</div>
+    <label>Contact name</label><input id="lcContact">
+    <div class="row">
+      <div><label>Email</label><input id="lcEmail" type="email"></div>
+      <div><label>Phone</label><input id="lcPhone" type="tel"></div>
+    </div>
+    <div class="dlgactions">
+      <button type="button" class="btn ghost" id="lcCancel">Cancel</button>
+      <button type="submit" class="btn">Save location</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Image viewer -->
+<dialog id="dlgView" class="viewer">
+  <h2 id="vTitle"></h2>
+  <img id="vImg" alt="">
+  <div id="vThumbs" class="imgstrip" style="justify-content:center"></div>
+  <div class="dlgactions"><button class="btn ghost" id="vClose">Close</button></div>
+</dialog>
+
+<script>
+"use strict";
+/* ---------- tiny helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => (Number(n)||0).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const todayISO = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const yearOf = iso => Number(String(iso).slice(0,4));
+const monthOf = iso => Number(String(iso).slice(5,7)) - 1;
+function uiDialog(text, {title = "", ok = "OK", cancel = null} = {}){
+  return new Promise(resolve => {
+    const d = $("#dlgMsg"), c = $("#mCancel");
+    $("#mTitle").textContent = title; $("#mTitle").hidden = !title;
+    $("#mText").textContent = text; $("#mOk").textContent = ok;
+    c.hidden = !cancel; if (cancel) c.textContent = cancel;
+    const finish = v => { resolve(v); if (d.open) d.close(); };
+    $("#mOk").onclick = () => finish(true);
+    c.onclick = () => finish(false);
+    d.onclose = () => resolve(false);      // Esc key
+    d.showModal();
+    $("#mOk").focus();
+  });
+}
+const uiAlert = (text, title) => uiDialog(text, {title});
+const uiConfirm = (text, ok = "OK") => uiDialog(text, {ok, cancel: "Cancel"});
+
+/* ---------- IndexedDB ---------- */
+let db;
+function openDB(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open("painting-tracker", 2);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      if (!d.objectStoreNames.contains("paintings")) d.createObjectStore("paintings", {keyPath:"id", autoIncrement:true});
+      if (!d.objectStoreNames.contains("expenses")) d.createObjectStore("expenses", {keyPath:"id", autoIncrement:true});
+      if (!d.objectStoreNames.contains("meta")) d.createObjectStore("meta", {keyPath:"key"});
+      if (!d.objectStoreNames.contains("archives")) d.createObjectStore("archives", {keyPath:"year"});
+    };
+    r.onsuccess = () => { db = r.result; res(); };
+    r.onerror = () => rej(r.error);
+  });
+}
+const store = (n, mode="readonly") => db.transaction(n, mode).objectStore(n);
+const reqP = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const getAll = n => reqP(store(n).getAll());
+let suspendSave = false, fileHandle = null, fileState = "none", saveInfo = "", saveTimer = null;
+const rawPut = (n, o) => reqP(store(n,"readwrite").put(o));
+const rawClear = n => reqP(store(n,"readwrite").clear());
+// Every change also schedules a save to the data file (when one is connected).
+const put = (n, o) => rawPut(n, o).then(r => { touched(); return r; });
+const del = (n, id) => reqP(store(n,"readwrite").delete(id)).then(r => { touched(); return r; });
+const clear = n => rawClear(n).then(r => { touched(); return r; });
+
+/* ---------- state ---------- */
+let paintings = [], expenses = [], archives = [];
+let viewArchive = null, archiveCheckYear = null;
+const defaultSettings = () => ({ seRate:15.3, fedRate:22, stateRate:5, alertDays:180, snoozeDays:90, bizName:"", taxPaid:{}, lastBackup:"", backupSince:"", backupSnooze:"", locations:[{name:"Studio", commission:0, contact:"", email:"", phone:""}] });
+let settings = defaultSettings();
+let tab = "home";
+let adminTab = "alerts";
+let viewMode = (() => { try { return localStorage.getItem("msl-view") === "table" ? "table" : "tiles"; } catch { return "tiles"; } })();
+let year = new Date().getFullYear();
+let filter = { q:"", status:"all", sort:"newest", loc:"all" };
+
+async function loadAll(){
+  paintings = await getAll("paintings");
+  expenses = await getAll("expenses");
+  archives = await getAll("archives");
+  const s = await reqP(store("meta").get("settings"));
+  if (s) settings = Object.assign(settings, s.value);
+}
+const saveSettings = () => put("meta", {key:"settings", value:settings});
+
+/* ---------- images ---------- */
+function resizeImage(file, max=1200){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", .82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Could not read image")); };
+    img.src = url;
+  });
+}
+
+/* ---------- tax math ---------- */
+function taxOn(net, cfg = settings){
+  // net = profit (sales - fees - expenses). Simplified flat-rate estimate.
+  if (net <= 0) return {se:0, fedInc:0, stInc:0, income:0, federal:0, state:0, total:0};
+  const se = net >= 400 ? net * 0.9235 * (cfg.seRate/100) : 0;
+  const taxable = Math.max(0, net - se/2);
+  const fedInc = taxable * (cfg.fedRate/100), stInc = taxable * (cfg.stateRate/100);
+  const income = fedInc + stInc;
+  // Federal = self-employment tax + federal income tax; State = state income tax.
+  return {se, fedInc, stInc, income, federal: se + fedInc, state: stInc, total: se + income};
+}
+const liveSrc = () => ({paintings, expenses, settings, archive:null});
+function yearData(y, src = liveSrc()){
+  const sold = src.paintings.filter(p => p.status==="sold" && p.soldDate && yearOf(p.soldDate)===y)
+                        .sort((a,b)=> a.soldDate.localeCompare(b.soldDate));
+  const exp = src.expenses.filter(e => yearOf(e.date)===y).sort((a,b)=> a.date.localeCompare(b.date));
+  const q = [0,1,2,3].map(i => ({gross:0, fees:0, exp:0}));
+  sold.forEach(p => { const k=Math.floor(monthOf(p.soldDate)/3); q[k].gross += +p.soldPrice||0; q[k].fees += +p.fees||0; });
+  exp.forEach(e => { q[Math.floor(monthOf(e.date)/3)].exp += +e.amount||0; });
+  const gross = q.reduce((a,x)=>a+x.gross,0), fees = q.reduce((a,x)=>a+x.fees,0), ex = q.reduce((a,x)=>a+x.exp,0);
+  return {sold, exp, q, gross, fees, expenses: ex, net: gross-fees-ex};
+}
+/* ---------- yearly archives ---------- */
+// Each past year is saved automatically as a frozen snapshot of its sales, expenses, and the tax rates in use.
+// Snapshots are stored in the browser database, in your data file, and in backups. Images are not copied.
+function buildArchive(y){
+  const d = yearData(y, liveSrc());
+  const strip = o => { const c = Object.assign({}, o); delete c.image; delete c.images; return c; };
+  return {year:y, archivedAt:new Date().toISOString(), sold:d.sold.map(strip), expenses:d.exp.map(e => Object.assign({}, e)),
+          settings:{seRate:settings.seRate, fedRate:settings.fedRate, stateRate:settings.stateRate, bizName:settings.bizName || ""}};
+}
+const archiveCore = (sold, exps) => JSON.stringify([
+  sold.map(p => [p.id, p.title, p.inv||"", p.soldDate, +p.soldPrice||0, +p.fees||0, p.soldThrough||""].join("|")).sort(),
+  exps.map(e => [e.id, e.date, e.desc, e.cat||"", +e.amount||0].join("|")).sort()]);
+function liveDiffers(a){ const d = yearData(a.year, liveSrc()); return archiveCore(a.sold, a.expenses) !== archiveCore(d.sold, d.exp); }
+const archiveDate = iso => new Date(iso).toLocaleDateString("en-US", {month:"long", day:"numeric", year:"numeric"});
+
+async function syncArchives(){
+  const cy = new Date().getFullYear();
+  archiveCheckYear = cy;
+  const years = new Set();
+  paintings.forEach(p => { if (p.status === "sold" && p.soldDate) years.add(yearOf(p.soldDate)); });
+  expenses.forEach(e => { if (e.date) years.add(yearOf(e.date)); });
+  const have = new Set(archives.map(a => a.year)), made = [];
+  for (const y of [...years].filter(Number.isFinite).sort()) {
+    if (y < cy && !have.has(y)) { await put("archives", buildArchive(y)); made.push(y); }
+  }
+  if (made.length) archives = await getAll("archives");
+  return made;
+}
+
+function curSrc(){
+  if (viewArchive != null) {
+    const a = archives.find(x => x.year === viewArchive);
+    if (a) return {paintings:a.sold, expenses:a.expenses, settings:Object.assign({bizName:""}, a.settings), archive:a};
+    viewArchive = null;
+  }
+  return liveSrc();
+}
+const curYear = () => { const src = curSrc(); return src.archive ? src.archive.year : year; };
+
+function archiveNotice(a, actions){
+  const differs = liveDiffers(a);
+  return `<div class="banner noprint" style="border:1px solid var(--banner-line);border-radius:8px;margin-bottom:16px"><div>
+      <strong>Viewing the ${a.year} archive.</strong> This is a read-only snapshot saved ${esc(archiveDate(a.archivedAt))}${a.updatedAt ? ` (updated ${esc(archiveDate(a.updatedAt))})` : ""}.
+      Tax rates saved with it: self-employment ${esc(a.settings.seRate)}%, federal ${esc(a.settings.fedRate)}%, state ${esc(a.settings.stateRate)}%.
+      ${differs ? `<br>Your current ${a.year} data has changed since this snapshot was saved.` : ""}</div>
+    ${actions && differs ? `<div class="bannerbtns"><button class="btn small" id="arcUpdate">Update archive from current data</button></div>` : ""}</div>`;
+}
+function archiveBar(src){
+  const list = archives.slice().sort((a,b) => b.year - a.year), a = src.archive;
+  return `<div class="bar archivebar noprint"><label for="arcSel">Archives</label>
+      <select id="arcSel"${list.length ? "" : " disabled"}>${list.length
+        ? `<option value="">Current data</option>` + list.map(x => `<option value="${x.year}"${a && a.year === x.year ? " selected" : ""}>${x.year} archive</option>`).join("")
+        : `<option>No archives yet</option>`}</select>
+      ${a ? `<button class="btn small ghost" id="arcLive">Back to current data</button>` : ""}
+      ${list.length ? "" : `<span class="note">Each past year is archived automatically.</span>`}
+    </div>${a ? archiveNotice(a, true) : ""}`;
+}
+function bindArchiveBar(){
+  const sel = $("#arcSel"); if (sel) sel.onchange = e => { viewArchive = e.target.value ? +e.target.value : null; render(); window.scrollTo(0, 0); };
+  const back = $("#arcLive"); if (back) back.onclick = () => { viewArchive = null; render(); };
+  const up = $("#arcUpdate"); if (up) up.onclick = async () => {
+    const a = archives.find(x => x.year === viewArchive); if (!a) return;
+    if (!await uiConfirm(`Replace the sales and expenses in the ${a.year} archive with your current ${a.year} data? The tax rates saved with the archive stay as they are.`, "Update archive")) return;
+    const fresh = buildArchive(a.year);
+    await put("archives", Object.assign({}, a, {sold:fresh.sold, expenses:fresh.expenses, updatedAt:new Date().toISOString()}));
+    archives = await getAll("archives"); toast(a.year + " archive updated."); render();
+  };
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 7000);
+}
+
+function allYears(){
+  const s = new Set([new Date().getFullYear(), year]);
+  paintings.forEach(p => p.soldDate && s.add(yearOf(p.soldDate)));
+  expenses.forEach(e => e.date && s.add(yearOf(e.date)));
+  return [...s].sort((a,b)=>b-a);
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  if (archiveCheckYear !== null && archiveCheckYear !== new Date().getFullYear())
+    syncArchives().then(m => { if (m.length) toast("Archived " + m.join(", ") + "."); render(); });
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab===tab || (tab==="pl" && b.dataset.tab==="sales")));
+  const nAlerts = alertList().length;
+  $("#nav [data-tab=admin] .nb").innerHTML = nAlerts ? `<span class="navbadge">${nAlerts}</span>` : "";
+  const yp = $("#yearpick");
+  yp.style.display = ((tab==="sales"||tab==="taxes"||tab==="pl") && viewArchive == null) ? "" : "none";
+  $("#year").innerHTML = allYears().map(y => `<option ${y===year?"selected":""}>${y}</option>`).join("");
+  renderBanner(); updateStatus();
+  if (fileHandle && (fileState==="needs-permission" || fileState==="unreadable")) { yp.style.display = "none"; return renderGate(); }
+  ({home:renderHome, paintings:renderPaintings, sales:renderSales, taxes:renderTaxes, pl:renderPL, admin:renderAdmin})[tab]();
+}
+
+function sizeText(p){ return p.w && p.h ? `${p.h} × ${p.w} ${p.unit||"in"}` : ""; }  // height × width
+const imgsOf = p => (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
+function addedYear(p){ return p.yearAdded || (p.created ? yearOf(p.created) : ""); }
+
+/* ---------- Home dashboard ---------- */
+let homeMonth = null;   // {y, m}: month shown in the calendar card
+const bigMoney = n => (+n||0).toLocaleString("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+const QA_ICONS = {
+  add:  '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8.5v7M8.5 12h7"/>',
+  sell: '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+  exp:  '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',
+  brush:'<path d="M20 4l-9 9"/><path d="M11 13c-2.5-.5-4.500 1-4.500 3.500 0 1.500-.8 2.500-2.500 3 3.500 1 8-.5 8-4 0-.9-.4-1.800-1-2.500z"/>'
+};
+const qaSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${QA_ICONS[k]}</svg>`;
+
+function calendarHTML(sales){
+  const {y, m} = homeMonth, dim = new Date(y, m + 1, 0).getDate();
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7;                       // Monday first
+  const t = new Date(), isCur = t.getFullYear() === y && t.getMonth() === m;
+  const byDay = {};
+  sales.forEach(p => { if (yearOf(p.soldDate) === y && monthOf(p.soldDate) === m) { const d = +p.soldDate.slice(8, 10); (byDay[d] = byDay[d] || []).push(p.title); } });
+  const taxDue = d => (m === 3 || m === 5 || m === 8 || m === 0) && d === 15;   // Apr 15, Jun 15, Sep 15, Jan 15
+  let cells = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + '<div></div>'.repeat(lead);
+  for (let d = 1; d <= dim; d++) {
+    const cls = ["d", isCur && t.getDate() === d ? "today" : "", byDay[d] ? "sale" : "", taxDue(d) ? "tax" : ""].join(" ").trim();
+    const tip = [byDay[d] ? "Sold: " + byDay[d].join(", ") : "", taxDue(d) ? "Estimated tax payment due" : ""].filter(Boolean).join(" · ");
+    cells += `<div class="${cls}"${tip ? ` title="${esc(tip)}"` : ""}>${d}</div>`;
+  }
+  return `<div class="cal">${cells}</div>`;
+}
+
+function renderHome(){
+  const now = new Date(), cy = now.getFullYear();
+  if (!homeMonth) homeMonth = {y: cy, m: now.getMonth()};
+  const hr = now.getHours(), greet = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
+  const name = (settings.bizName || "").trim();
+  const latest = paintings.filter(p => imgsOf(p).length).sort((a,b) => b.id - a.id)[0];
+  const alerts = alertList(), shown = alerts.slice(0, 4);
+  const sold = paintings.filter(p => p.status === "sold" && p.soldDate);
+  const soldNow = sold.filter(p => yearOf(p.soldDate) === cy);
+  const gross = soldNow.reduce((a, p) => a + (+p.soldPrice || 0), 0);
+  const avail = paintings.filter(p => p.status !== "sold");
+  const recent = sold.slice().sort((a,b) => b.soldDate.localeCompare(a.soldDate) || b.id - a.id).slice(0, 4);
+  const monthName = new Date(homeMonth.y, homeMonth.m, 1).toLocaleDateString("en-US", {month:"long", year:"numeric"});
+
+  $("#main").innerHTML = `<div class="home">
+    <div class="hrow1">
+      <section class="panel greet">
+        <h3>${greet}${name ? ", " + esc(name) : ""}!</h3>
+        ${latest ? `<img class="avatar" src="${imgsOf(latest)[0]}" alt="">` : `<div class="avatar avatarph"><svg viewBox="0 0 24 24" aria-hidden="true">${QA_ICONS.brush}</svg></div>`}
+        <div class="avatar-cap">${latest ? "Latest painting: " + esc(latest.title) : "Add a painting with a photo to feature it here"}</div>
+        <div class="agenda">
+          <h4>Needs your attention${alerts.length ? " (" + alerts.length + ")" : ""}:</h4>
+          ${shown.length ? shown.map(p => `<div class="arow"><span class="t">${esc(p.title)}</span><span class="meta">${ageDays(p)} days</span>
+              <button class="btn small" data-edit="${p.id}">Edit price</button><button class="btn small ghost" data-hsnooze="${p.id}">Snooze</button></div>`).join("")
+            : `<div class="meta" style="padding:8px 0">Nothing needs attention. No unsold painting has been here longer than ${settings.alertDays} days.</div>`}
+          ${alerts.length > shown.length ? `<div class="meta" style="margin-top:10px"><a href="#" id="goAlerts">See all ${alerts.length} alerts</a></div>` : ""}
+        </div>
+      </section>
+      <div class="qas">
+        <button class="qa" id="qaAdd">${qaSvg("add")}Add a painting</button>
+        <button class="qa" id="qaSell">${qaSvg("sell")}Mark a painting sold</button>
+        <button class="qa" id="qaExp">${qaSvg("exp")}Add an expense</button>
+      </div>
+    </div>
+    <div class="hrow2">
+      <section class="panel">
+        <div class="cal-top"><h3>Calendar</h3><span class="mo">${monthName}</span></div>
+        ${calendarHTML(sold)}
+        <div class="cal-nav"><button data-calnav="-1" aria-label="Previous month">‹</button><button data-calnav="1" aria-label="Next month">›</button></div>
+        <div class="cal-legend"><span><i style="background:var(--pop)"></i>Sale</span><span><i style="box-shadow:inset 0 0 0 2px var(--gold)"></i>Estimated tax due</span></div>
+      </section>
+      <section class="panel">
+        <h3>Recent sales</h3>
+        ${recent.length ? recent.map(p => { const im = imgsOf(p)[0]; return `<div class="srow">
+            ${im ? `<img class="av" src="${im}" alt="">` : `<div class="av">${esc((p.title || "?").trim().charAt(0).toUpperCase())}</div>`}
+            <div class="tx"><b>${esc(p.title)}</b> sold for ${money(p.soldPrice)}${p.soldThrough ? " through " + esc(p.soldThrough) : ""}<div class="meta">${esc(p.soldDate)}</div></div>
+            <button class="btn small" data-gosale="${yearOf(p.soldDate)}">View</button></div>`; }).join("")
+          : `<div class="meta">No sales yet. When you mark a painting sold, it shows up here.</div>`}
+      </section>
+      <section class="panel">
+        <h3>Insights</h3>
+        <div class="ins">
+          <div class="item"><span class="lab">Paintings sold in ${cy}</span><span class="big">${soldNow.length}</span></div>
+          <div class="item"><span class="lab">Gross sales in ${cy}</span><span class="big">${bigMoney(gross)}</span></div>
+          <div class="item"><span class="lab">Paintings available</span><span class="big">${avail.length}</span></div>
+        </div>
+      </section>
+    </div></div>`;
+
+  $("#qaAdd").onclick = () => openPainting();
+  $("#qaSell").onclick = openSellPicker;
+  $("#qaExp").onclick = () => {
+    viewArchive = null; year = new Date().getFullYear(); tab = "sales"; render(); window.scrollTo(0, 0);
+    const f = $("#eDesc"); if (f) f.focus();
+  };
+  document.querySelectorAll("[data-calnav]").forEach(b => b.onclick = () => {
+    const d = new Date(homeMonth.y, homeMonth.m + (+b.dataset.calnav), 1);
+    homeMonth = {y: d.getFullYear(), m: d.getMonth()}; renderHome();
+  });
+  document.querySelectorAll("[data-hsnooze]").forEach(b => b.onclick = async () => {
+    const p = paintings.find(x => x.id === +b.dataset.hsnooze); if (!p) return;
+    p.snoozedUntil = addDays(todayISO(), settings.snoozeDays); await put("paintings", p); render();
+  });
+  document.querySelectorAll("[data-gosale]").forEach(b => b.onclick = () => { year = +b.dataset.gosale; viewArchive = null; tab = "sales"; render(); window.scrollTo(0, 0); });
+  const ga = $("#goAlerts"); if (ga) ga.onclick = e => { e.preventDefault(); tab = "admin"; adminTab = "alerts"; render(); };
+}
+
+function openSellPicker(){
+  const avail = paintings.filter(p => p.status !== "sold").sort((a,b) => a.title.localeCompare(b.title));
+  if (!avail.length) return toast("There are no available paintings to mark sold yet.");
+  if (avail.length === 1) return openSold(avail[0]);
+  $("#pickSel").innerHTML = avail.map(p => `<option value="${p.id}">${esc(p.title)}${p.inv ? " · #" + esc(p.inv) : ""}</option>`).join("");
+  $("#dlgPick").showModal();
+}
+$("#pickCancel").onclick = () => $("#dlgPick").close();
+$("#pickGo").onclick = () => { const p = paintings.find(x => x.id === +$("#pickSel").value); $("#dlgPick").close(); if (p) openSold(p); };
+
+function renderPaintings(){
+  let list = paintings.slice();
+  const q = filter.q.trim().toLowerCase();
+  if (q) list = list.filter(p => [p.title,p.inv,p.description,p.location,addedYear(p)].join(" ").toLowerCase().includes(q));
+  if (filter.status!=="all") list = list.filter(p => p.status===filter.status);
+  if (filter.loc!=="all") list = list.filter(p => (p.location||"") === (filter.loc==="__none" ? "" : filter.loc));
+  const sorters = {
+    newest:(a,b)=>b.id-a.id, oldest:(a,b)=>a.id-b.id,
+    title:(a,b)=>a.title.localeCompare(b.title), price:(a,b)=>(+b.price||0)-(+a.price||0),
+    inv:(a,b)=>String(a.inv||"￿").localeCompare(String(b.inv||"￿"), undefined, {numeric:true})
+  };
+  list.sort(sorters[filter.sort]);
+  const avail = paintings.filter(p=>p.status!=="sold");
+  const inv = avail.reduce((a,p)=>a+(+p.price||0),0);
+  $("#main").innerHTML = `
+    <div class="stats">
+      <div class="stat"><div class="k">Paintings</div><div class="v">${paintings.length}</div></div>
+      <div class="stat"><div class="k">Available</div><div class="v">${avail.length}</div></div>
+      <div class="stat"><div class="k">Sold</div><div class="v">${paintings.length-avail.length}</div></div>
+      <div class="stat"><div class="k">Inventory potential</div><div class="v">${money(inv)}</div></div>
+    </div>
+    <div class="bar">
+      <button class="btn" id="add">+ Add painting</button>
+      <input type="search" id="q" placeholder="Search title, inventory #, description, location, year" value="${esc(filter.q)}">
+      <select id="fs"><option value="all">All</option><option value="available">Available</option><option value="sold">Sold</option></select>
+      <select id="fl"><option value="all">All locations</option>${locOptions()}<option value="__none">No location</option></select>
+      <select id="so"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option><option value="price">Price high–low</option><option value="inv">Inventory #</option></select>
+      <div class="seg"><button data-mode="tiles" class="${viewMode==='tiles'?'on':''}">Tiles</button><button data-mode="table" class="${viewMode==='table'?'on':''}">Table</button></div>
+    </div>
+    ${list.length ? (viewMode === "table" ? tableView(list) : `<div class="grid">${list.map(card).join("")}</div>`) :
+      `<div class="empty">${paintings.length ? "No paintings match your search." : "No paintings yet. Click “Add painting” to start your catalog."}</div>`}`;
+  $("#fs").value = filter.status; $("#so").value = filter.sort;
+  $("#fl").value = filter.loc; if ($("#fl").value !== filter.loc) { filter.loc = "all"; $("#fl").value = "all"; }
+  $("#fl").onchange = e => { filter.loc = e.target.value; renderPaintings(); };
+  $("#add").onclick = () => openPainting();
+  document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+    viewMode = b.dataset.mode;
+    try { localStorage.setItem("msl-view", viewMode); } catch {}
+    renderPaintings();
+  });
+  $("#q").oninput = e => { filter.q = e.target.value; const pos=e.target.selectionStart; renderPaintings(); const i=$("#q"); i.focus(); i.setSelectionRange(pos,pos); };
+  $("#fs").onchange = e => { filter.status = e.target.value; renderPaintings(); };
+  $("#so").onchange = e => { filter.sort = e.target.value; renderPaintings(); };
+}
+function tableView(list){
+  const rows = list.map(p => {
+    const sold = p.status === "sold", im = imgsOf(p);
+    const desc = p.description ? (p.description.length > 90 ? p.description.slice(0,90) + "…" : p.description) : "";
+    return `<tr>
+      <td style="width:70px"><div class="rthumb" data-view="${p.id}">${im.length ? `<img src="${im[0]}" alt="">` : ""}</div></td>
+      <td>${esc(p.inv||"")}</td>
+      <td><strong>${esc(p.title)}</strong>${desc ? `<div class="meta">${esc(desc)}</div>` : ""}</td>
+      <td>${esc(sizeText(p))}</td>
+      <td>${esc(p.location||"")}</td>
+      <td class="num">${sold ? money(p.soldPrice) : (p.price ? money(p.price) : "")}</td>
+      <td><span class="badge ${sold?"sold":"available"}">${sold?"Sold":"Available"}</span>${sold ? `<div class="meta">${esc(p.soldDate||"")}${p.soldThrough ? " · " + esc(p.soldThrough) : ""}</div>` : ""}</td>
+      <td>${esc(addedYear(p))}</td>
+      <td class="acts">
+        <button class="btn small ghost" data-edit="${p.id}">Edit</button>
+        ${sold ? `<button class="btn small ghost" data-unsell="${p.id}">Undo sale</button>` : `<button class="btn small" data-sell="${p.id}">Mark sold</button>`}
+        <button class="btn small danger" data-del="${p.id}">Delete</button>
+      </td></tr>`;
+  }).join("");
+  return `<div class="tablewrap"><table>
+    <thead><tr><th></th><th>Inv. #</th><th>Title</th><th>Size</th><th>Location</th><th class="num">Price</th><th>Status</th><th>Added</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+function card(p){
+  const sold = p.status==="sold";
+  return `<div class="card">
+    <div class="thumb" data-view="${p.id}">${imgsOf(p).length ? `<img src="${imgsOf(p)[0]}" alt="${esc(p.title)}">` : "No image"}${imgsOf(p).length > 1 ? `<span class="count">${imgsOf(p).length} photos</span>` : ""}</div>
+    <div class="body">
+      <h3>${esc(p.title)}</h3>
+      ${(p.inv || addedYear(p)) ? `<div class="meta">${p.inv ? "Inv. #" + esc(p.inv) : ""}${p.inv && addedYear(p) ? " · " : ""}${addedYear(p) ? "Added " + addedYear(p) : ""}</div>` : ""}
+      <div class="meta">${esc(sizeText(p))}${p.location ? (sizeText(p)?" · ":"")+"📍 "+esc(p.location) : ""}</div>
+      ${p.description ? `<div class="meta" style="margin-top:6px">${esc(p.description.length>110 ? p.description.slice(0,110)+"…" : p.description)}</div>` : ""}
+      <div class="price">${sold ? `Sold ${money(p.soldPrice)} <span class="meta">on ${esc(p.soldDate)}</span>` : (p.price ? money(p.price) : "No price set")}
+        <span class="badge ${sold?"sold":"available"}" style="float:right">${sold?"Sold":"Available"}</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn small ghost" data-edit="${p.id}">Edit</button>
+      ${sold ? `<button class="btn small ghost" data-unsell="${p.id}">Undo sale</button>`
+             : `<button class="btn small" data-sell="${p.id}">Mark sold</button>`}
+      <button class="btn small danger" data-del="${p.id}">Delete</button>
+    </div></div>`;
+}
+
+function renderSales(){
+  const year = curYear(), src = curSrc(), ro = !!src.archive;   // ro: viewing an archive (read-only)
+  const d = yearData(year, src);
+  $("#main").innerHTML = `
+    ${archiveBar(src)}
+    <div class="stats">
+      <div class="stat"><div class="k">${year} gross sales</div><div class="v">${money(d.gross)}</div></div>
+      <div class="stat"><div class="k">Fees / commissions</div><div class="v">${money(d.fees)}</div></div>
+      <div class="stat"><div class="k">Expenses</div><div class="v">${money(d.expenses)}</div></div>
+      <div class="stat"><div class="k">Net profit</div><div class="v">${money(d.net)}</div></div>
+    </div>
+    <div class="bar">
+      <button class="btn" id="plbtn">Generate ${year} P&amp;L (for taxes)</button>
+      <button class="btn ghost" id="xlsx">Download ${year} spreadsheet (.xlsx)</button>
+      <button class="btn ghost" id="csv">Download sales CSV</button>
+    </div>
+    <h2>${year} sales</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Date</th><th>Inv. #</th><th>Title</th><th>Sold through</th><th>Buyer</th><th class="num">Sale price</th><th class="num">Commission &amp; fees</th><th class="num">Net</th></tr></thead>
+      <tbody>${d.sold.length ? d.sold.map(p => `<tr><td>${esc(p.soldDate)}</td><td>${esc(p.inv||"")}</td><td>${esc(p.title)}</td><td>${esc(p.soldThrough||"")}</td><td>${esc(p.buyer||"")}</td>
+        <td class="num">${money(p.soldPrice)}</td><td class="num">${money(p.fees)}</td><td class="num">${money((+p.soldPrice||0)-(+p.fees||0))}</td></tr>`).join("")
+        : `<tr><td colspan="8" class="meta">No sales recorded for ${year}.</td></tr>`}</tbody>
+      <tfoot><tr><td colspan="5">Total</td><td class="num">${money(d.gross)}</td><td class="num">${money(d.fees)}</td><td class="num">${money(d.gross-d.fees)}</td></tr></tfoot>
+    </table></div>
+    <h2>${year} expenses <span class="note">(paint, canvas, frames, studio costs, shipping supplies…)</span></h2>
+    ${ro ? "" : `<form id="fExp" class="bar">
+      <input type="date" id="eDate" required style="width:auto" value="${todayISO()}">
+      <input id="eDesc" placeholder="Description" required style="max-width:260px">
+      <select id="eCat" required style="width:auto;max-width:260px"><option value="">Category…</option>${catOptions("")}</select>
+      <input id="eAmt" type="number" step="0.01" min="0" placeholder="Amount" required style="width:130px">
+      <button class="btn" type="submit">Add expense</button>
+    </form>`}
+    <div class="tablewrap"><table>
+      <thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody>${d.exp.length ? d.exp.map(e => `<tr><td>${esc(e.date)}</td><td>${esc(e.desc)}</td>
+        <td>${ro ? esc(catName(e.cat)) : `<select data-expcat="${e.id}" style="width:auto;max-width:240px"><option value="">— choose —</option>${catOptions(e.cat)}</select>`}</td>
+        <td class="num">${money(e.amount)}</td>
+        <td class="num">${ro ? "" : `<button class="btn small danger" data-delexp="${e.id}">Remove</button>`}</td></tr>`).join("")
+        : `<tr><td colspan="5" class="meta">No expenses recorded for ${year}.</td></tr>`}</tbody>
+      <tfoot><tr><td colspan="3">Total</td><td class="num">${money(d.expenses)}</td><td></td></tr></tfoot>
+    </table></div>`;
+  $("#csv").onclick = () => downloadCSV(year, src);
+  $("#xlsx").onclick = () => downloadXLSX(year, src);
+  $("#plbtn").onclick = () => { tab = "pl"; render(); window.scrollTo(0, 0); };
+  bindArchiveBar();
+  if ($("#fExp")) $("#fExp").onsubmit = async e => {
+    e.preventDefault();
+    await put("expenses", {date:$("#eDate").value, desc:$("#eDesc").value.trim(), cat:$("#eCat").value, amount:+$("#eAmt").value});
+    expenses = await getAll("expenses"); render();
+  };
+}
+
+function quarterInfo(y){
+  return [
+    {name:"Q1 (Jan–Mar)", due:new Date(y,3,15)},
+    {name:"Q2 (Apr–May)", due:new Date(y,5,15)},
+    {name:"Q3 (Jun–Aug)", due:new Date(y,8,15)},
+    {name:"Q4 (Sep–Dec)", due:new Date(y+1,0,15)},
+  ];
+}
+// Note: IRS quarters for estimated payments are Jan–Mar, Apr–May, Jun–Aug, Sep–Dec.
+function irsQuarter(iso){ const m = monthOf(iso); return m<=2?0 : m<=4?1 : m<=7?2 : 3; }
+function taxQuarters(y, src = liveSrc()){
+  const q = [0,1,2,3].map(()=>({gross:0,fees:0,exp:0}));
+  src.paintings.forEach(p => { if (p.status==="sold" && p.soldDate && yearOf(p.soldDate)===y){ const k=irsQuarter(p.soldDate); q[k].gross+=+p.soldPrice||0; q[k].fees+=+p.fees||0; }});
+  src.expenses.forEach(e => { if (yearOf(e.date)===y) q[irsQuarter(e.date)].exp += +e.amount||0; });
+  return q;
+}
+
+const openQ = new Set();
+const paidKey = (y, i) => y + "-q" + i;
+const paidDate = (y, i) => (settings.taxPaid || {})[paidKey(y, i)] || "";
+function paidCell(y, i){
+  const d = paidDate(y, i);
+  return `<label class="paidbox" title="Mark this payment as made"><input type="checkbox" data-paid="${i}" ${d ? "checked" : ""} aria-label="Payment made"><span>${d ? "Paid" : "Not paid"}</span></label>
+    <input type="date" data-paiddate="${i}" value="${esc(d)}" aria-label="Date paid"${d ? "" : " hidden"}>`;
+}
+function paidSummary(y, rows){
+  const n = rows.filter((r, i) => paidDate(y, i)).length;
+  const amt = rows.reduce((a, r, i) => a + (paidDate(y, i) ? r.t.total : 0), 0);
+  return `${n} of 4 paid<br><small>${money(amt)}</small>`;
+}
+function renderTaxes(){
+  const year = curYear(), src = curSrc(), ro = !!src.archive, set = src.settings;   // ro: viewing an archive
+  const d = yearData(year, src);
+  const annual = taxOn(d.net, set);
+  const qs = taxQuarters(year, src), info = quarterInfo(year), now = new Date();
+  const rows = qs.map((x,i) => {
+    const net = x.gross - x.fees - x.exp, t = taxOn(net, set);
+    return {name:info[i].name, due:info[i].due, ...x, net, t};
+  });
+  const yr = rows.reduce((a,r) => ({se:a.se+r.t.se, fedInc:a.fedInc+r.t.fedInc, stInc:a.stInc+r.t.stInc, federal:a.federal+r.t.federal, state:a.state+r.t.state, total:a.total+r.t.total}),
+                         {se:0, fedInc:0, stInc:0, federal:0, state:0, total:0});
+  const chev = k => `<button class="chev" data-qtog="${k}" aria-expanded="${openQ.has(k)}" title="Show federal / state split">${openQ.has(k) ? "▾" : "▸"}</button>`;
+  const splitRow = (k, t) => `<tr class="subrow" id="split-${k}"${openQ.has(k) ? "" : " hidden"}><td colspan="8"><div class="taxsplit">
+      <div><span>Federal total</span><strong>${money(t.federal)}</strong><small>Self-employment ${money(t.se)} + income tax ${money(t.fedInc)}</small></div>
+      <div><span>State total</span><strong>${money(t.state)}</strong><small>Income tax at ${esc(set.stateRate)}%</small></div>
+    </div></td></tr>`;
+  $("#main").innerHTML = `
+    ${archiveBar(src)}
+    <h2 style="margin-top:0">Estimate settings</h2>
+    <div class="settings">
+      <div><label>Self-employment tax rate (%)</label><input id="tSE" type="number" step="0.1" value="${set.seRate}"${ro ? " disabled" : ""}></div>
+      <div><label>Federal income tax rate (%)</label><input id="tFed" type="number" step="0.1" value="${set.fedRate}"${ro ? " disabled" : ""}></div>
+      <div><label>State income tax rate (%)</label><input id="tState" type="number" step="0.1" value="${set.stateRate}"${ro ? " disabled" : ""}></div>
+    </div>
+    <p class="note">Rough planning tool, not tax advice. It applies flat rates to net profit (sales − fees − expenses); real federal brackets, deductions, and credits will differ. Set the federal rate to your expected marginal bracket and confirm figures with a tax professional or IRS Form 1040-ES.</p>
+    <div class="stats">
+      <div class="stat"><div class="k">${year} net profit</div><div class="v">${money(d.net)}</div></div>
+      <div class="stat"><div class="k">Self-employment tax</div><div class="v">${money(annual.se)}</div></div>
+      <div class="stat"><div class="k">Income tax (fed + state)</div><div class="v">${money(annual.income)}</div></div>
+      <div class="stat"><div class="k">Estimated total tax</div><div class="v">${money(annual.total)}</div></div>
+    </div>
+    <h2>Quarterly breakdown</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Quarter</th><th>Payment due</th><th class="num">Sales</th><th class="num">Fees</th><th class="num">Expenses</th><th class="num">Net</th><th class="num">Est. payment</th><th class="paidh">Paid</th></tr></thead>
+      <tbody>${rows.map((r,i) => `<tr class="${r.due<now?"past":""}${paidDate(year,i)?" ispaid":""}"><td>${r.name}</td><td>${r.due.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}${r.due<now?" (past)":""}</td>
+        <td class="num">${money(r.gross)}</td><td class="num">${money(r.fees)}</td><td class="num">${money(r.exp)}</td><td class="num">${money(r.net)}</td><td class="num">${chev("q"+i)}${money(r.t.total)}</td>
+        <td class="paidc">${paidCell(year, i)}</td></tr>
+        ${splitRow("q"+i, r.t)}`).join("")}</tbody>
+      <tfoot><tr><td colspan="2">Year total</td><td class="num">${money(d.gross)}</td><td class="num">${money(d.fees)}</td><td class="num">${money(d.expenses)}</td><td class="num">${money(d.net)}</td><td class="num">${chev("total")}${money(yr.total)}</td><td class="paidc paidsum">${paidSummary(year, rows)}</td></tr>
+        ${splitRow("total", yr)}</tfoot>
+    </table></div>
+    <p class="note">Click the ▸ arrow beside an estimated payment to see how it splits between federal (self-employment tax + federal income tax) and state. Each quarter's payment is based on that quarter's own profit, matching how the IRS “pay as you go” periods work (Jan–Mar, Apr–May, Jun–Aug, Sep–Dec). A quarter with a loss shows $0 and isn't carried forward here.</p>`;
+  document.querySelectorAll("[data-qtog]").forEach(b => b.onclick = () => {
+    const k = b.dataset.qtog, row = $("#split-" + k);
+    row.hidden = !row.hidden;
+    b.textContent = row.hidden ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!row.hidden));
+    if (row.hidden) openQ.delete(k); else openQ.add(k);
+  });
+  const setPaid = async (i, val) => {
+    settings.taxPaid = Object.assign({}, settings.taxPaid);
+    if (val) settings.taxPaid[paidKey(year, i)] = val; else delete settings.taxPaid[paidKey(year, i)];
+    await saveSettings(); renderTaxes();
+  };
+  document.querySelectorAll("[data-paid]").forEach(c => c.onchange = () => setPaid(+c.dataset.paid, c.checked ? todayISO() : ""));
+  document.querySelectorAll("[data-paiddate]").forEach(c => c.onchange = () => setPaid(+c.dataset.paiddate, c.value));
+  const bind = (id,key) => $(id).onchange = async e => { settings[key] = +e.target.value||0; await saveSettings(); renderTaxes(); };
+  if (!ro) { bind("#tSE","seRate"); bind("#tFed","fedRate"); bind("#tState","stateRate"); }
+  bindArchiveBar();
+}
+
+function downloadBackup(){
+  const blob = new Blob([JSON.stringify({version:1, exported:new Date().toISOString(), paintings, expenses, settings, archives})], {type:"application/json"});
+  save(blob, `painting-tracker-backup-${todayISO()}.json`);
+  settings.lastBackup = todayISO(); settings.backupSnooze = ""; saveSettings(); render();
+  toast("Backup downloaded. Check your Downloads folder, then move it somewhere safe.");
+}
+function backupDaysAgo(){
+  const ref = settings.lastBackup || settings.backupSince;
+  if (!ref) return 0;
+  return Math.floor((new Date(todayISO()) - new Date(ref)) / 86400000);
+}
+function backupDue(){
+  if (EMBEDDED || !(paintings.length || expenses.length)) return false;
+  if (settings.backupSnooze && settings.backupSnooze > todayISO()) return false;
+  return backupDaysAgo() >= 7;
+}
+function renderBackup(){
+  $("#main").innerHTML = `
+    <h2 style="margin-top:0">Backup &amp; restore</h2>
+    ${fileSection()}
+    <p class="note" style="margin-top:-6px">Heads-up for first-time users: when you open this file, Chrome or Edge asks "Allow this site to edit the file?". That is normal and keeps the browser from touching files without your say-so. Click <strong>Allow</strong>; it asks again each time because the app is a local file.</p>
+    <p>If you use a data file (above), every change is saved to it automatically, so a cleared browser cache won't lose anything. A separate backup copy is still a good idea (the app reminds you weekly). Downloads go to your browser's Downloads folder, so move the file somewhere safe; in Chrome, Settings → Downloads → “Ask where to save each file” lets you pick a cloud folder directly. Keep it somewhere safe (a cloud drive or USB stick).</p>
+    <div class="bar">
+      <button class="btn" id="bk">Download full backup (.json)</button>
+      <label class="btn ghost" style="margin:0;cursor:pointer">Restore from backup…<input type="file" id="rs" accept=".json" hidden></label>
+    </div>
+    <p class="note">Restoring replaces everything currently in the app with the contents of the backup file. Past years are archived automatically (see Archives on Sales &amp; Expenses and Quarterly Taxes), and those archives are included in backups and in your data file.</p>`;
+  if ($("#fcreate")) $("#fcreate").onclick = createFile;
+  if ($("#fopen")) $("#fopen").onclick = openFile;
+  $("#bk").onclick = downloadBackup;
+  $("#rs").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; await restoreFromFile(f); };
+}
+
+/* ---------- export ---------- */
+function save(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const csvCell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+function downloadCSV(y, src = liveSrc()){
+  const d = yearData(y, src);
+  const lines = [["Date","Title","Size","Buyer","Sale price","Fees","Net","Inventory #","Sold through","Commission %"].map(csvCell).join(",")];
+  d.sold.forEach(p => lines.push([p.soldDate,p.title,sizeText(p),p.buyer||"",(+p.soldPrice||0).toFixed(2),(+p.fees||0).toFixed(2),((+p.soldPrice||0)-(+p.fees||0)).toFixed(2),p.inv||"",p.soldThrough||"",p.commissionRate ?? ""].map(csvCell).join(",")));
+  save(new Blob([lines.join("\r\n")], {type:"text/csv"}), `sales-${y}.csv`);
+}
+function loadSheetJS(){
+  return new Promise((res, rej) => {
+    if (window.XLSX) return res();
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload = res; s.onerror = () => rej(new Error("offline"));
+    document.head.appendChild(s);
+  });
+}
+async function downloadXLSX(y, src = liveSrc()){
+  try { await loadSheetJS(); }
+  catch { await uiAlert("The Excel export needs an internet connection the first time. Downloading a CSV instead."); return downloadCSV(y, src); }
+  const d = yearData(y, src), qs = taxQuarters(y, src), info = quarterInfo(y);
+  const wb = XLSX.utils.book_new();
+  const sales = [["Date","Title","Size","Buyer","Sale price","Fees","Net","Inventory #","Sold through","Commission %"]];
+  d.sold.forEach((p,i) => sales.push([p.soldDate,p.title,sizeText(p),p.buyer||"",+p.soldPrice||0,+p.fees||0,fcell(`E${i+2}-F${i+2}`, (+p.soldPrice||0)-(+p.fees||0)),p.inv||"",p.soldThrough||"",p.commissionRate ?? ""]));
+  const n = d.sold.length;
+  sales.push(["Total","","","",fcell(sumF("E",n), d.gross),fcell(sumF("F",n), d.fees),fcell(sumF("G",n), d.gross-d.fees)]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sales), `Sales ${y}`);
+  const ex = [["Date","Description","Category","Amount"]];
+  d.exp.forEach(e => ex.push([e.date,e.desc,catName(e.cat),+e.amount||0]));
+  ex.push(["Total","","",fcell(sumF("D",d.exp.length), d.expenses)]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ex), `Expenses ${y}`);
+  const tx = [["Quarter","Due","Sales","Fees","Expenses","Net profit","Est. SE tax","Est. income tax","Est. payment","Est. federal (SE + income)","Est. state"]];
+  qs.forEach((x,i) => { const net=x.gross-x.fees-x.exp, t=taxOn(net, src.settings);
+    tx.push([info[i].name, info[i].due.toISOString().slice(0,10), x.gross, x.fees, x.exp, net, +t.se.toFixed(2), +t.income.toFixed(2), +t.total.toFixed(2), +t.federal.toFixed(2), +t.state.toFixed(2)]); });
+  tx.push([]); tx.push(["Rates used (%)", "SE", src.settings.seRate, "Federal", src.settings.fedRate, "State", src.settings.stateRate]);
+  tx.push(["Planning estimate only; not tax advice."]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tx), `Tax estimate ${y}`);
+  XLSX.writeFile(wb, `Painting-sales-${y}.xlsx`);
+}
+
+/* ---------- dialogs ---------- */
+let editingId = null, editImgs = [];
+function openPainting(p){
+  editingId = p ? p.id : null;
+  $("#dlgTitle").textContent = p ? "Edit painting" : "Add painting";
+  $("#pTitle").value = p?.title || "";
+  $("#pInv").value = p?.inv || ""; $("#pYear").value = (p && addedYear(p)) || new Date().getFullYear(); $("#pW").value = p?.w ?? ""; $("#pH").value = p?.h ?? "";
+  $("#pU").value = p?.unit || "in"; $("#pDesc").value = p?.description || "";
+  $("#pPrice").value = p?.price ?? ""; fillLocationSelect(p?.location || "");
+  $("#pImg").value = "";
+  editImgs = p ? imgsOf(p).slice() : []; renderImgStrip();
+  $("#dlgPainting").showModal();
+}
+$("#pCancel").onclick = () => $("#dlgPainting").close();
+function renderImgStrip(){
+  $("#pImgs").innerHTML = editImgs.map((src,i) => `<div class="imgslot"><img src="${src}" alt=""><div class="slotbar">${i===0 ? "<span>Main</span>" : `<button type="button" data-main="${i}">Make main</button>`}<button type="button" data-rm="${i}">Remove</button></div></div>`).join("");
+  $("#pImg").disabled = editImgs.length >= 3;
+  $("#pImgNote").textContent = editImgs.length >= 3 ? "3 of 3 images added. Remove one to add another." : `${editImgs.length} of 3 images added. Extra photos are stored at a slightly smaller size to keep your data file light.`;
+}
+$("#pImgs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.main !== undefined) { const [x] = editImgs.splice(+b.dataset.main, 1); editImgs.unshift(x); }
+  else if (b.dataset.rm !== undefined) editImgs.splice(+b.dataset.rm, 1);
+  renderImgStrip();
+};
+$("#pImg").onchange = async e => {
+  const files = [...e.target.files].slice(0, 3 - editImgs.length);
+  for (const f of files) {
+    try { editImgs.push(await resizeImage(f, editImgs.length === 0 ? 1200 : 900)); }
+    catch (err) { await uiAlert(err.message); }
+  }
+  e.target.value = ""; renderImgStrip();
+};
+$("#fPainting").onsubmit = async e => {
+  e.preventDefault();
+  const old = editingId ? paintings.find(p=>p.id===editingId) : null;
+  const rec = Object.assign({status:"available"}, old || {}, {
+    title: $("#pTitle").value.trim(),
+    inv: $("#pInv").value.trim(),
+    yearAdded: Math.round(+$("#pYear").value) || new Date().getFullYear(),
+    w: $("#pW").value==="" ? null : +$("#pW").value,
+    h: $("#pH").value==="" ? null : +$("#pH").value,
+    unit: $("#pU").value, description: $("#pDesc").value.trim(),
+    price: $("#pPrice").value==="" ? null : +$("#pPrice").value,
+    location: $("#pLoc").value === "__new" ? "" : $("#pLoc").value
+  });
+  rec.images = editImgs.slice(0, 3); delete rec.image;
+  if (!old) rec.created = todayISO();
+  await put("paintings", rec);
+  paintings = await getAll("paintings");
+  $("#dlgPainting").close(); render();
+};
+
+let sellingId = null;
+function openSold(p){
+  sellingId = p.id;
+  $("#soldName").textContent = p.title;
+  $("#sDate").value = todayISO(); $("#sPrice").value = p.price ?? ""; $("#sFees").value = 0; $("#sBuyer").value = "";
+  fillSoldThrough(locByName(p.location) ? p.location : ""); recalcComm();
+  $("#dlgSold").showModal();
+}
+$("#sCancel").onclick = () => $("#dlgSold").close();
+$("#fSold").onsubmit = async e => {
+  e.preventDefault();
+  const p = paintings.find(x => x.id===sellingId);
+  const via = $("#sThrough").value, loc = locByName(via);
+  const comm = +$("#sComm").value || 0, other = +$("#sFees").value || 0;
+  Object.assign(p, {status:"sold", soldDate:$("#sDate").value, soldPrice:+$("#sPrice").value, soldThrough:via,
+    commissionRate: loc ? loc.commission : 0, commission:comm, otherFees:other, fees:comm + other, buyer:$("#sBuyer").value.trim()});
+  await put("paintings", p);
+  year = yearOf(p.soldDate);
+  $("#dlgSold").close(); render();
+};
+
+$("#vClose").onclick = () => $("#dlgView").close();
+
+/* ---------- events ---------- */
+$("#nav").onclick = e => { const b = e.target.closest("[data-tab]"); if (b){ tab = b.dataset.tab; if (tab !== "sales" && tab !== "taxes") viewArchive = null; render(); } };
+$("#year").onchange = e => { year = +e.target.value; render(); };
+$("#main").onchange = async e => {
+  const sel = e.target.closest("[data-expcat]"); if (!sel) return;
+  const x = expenses.find(z => z.id === +sel.dataset.expcat); if (!x) return;
+  x.cat = sel.value; await put("expenses", x);
+};
+$("#main").onclick = async e => {
+  const t = e.target.closest("[data-edit],[data-sell],[data-unsell],[data-del],[data-view],[data-delexp]");
+  if (!t) return;
+  const find = id => paintings.find(p => p.id === +id);
+  if (t.dataset.edit) openPainting(find(t.dataset.edit));
+  else if (t.dataset.sell) openSold(find(t.dataset.sell));
+  else if (t.dataset.unsell) {
+    if (!await uiConfirm("Undo this sale and mark the painting available again? It will be removed from the sales ledger.")) return;
+    const p = find(t.dataset.unsell);
+    Object.assign(p, {status:"available", soldDate:null, soldPrice:null, fees:null, buyer:"", soldThrough:null, commissionRate:null, commission:null, otherFees:null});
+    await put("paintings", p); render();
+  }
+  else if (t.dataset.del) {
+    const p = find(t.dataset.del);
+    if (!await uiConfirm(`Delete “${p.title}”? This can't be undone.` + (p.status==="sold" ? "\n\nIt is recorded as sold, so deleting it also removes that sale from your yearly totals." : ""))) return;
+    await del("paintings", p.id); paintings = await getAll("paintings"); render();
+  }
+  else if (t.dataset.view) {
+    const p = find(t.dataset.view); const im = imgsOf(p); if (!im.length) return;
+    $("#vTitle").textContent = p.title; $("#vImg").src = im[0];
+    $("#vThumbs").innerHTML = im.length > 1 ? im.map((src,i) => `<img src="${src}" data-vi="${i}" class="${i===0?"on":""}" alt="">`).join("") : "";
+    $("#vThumbs").onclick = ev => { const i = ev.target.dataset.vi; if (i === undefined) return; $("#vImg").src = im[+i]; document.querySelectorAll("#vThumbs img").forEach(x => x.classList.toggle("on", x === ev.target)); };
+    $("#dlgView").showModal();
+  }
+  else if (t.dataset.delexp) {
+    if (!await uiConfirm("Remove this expense?")) return;
+    await del("expenses", +t.dataset.delexp); expenses = await getAll("expenses"); render();
+  }
+};
+
+/* ---------- expense categories (mapped to IRS Schedule C lines, for reference) ---------- */
+const EXP_CATS = [
+  {id:"adv",   name:"Advertising & marketing",                 line:"8"},
+  {id:"car",   name:"Car & truck",                             line:"9"},
+  {id:"labor", name:"Contract labor",                          line:"11"},
+  {id:"ins",   name:"Insurance",                               line:"15"},
+  {id:"legal", name:"Legal & professional services",           line:"17"},
+  {id:"office",name:"Office expense",                          line:"18"},
+  {id:"rent",  name:"Rent or lease (studio, equipment)",       line:"20b"},
+  {id:"repair",name:"Repairs & maintenance",                   line:"21"},
+  {id:"supply",name:"Supplies (paint, canvas, brushes, frames)", line:"22"},
+  {id:"tax",   name:"Taxes & licenses",                        line:"23"},
+  {id:"travel",name:"Travel",                                  line:"24a"},
+  {id:"meals", name:"Meals",                                   line:"24b"},
+  {id:"util",  name:"Utilities",                               line:"25"},
+  {id:"subs",  name:"Subscriptions & dues",                    line:"27a"},
+  {id:"other", name:"Other (show fees, shipping supplies, etc.)", line:"27a"}
+];
+const catName = id => (EXP_CATS.find(c => c.id === id) || {name:"Uncategorized"}).name;
+const catOptions = sel => EXP_CATS.map(c => `<option value="${c.id}"${c.id===sel?" selected":""}>${esc(c.name)}</option>`).join("");
+
+/* ---------- spreadsheet helpers (explicit formula cells carry a cached value) ---------- */
+const r2 = n => Math.round((+n||0) * 100) / 100;
+const fcell = (f, v) => ({t:"n", f, v:r2(v)});
+const sumF = (col, n) => n ? `SUM(${col}2:${col}${n+1})` : "0";
+const acct = n => n < 0 ? "(" + money(-n) + ")" : money(n);
+
+/* ---------- profit & loss ---------- */
+// A sale's deductions: "commission" is what the sales channel keeps; anything else (shipping etc.) is "other".
+// Sales recorded before commissions existed only have a single "fees" figure, which is treated as commission.
+function saleParts(p){
+  const price = +p.soldPrice || 0, fees = +p.fees || 0;
+  if (p.commission != null) return {price, comm:+p.commission || 0, other:+p.otherFees || 0};
+  return {price, comm:fees, other:0};
+}
+function plData(y, src = liveSrc()){
+  const d = yearData(y, src);
+  let gross = 0, comm = 0, other = 0;
+  const byLoc = {};
+  d.sold.forEach(p => {
+    const x = saleParts(p);
+    gross += x.price; comm += x.comm; other += x.other;
+    const k = p.soldThrough || "(not recorded)";
+    const r = byLoc[k] || (byLoc[k] = {count:0, sales:0, comm:0, other:0});
+    r.count++; r.sales += x.price; r.comm += x.comm; r.other += x.other;
+  });
+  const amt = {}; let unc = 0, uncCount = 0;
+  d.exp.forEach(e => {
+    const a = +e.amount || 0;
+    if (EXP_CATS.some(c => c.id === e.cat)) amt[e.cat] = (amt[e.cat] || 0) + a; else { unc += a; uncCount++; }
+  });
+  const lines = [];
+  if (comm) lines.push({name:"Commissions (galleries and other sales channels)", line:"10", amount:comm});
+  EXP_CATS.forEach(c => { if (amt[c.id]) lines.push({name:c.name, line:c.line, amount:amt[c.id], id:c.id}); });
+  if (other) lines.push({name:"Other selling costs (shipping, etc.)", line:"27a", amount:other});
+  if (unc) lines.push({name:"Uncategorized expenses", line:"", amount:unc, unc:true});
+  const totalExp = lines.reduce((a,l) => a + l.amount, 0);
+  return {d, gross, comm, other, lines, totalExp, net: gross - totalExp, byLoc, uncCount};
+}
+
+function renderPL(){
+  const year = curYear(), src = curSrc(), ro = !!src.archive;   // ro: viewing an archive
+  const y = year, pl = plData(y, src), name = src.settings.bizName || "";
+  const prepared = new Date().toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"});
+  const row = l => `<tr><td>${esc(l.name)}${l.unc ? ' <span class="meta">(choose a category on the Sales &amp; Expenses page)</span>' : ""}</td><td class="ln">${l.line ? "Line " + esc(l.line) : ""}</td><td class="num">${money(l.amount)}</td></tr>`;
+  const locRows = Object.entries(pl.byLoc).sort((a,b) => b[1].sales - a[1].sales).map(([k,r]) =>
+    `<tr><td>${esc(k)}</td><td class="num">${r.count}</td><td class="num">${money(r.sales)}</td><td class="num">${money(r.comm)}</td><td class="num">${money(r.other)}</td><td class="num">${money(r.sales-r.comm-r.other)}</td></tr>`).join("");
+  const sold = pl.d.sold, exp = pl.d.exp;
+  $("#main").innerHTML = `
+    <div class="bar noprint">
+      <button class="btn ghost" id="plBack">← Sales &amp; Expenses</button>
+      <button class="btn" id="plPrint">Print / Save as PDF</button>
+      <button class="btn ghost" id="plXlsx">Download Excel</button>
+    </div>
+    ${ro ? archiveNotice(src.archive, false) : ""}
+    ${(!ro && pl.uncCount) ? `<div class="banner noprint" style="border:1px solid var(--banner-line);border-radius:8px;margin-bottom:14px"><div><strong>${pl.uncCount} expense${pl.uncCount===1?" has":"s have"} no category.</strong> ${pl.uncCount===1?"It is":"They are"} listed as “Uncategorized” below. Choose a category for each on the Sales &amp; Expenses page so they land on the right line.</div></div>` : ""}
+    <div class="noprint" style="max-width:420px;margin-bottom:16px"><label style="margin-top:0">Name or business (printed on the report)</label><input id="plName" value="${esc(name)}" placeholder="Optional"${ro ? " disabled" : ""}></div>
+    <article class="pl">
+      <div class="plt">Profit &amp; Loss Statement</div>
+      <div class="plwho" id="plWho">${esc(name)}</div>
+      <div class="meta">Tax year ${y} · Prepared ${prepared}${ro ? " · From the archive saved " + esc(archiveDate(src.archive.archivedAt)) : ""}</div>
+      <table>
+        <thead><tr><th>Description</th><th>Schedule C ref.</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr class="sec"><td colspan="3">Income</td></tr>
+          <tr><td>Gross receipts from sales of paintings</td><td class="ln">Line 1</td><td class="num">${money(pl.gross)}</td></tr>
+          <tr class="tot"><td>Gross income</td><td class="ln">Line 7</td><td class="num">${money(pl.gross)}</td></tr>
+          <tr class="sec"><td colspan="3">Expenses</td></tr>
+          ${pl.lines.length ? pl.lines.map(row).join("") : `<tr><td colspan="3" class="meta">No expenses recorded for ${y}.</td></tr>`}
+          <tr class="tot"><td>Total expenses</td><td class="ln">Line 28</td><td class="num">${money(pl.totalExp)}</td></tr>
+          <tr class="grand"><td>Net profit (loss)</td><td class="ln">Line 31</td><td class="num">${acct(pl.net)}</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Sales by location</h3>
+      <table>
+        <thead><tr><th>Location</th><th class="num">Sold</th><th class="num">Gross sales</th><th class="num">Commission</th><th class="num">Other fees</th><th class="num">Net received</th></tr></thead>
+        <tbody>${locRows || `<tr><td colspan="6" class="meta">No sales recorded for ${y}.</td></tr>`}</tbody>
+      </table>
+
+      <h3 class="pagebreak">Sales detail</h3>
+      <table>
+        <thead><tr><th>Date</th><th>Inv. #</th><th>Title</th><th>Sold through</th><th class="num">Sale price</th><th class="num">Commission &amp; fees</th><th class="num">Net</th></tr></thead>
+        <tbody>${sold.length ? sold.map(p => { const x = saleParts(p); return `<tr><td>${esc(p.soldDate)}</td><td>${esc(p.inv||"")}</td><td>${esc(p.title)}</td><td>${esc(p.soldThrough||"")}</td><td class="num">${money(x.price)}</td><td class="num">${money(x.comm+x.other)}</td><td class="num">${money(x.price-x.comm-x.other)}</td></tr>`; }).join("")
+          : `<tr><td colspan="7" class="meta">No sales recorded for ${y}.</td></tr>`}</tbody>
+        <tfoot><tr class="tot"><td colspan="4">Total</td><td class="num">${money(pl.gross)}</td><td class="num">${money(pl.comm+pl.other)}</td><td class="num">${money(pl.gross-pl.comm-pl.other)}</td></tr></tfoot>
+      </table>
+
+      <h3>Expense detail</h3>
+      <table>
+        <thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th></tr></thead>
+        <tbody>${exp.length ? exp.map(e => `<tr><td>${esc(e.date)}</td><td>${esc(e.desc)}</td><td>${esc(catName(e.cat))}</td><td class="num">${money(e.amount)}</td></tr>`).join("")
+          : `<tr><td colspan="4" class="meta">No expenses recorded for ${y}.</td></tr>`}</tbody>
+        <tfoot><tr class="tot"><td colspan="3">Total (excludes commissions and selling fees shown above)</td><td class="num">${money(exp.reduce((a,e) => a + (+e.amount||0), 0))}</td></tr></tfoot>
+      </table>
+
+      <div class="plnotes meta">
+        Cash basis: a sale counts in the year of its sale date, and an expense in the year of its expense date.<br>
+        Prepared from your own records to help complete your tax return (for example IRS Schedule C, Profit or Loss From Business). Line numbers are for reference only and can change from year to year, so confirm them against the current form or with a tax professional. This is not tax advice.
+        ${pl.lines.some(l => l.id === "meals") ? "<br>Meals are generally only partly deductible; your tax preparer will apply the limit." : ""}
+      </div>
+    </article>`;
+  $("#plBack").onclick = () => { tab = "sales"; render(); };
+  $("#plPrint").onclick = () => window.print();
+  $("#plXlsx").onclick = () => downloadPL(y, src);
+  $("#plName").oninput = e => { $("#plWho").textContent = e.target.value; };
+  $("#plName").onchange = async e => { settings.bizName = e.target.value.trim(); await saveSettings(); };
+}
+
+function buildPLWorkbook(y, src = liveSrc()){
+  const pl = plData(y, src), wb = XLSX.utils.book_new();
+  const money$ = '$#,##0.00;($#,##0.00)';
+  const fmt = (ws, cols) => Object.keys(ws).forEach(a => {
+    const m = /^([A-Z]+)\d+$/.exec(a);
+    if (m && cols.includes(m[1]) && ws[a].t === "n") ws[a].z = money$;
+  });
+
+  // Sheet 1: the P&L itself, with live formulas for the totals
+  const rows = [["Profit & Loss Statement"], [src.settings.bizName || "", "Tax year " + y], [], ["INCOME", "Schedule C line", "Amount"]];
+  const gRow = rows.length + 1;
+  rows.push(["Gross receipts from sales of paintings", "1", r2(pl.gross)]);
+  const giRow = rows.length + 1;
+  rows.push(["Gross income", "7", fcell(`C${gRow}`, pl.gross)]);
+  rows.push([]);
+  rows.push(["EXPENSES", "Schedule C line", "Amount"]);
+  const first = rows.length + 1;
+  pl.lines.forEach(l => rows.push([l.name, l.line, r2(l.amount)]));
+  const last = rows.length, teRow = rows.length + 1;
+  rows.push(["Total expenses", "28", fcell(pl.lines.length ? `SUM(C${first}:C${last})` : "0", pl.totalExp)]);
+  rows.push([]);
+  rows.push(["NET PROFIT (LOSS)", "31", fcell(`C${giRow}-C${teRow}`, pl.net)]);
+  rows.push([]);
+  rows.push(["SALES BY LOCATION", "Sold", "Gross sales", "Commission", "Other fees", "Net received"]);
+  Object.entries(pl.byLoc).sort((a,b) => b[1].sales - a[1].sales).forEach(([k,r]) =>
+    rows.push([k, r.count, r2(r.sales), r2(r.comm), r2(r.other), r2(r.sales - r.comm - r.other)]));
+  rows.push([]);
+  rows.push(["Cash basis, prepared from your own records. Line numbers are for reference and may change; confirm with the current form or a tax professional. Not tax advice."]);
+  const ws1 = XLSX.utils.aoa_to_sheet(rows);
+  ws1["!cols"] = [{wch:56}, {wch:16}, {wch:16}, {wch:14}, {wch:14}, {wch:16}];
+  fmt(ws1, ["C","D","E","F"]);
+  XLSX.utils.book_append_sheet(wb, ws1, `P&L ${y}`);
+
+  // Sheet 2: sales detail
+  const sd = [["Date","Inv. #","Title","Sold through","Sale price","Commission","Other fees","Net"]];
+  pl.d.sold.forEach((p,i) => { const x = saleParts(p);
+    sd.push([p.soldDate, p.inv||"", p.title, p.soldThrough||"", r2(x.price), r2(x.comm), r2(x.other), fcell(`E${i+2}-F${i+2}-G${i+2}`, x.price-x.comm-x.other)]); });
+  const n = pl.d.sold.length;
+  sd.push(["Total","","","", fcell(sumF("E",n), pl.gross), fcell(sumF("F",n), pl.comm), fcell(sumF("G",n), pl.other), fcell(sumF("H",n), pl.gross-pl.comm-pl.other)]);
+  const ws2 = XLSX.utils.aoa_to_sheet(sd);
+  ws2["!cols"] = [{wch:12}, {wch:12}, {wch:34}, {wch:24}, {wch:14}, {wch:14}, {wch:14}, {wch:14}];
+  fmt(ws2, ["E","F","G","H"]);
+  XLSX.utils.book_append_sheet(wb, ws2, "Sales detail");
+
+  // Sheet 3: expense detail
+  const ed = [["Date","Description","Category","Amount"]];
+  pl.d.exp.forEach(e => ed.push([e.date, e.desc, catName(e.cat), r2(e.amount)]));
+  const m = pl.d.exp.length;
+  ed.push(["Total","","", fcell(sumF("D",m), pl.d.exp.reduce((a,e) => a + (+e.amount||0), 0))]);
+  const ws3 = XLSX.utils.aoa_to_sheet(ed);
+  ws3["!cols"] = [{wch:12}, {wch:40}, {wch:42}, {wch:14}];
+  fmt(ws3, ["D"]);
+  XLSX.utils.book_append_sheet(wb, ws3, "Expense detail");
+  return wb;
+}
+async function downloadPL(y, src = liveSrc()){
+  try { await loadSheetJS(); }
+  catch { await uiAlert("The Excel download needs an internet connection the first time. Use “Print / Save as PDF” instead."); return; }
+  XLSX.writeFile(buildPLWorkbook(y, src), `Profit-and-Loss-${y}.xlsx`);
+}
+
+/* ---------- Admin: alerts, locations, backup ---------- */
+function renderAdmin(){
+  ({alerts:renderAlerts, locations:renderLocations, backup:renderBackup})[adminTab]();
+  const n = alertList().length;
+  const items = [["alerts", "Alerts" + (n ? ` <span class="navbadge">${n}</span>` : "")], ["locations", "Locations"], ["backup", "Backup &amp; Restore"]];
+  $("#main").insertAdjacentHTML("afterbegin",
+    `<div class="subnav">${items.map(([k,l]) => `<button data-sub="${k}" class="${k===adminTab?"on":""}">${l}</button>`).join("")}</div>`);
+  document.querySelectorAll(".subnav button").forEach(b => b.onclick = () => { adminTab = b.dataset.sub; render(); });
+}
+
+/* ---------- alerts: unsold paintings that have been around too long ---------- */
+function addDays(iso, n){
+  const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+// Age starts the day the painting was added. If you set "Year added" earlier than the year it was entered
+// (cataloging older work), the age counts from the middle of that earlier year.
+function ageStart(p){
+  const cy = p.created ? yearOf(p.created) : null;
+  if (p.yearAdded && (!cy || p.yearAdded < cy)) return p.yearAdded + "-07-01";
+  return p.created || null;
+}
+function ageDays(p){
+  const st = ageStart(p); if (!st) return null;
+  return Math.floor((new Date(todayISO() + "T00:00:00") - new Date(st + "T00:00:00")) / 86400000);
+}
+function ageText(d){
+  if (d < 60) return d + " days";
+  if (d < 730) return d + " days (about " + Math.round(d/30.4) + " months)";
+  return d + " days (about " + (d/365).toFixed(1) + " years)";
+}
+function alertList(){
+  const today = todayISO();
+  return paintings.filter(p => {
+    const a = ageDays(p);
+    return p.status !== "sold" && a !== null && a >= settings.alertDays && !(p.snoozedUntil && p.snoozedUntil > today);
+  }).sort((a,b) => ageDays(b) - ageDays(a));
+}
+function renderAlerts(){
+  const list = alertList(), today = todayISO();
+  const snoozed = paintings.filter(p => p.status !== "sold" && p.snoozedUntil && p.snoozedUntil > today);
+  const rows = list.map(p => {
+    const im = imgsOf(p);
+    return `<tr>
+      <td style="width:70px"><div class="rthumb" data-view="${p.id}">${im.length ? `<img src="${im[0]}" alt="">` : ""}</div></td>
+      <td>${esc(p.inv||"")}</td>
+      <td><strong>${esc(p.title)}</strong></td>
+      <td>${esc(p.location||"")}</td>
+      <td class="num">${p.price ? money(p.price) : ""}</td>
+      <td>${esc(ageText(ageDays(p)))}</td>
+      <td class="acts"><button class="btn small" data-edit="${p.id}">Edit price / location</button>
+        <button class="btn small ghost" data-snooze="${p.id}">Snooze ${settings.snoozeDays} days</button></td></tr>`;
+  }).join("");
+  $("#main").innerHTML = `
+    <h2 style="margin-top:0">Alerts</h2>
+    <p class="note">Unsold paintings show up here once they've been in your inventory for the number of days below. Use <strong>Edit</strong> to lower the price or move one to another location, or plan a sale. Then <strong>Snooze</strong> it to be reminded again later.</p>
+    <div class="settings" style="margin-bottom:18px">
+      <div><label>Alert me when an unsold painting is this many days old</label><input id="aDays" type="number" min="1" step="1" value="${settings.alertDays}"></div>
+      <div><label>After I snooze, remind me again in (days)</label><input id="aSnooze" type="number" min="1" step="1" value="${settings.snoozeDays}"></div>
+    </div>
+    ${list.length ? `<div class="tablewrap"><table>
+      <thead><tr><th></th><th>Inv. #</th><th>Title</th><th>Location</th><th class="num">Price</th><th>Time in inventory</th><th></th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`
+      : `<div class="empty">No alerts right now. Every unsold painting is under ${settings.alertDays} days old${snoozed.length ? " or snoozed" : ""}.</div>`}
+    ${snoozed.length ? `<p class="note">${snoozed.length} painting${snoozed.length===1?" is":"s are"} snoozed. <button class="btn small ghost" id="clearSnooze">Clear all snoozes</button></p>` : ""}`;
+  const bindNum = (id, key, dflt) => $(id).onchange = async e => {
+    settings[key] = Math.max(1, Math.round(+e.target.value) || dflt); await saveSettings(); render();
+  };
+  bindNum("#aDays", "alertDays", 180); bindNum("#aSnooze", "snoozeDays", 90);
+  document.querySelectorAll("[data-snooze]").forEach(b => b.onclick = async () => {
+    const p = paintings.find(x => x.id === +b.dataset.snooze);
+    p.snoozedUntil = addDays(todayISO(), settings.snoozeDays); await put("paintings", p); render();
+  });
+  if ($("#clearSnooze")) $("#clearSnooze").onclick = async () => {
+    for (const p of snoozed) { p.snoozedUntil = null; await put("paintings", p); }
+    render();
+  };
+}
+
+/* ---------- locations (galleries, studio, shows) ---------- */
+const blankLoc = name => ({name, commission:0, contact:"", email:"", phone:""});
+const locByName = n => settings.locations.find(l => l.name === n);
+let lastLoc = "";
+const locOptions = () => settings.locations.map(l => `<option value="${esc(l.name)}">${esc(l.name)}</option>`).join("");
+
+function fillLocationSelect(sel){
+  lastLoc = sel;
+  const s = $("#pLoc");
+  s.innerHTML = `<option value="">— none —</option>` + locOptions() + `<option value="__new">+ Add new location…</option>`;
+  s.value = sel;
+}
+$("#pLoc").onchange = async e => {
+  if (e.target.value !== "__new") { lastLoc = e.target.value; return; }
+  const loc = await openLocationDialog(null);
+  fillLocationSelect(loc ? loc.name : lastLoc);
+};
+
+/* Add/edit location dialog */
+let locResolve = null, locEditing = null;
+function openLocationDialog(existing){
+  locEditing = existing;
+  $("#lTitle").textContent = existing ? "Edit location" : "Add location";
+  $("#lcName").value = existing ? existing.name : "";
+  $("#lcComm").value = existing ? existing.commission : "";
+  $("#lcContact").value = existing?.contact || ""; $("#lcEmail").value = existing?.email || ""; $("#lcPhone").value = existing?.phone || "";
+  $("#dlgLoc").showModal();
+  return new Promise(res => { locResolve = res; });
+}
+function finishLoc(v){ if (locResolve) { const r = locResolve; locResolve = null; r(v); } }
+$("#lcCancel").onclick = () => { $("#dlgLoc").close(); finishLoc(null); };
+$("#dlgLoc").addEventListener("cancel", () => finishLoc(null));
+$("#fLocDlg").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("#lcName").value.trim();
+  if (settings.locations.some(l => l !== locEditing && l.name.toLowerCase() === name.toLowerCase())) return uiAlert("A location with that name already exists.");
+  const rate = parseFloat($("#lcComm").value);
+  if (!(rate >= 0 && rate <= 100)) return uiAlert("Enter a commission between 0 and 100.");
+  const data = {name, commission:rate, contact:$("#lcContact").value.trim(), email:$("#lcEmail").value.trim(), phone:$("#lcPhone").value.trim()};
+  let result;
+  if (locEditing) {
+    const old = locEditing.name;
+    Object.assign(locEditing, data); result = locEditing;
+    if (old !== name) for (const p of paintings) {
+      let ch = false;
+      if (p.location === old) { p.location = name; ch = true; }
+      if (p.soldThrough === old) { p.soldThrough = name; ch = true; }
+      if (ch) await put("paintings", p);
+    }
+  } else { settings.locations.push(data); result = data; }
+  await saveSettings();
+  $("#dlgLoc").close(); finishLoc(result);
+  render();
+};
+
+async function normalizeLocations(){
+  let changed = false;
+  if (!Array.isArray(settings.locations)) { settings.locations = []; changed = true; }
+  settings.locations = settings.locations.map(l => { if (typeof l === "string") { changed = true; return blankLoc(l); } return l; });
+  for (const p of paintings) if (p.location && !locByName(p.location)) { settings.locations.push(blankLoc(p.location)); changed = true; }
+  if (changed) await saveSettings();
+}
+
+function renderLocations(){
+  const counts = {}; paintings.forEach(p => { if (p.location) counts[p.location] = (counts[p.location]||0)+1; });
+  $("#main").innerHTML = `
+    <h2 style="margin-top:0">Locations</h2>
+    <p class="note">Your studio, galleries, and shows. These fill the Location drop-down when you add a painting and the “Sold through” drop-down when you mark one sold. The commission % is the share the location keeps, and it's applied automatically to the sale.</p>
+    <div class="bar"><button class="btn" id="addLoc">+ Add location</button></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Location</th><th class="num">Commission</th><th>Contact</th><th>Email</th><th>Phone</th><th class="num">Paintings</th><th></th></tr></thead>
+      <tbody>${settings.locations.length ? settings.locations.map((l,i) => `<tr><td>${esc(l.name)}</td><td class="num">${esc(l.commission)}%</td>
+        <td>${esc(l.contact||"")}</td><td>${l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : ""}</td><td>${esc(l.phone||"")}</td>
+        <td class="num">${counts[l.name]||0}</td>
+        <td class="num" style="white-space:nowrap"><button class="btn small ghost" data-ledit="${i}">Edit</button> <button class="btn small danger" data-ldel="${i}">Remove</button></td></tr>`).join("")
+        : `<tr><td colspan="7" class="meta">No locations yet.</td></tr>`}</tbody>
+    </table></div>`;
+  $("#addLoc").onclick = () => openLocationDialog(null);
+  document.querySelectorAll("[data-ledit]").forEach(b => b.onclick = () => openLocationDialog(settings.locations[+b.dataset.ledit]));
+  document.querySelectorAll("[data-ldel]").forEach(b => b.onclick = () => removeLocation(+b.dataset.ldel));
+}
+async function removeLocation(i){
+  const old = settings.locations[i].name;
+  const n = paintings.filter(p => p.location === old).length;
+  if (!await uiConfirm(n ? `${n} painting(s) are at “${old}”. Remove it anyway? Those paintings will be set to no location. Past sales keep their record of it.` : `Remove “${old}”?`)) return;
+  settings.locations.splice(i,1); await saveSettings();
+  for (const p of paintings) if (p.location === old) { p.location = ""; await put("paintings", p); }
+  render();
+}
+
+/* Mark-sold dialog: sold-through location and commission */
+function fillSoldThrough(sel){
+  const s = $("#sThrough");
+  s.innerHTML = `<option value="" disabled>— choose location —</option>` + locOptions() + `<option value="__new">+ Add new location…</option>`;
+  s.value = sel;
+}
+function recalcComm(){
+  const loc = locByName($("#sThrough").value), price = +$("#sPrice").value || 0;
+  if (!loc) { $("#sComm").value = "0.00"; $("#sNote").textContent = ""; return; }
+  $("#sComm").value = (price * loc.commission / 100).toFixed(2);
+  $("#sNote").textContent = `${loc.name} keeps ${loc.commission}% (${money(price * loc.commission / 100)}). You can adjust the amount if the actual commission differs.`;
+}
+$("#sPrice").oninput = recalcComm;
+$("#sThrough").onchange = async e => {
+  if (e.target.value === "__new") {
+    const loc = await openLocationDialog(null);
+    fillSoldThrough(loc ? loc.name : "");
+  }
+  recalcComm();
+};
+
+/* ---------- data file (File System Access API: Chrome, Edge) ---------- */
+const FS_OK = "showSaveFilePicker" in window && "showOpenFilePicker" in window;
+// Inside another app's preview (an iframe) browsers block the file picker and pop-up boxes.
+const EMBEDDED = (() => { try { return window.top !== window.self; } catch { return true; } })();
+const FILE_TYPES = [{description:"Painting Tracker data", accept:{"application/json":[".json"]}}];
+
+function touched(){
+  if (suspendSave || !fileHandle || fileState !== "ready") return;
+  clearTimeout(saveTimer); saveInfo = "saving"; updateStatus();
+  saveTimer = setTimeout(writeFile, 500);
+}
+async function snapshot(){
+  return JSON.stringify({version:1, app:"painting-tracker", saved:new Date().toISOString(),
+    paintings: await getAll("paintings"), expenses: await getAll("expenses"), settings, archives: await getAll("archives")});
+}
+async function writeFile(){
+  try {
+    const w = await fileHandle.createWritable();
+    await w.write(await snapshot());
+    await w.close();
+    saveInfo = "";
+  } catch (err) { saveInfo = "error: " + err.message; }
+  updateStatus();
+}
+function updateStatus(){
+  const el = $("#filestatus"); if (!el) return;
+  let t, cls = "warn";
+  if (fileState === "ready") {
+    if (saveInfo === "saving") { t = "Saving…"; cls = ""; }
+    else if (saveInfo.startsWith("error")) t = "Couldn't save to file (" + saveInfo.slice(7) + ")";
+    else { t = "Saved to " + fileHandle.name; cls = "ok"; }
+  } else if (fileState === "none") t = FS_OK ? "Not saved to a file yet" : "Browser storage only";
+  else t = "Data file not connected";
+  el.textContent = t; el.className = cls;
+}
+const saveHandle = h => reqP(store("meta","readwrite").put({key:"fileHandle", handle:h}));
+const loadHandle = async () => { const r = await reqP(store("meta").get("fileHandle")); return r ? r.handle : null; };
+
+async function applyFileData(text){
+  const data = JSON.parse(text);
+  if (!data || !Array.isArray(data.paintings)) throw new Error("This isn't a Painting Tracker data file");
+  suspendSave = true;
+  try {
+    await rawClear("paintings"); await rawClear("expenses");
+    for (const p of data.paintings) await rawPut("paintings", p);
+    for (const x of (data.expenses || [])) await rawPut("expenses", x);
+    await rawClear("archives");
+    for (const a of (data.archives || [])) if (a && Number.isInteger(a.year)) await rawPut("archives", a);
+    await rawPut("meta", {key:"settings", value:Object.assign(defaultSettings(), data.settings || {})});
+  } finally { suspendSave = false; }
+  settings = defaultSettings();
+  await loadAll(); await normalizeLocations();
+}
+async function readFromHandle(){
+  const text = await (await fileHandle.getFile()).text();
+  if (text.trim()) await applyFileData(text);
+  fileState = "ready"; saveInfo = "";
+  if (!text.trim()) await writeFile();
+}
+async function createFile(){
+  if (EMBEDDED) return uiAlert("This view blocks saving to a file, because the page is open inside another app. Download mystudioledger.html, then double-click it to open it in Chrome or Edge and try again. In the meantime, Admin → Backup & Restore → Download full backup keeps a copy of your data.", "File saving isn't available here");
+  try {
+    let fresh = false;
+    if (paintings.length || expenses.length) {
+      const n = paintings.length, m = expenses.length;
+      fresh = await uiDialog(`The app currently holds ${n} painting${n===1?"":"s"} and ${m} expense${m===1?"":"s"}. Should the new file start empty, or begin with a copy of this data?\n\nStarting empty clears what is in the app now. Your previous data file is not touched, so you can open it again any time.`,
+                             {title:"Start the new file…", ok:"Start empty", cancel:"Copy current data"});
+    }
+    const h = await showSaveFilePicker({suggestedName:"Painting-Data.json", types:FILE_TYPES});
+    if (fresh) {
+      suspendSave = true;
+      try { await rawClear("paintings"); await rawClear("expenses"); await rawClear("archives"); await rawPut("meta", {key:"settings", value:defaultSettings()}); }
+      finally { suspendSave = false; }
+      settings = defaultSettings();
+      await loadAll(); await normalizeLocations();
+    }
+    fileHandle = h; try { await saveHandle(h); } catch {}
+    fileState = "ready";
+    await writeFile(); render();
+    if (fresh) toast("New empty file created.");
+  } catch (e) { if (e.name !== "AbortError") await uiAlert("Couldn't create the file: " + e.name + (e.message ? " — " + e.message : ""), "Couldn't create the file"); }
+}
+// Ordinary file chooser: loads a data or backup file into the app, but can't save back to it automatically.
+function pickFileFallback(){ $("#importInput").click(); }
+$("#importInput").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; await restoreFromFile(f); };
+
+async function restoreFromFile(f){
+  if (!f) return;
+  let text, data;
+  try { text = await f.text(); data = JSON.parse(text); }
+  catch { return uiAlert(`“${f.name}” couldn't be read as a data file. Choose a .json file made by this app (a full backup, or your Painting-Data.json file).`, "Can't load file"); }
+  if (!data || !Array.isArray(data.paintings)) return uiAlert(`“${f.name}” isn't a My Studio Ledger data file (it has no paintings list).`, "Can't load file");
+  const n = data.paintings.length, m = (data.expenses || []).length;
+  const plural = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
+  if ((paintings.length || expenses.length) &&
+      !await uiConfirm(`Replace the ${plural(paintings.length, "painting")} and ${plural(expenses.length, "expense")} currently in the app with the ${plural(n, "painting")} and ${plural(m, "expense")} in “${f.name}”?`, "Replace everything")) return;
+  try { await applyFileData(text); await syncArchives(); touched(); render(); }
+  catch (e) { return uiAlert("Couldn't load the file: " + e.message, "Can't load file"); }
+  await uiAlert(`Loaded ${plural(n, "painting")} and ${plural(m, "expense")} from “${f.name}”.` +
+    (fileHandle ? "" : "\n\nThis copy isn't connected to a data file, so changes won't save back to it automatically. Use Admin → Backup & Restore → Download full backup to save your work, or open this page directly in Chrome or Edge to turn on automatic saving."), "Loaded");
+}
+
+async function openFile(){
+  if (!FS_OK || EMBEDDED) return pickFileFallback();   // no live file access here; load the file the ordinary way
+  let h;
+  try { [h] = await showOpenFilePicker({types:FILE_TYPES}); }
+  catch (e) {
+    if (e.name === "AbortError") return;
+    await uiAlert(`This browser window wouldn't open the file picker (${e.name}). You can still load the file the standard way next, but changes won't save back to it automatically until you open this page directly in Chrome or Edge.`, "File picker unavailable");
+    return pickFileFallback();
+  }
+  try {
+    let perm;
+    try { perm = await h.requestPermission({mode:"readwrite"}); } catch { perm = "prompt"; }
+    if (perm === "denied") return uiAlert("The app needs permission to save changes to that file. Choose the file again and click Allow.", "Permission needed");
+    const text = await (await h.getFile()).text();
+    if (text.trim()) {
+      if ((paintings.length || expenses.length) &&
+          !await uiConfirm("Load this file? It will replace the paintings and expenses currently in the app with the file's contents.", "Load file")) return;
+      await applyFileData(text);
+    }
+    fileHandle = h; try { await saveHandle(h); } catch {}
+    saveInfo = "";
+    fileState = perm === "granted" ? "ready" : "needs-permission";   // "needs-permission" shows the Reconnect screen
+    await syncArchives();
+    if (!text.trim() && fileState === "ready") await writeFile();
+    render();
+  } catch (e) { await uiAlert("Couldn't open the file: " + e.message, "Couldn't open the file"); }
+}
+async function reconnect(){
+  try {
+    if (await fileHandle.requestPermission({mode:"readwrite"}) !== "granted") return uiAlert("Permission wasn't granted, so the app can't save to that file.");
+    await readFromHandle(); await syncArchives(); render();
+  } catch (e) { fileState = "unreadable"; render(); }
+}
+function renderBanner(){
+  const b = $("#banner");
+  if (!settings.backupSince) { settings.backupSince = todayISO(); rawPut("meta", {key:"settings", value:settings}); }
+  if (fileState !== "none") {
+    if (!backupDue()) { b.innerHTML = ""; return; }
+    const n = backupDaysAgo();
+    b.innerHTML = `<div class="banner"><div><strong>Time for a backup.</strong> ${settings.lastBackup ? "It's been " + n + " days since your last one." : "You haven't downloaded one yet."} The file goes to your browser's Downloads folder, so move it to a cloud drive or USB stick afterwards.
+       <div class="bannerbtns"><button class="btn small" id="bkNow">Download backup</button><button class="btn small ghost" id="bkLater">Remind me in a week</button></div></div></div>`;
+    $("#bkNow").onclick = downloadBackup;
+    $("#bkLater").onclick = async () => { settings.backupSnooze = addDays(todayISO(), 7); await saveSettings(); render(); };
+    return;
+  }
+  b.innerHTML = EMBEDDED
+    ? `<div class="banner"><div><strong>Saving to a file isn't available in this view.</strong> This page is open inside another app, which blocks file access. Download mystudioledger.html and double-click it to open it in Chrome or Edge to turn on automatic saving. You can still load a saved data file here.</div>
+       <div class="bannerbtns"><button class="btn small ghost" id="bOpen">Open existing file…</button></div></div>`
+    : FS_OK
+    ? `<div class="banner"><div><strong>Keep your data in a file.</strong> Right now it only lives in this browser's storage, which can be wiped. Choose a file on your computer (a OneDrive or Dropbox folder works well) and every change will be saved to it automatically.</div>
+       <div class="bannerbtns"><button class="btn small" id="bCreate">Create data file…</button><button class="btn small ghost" id="bOpen">Open existing file…</button></div></div>`
+    : `<div class="banner"><div><strong>This browser can't save to a file directly.</strong> Open this page in Chrome or Edge to store your data in a file automatically. Until then, download backups from Admin → Backup &amp; Restore.</div></div>`;
+  if ($("#bCreate")) $("#bCreate").onclick = createFile;
+  if ($("#bOpen")) $("#bOpen").onclick = openFile;
+}
+function renderGate(){
+  const name = fileHandle ? fileHandle.name : "";
+  $("#main").innerHTML = `<div class="empty"><h2>Reconnect your data file</h2>
+    <p>${fileState==="unreadable" ? `Couldn't read “${esc(name)}”. It may have been moved, renamed, or deleted.` : `Your paintings are saved in “${esc(name)}”. Click anywhere on this page, then choose Allow in the browser prompt.`}</p>
+    <div class="bar" style="justify-content:center">
+      ${fileState==="needs-permission" ? `<button class="btn" id="gRe">Reconnect to ${esc(name)}</button>` : ""}
+      <button class="btn ghost" id="gOpen">Open a different file…</button>
+      <button class="btn ghost" id="gNew">Create a new file…</button>
+    </div></div>`;
+  if ($("#gRe")) $("#gRe").onclick = reconnect;
+  $("#gOpen").onclick = openFile; $("#gNew").onclick = createFile;
+  if (fileState === "needs-permission" && !window.__autoReconnect) {
+    window.__autoReconnect = true;          // one automatic attempt per page load, on the first click
+    const go = e => {
+      if (e.target.closest && e.target.closest("#gRe,#gOpen,#gNew,dialog")) return;
+      document.removeEventListener("click", go, true);
+      if (fileState === "needs-permission" && fileHandle) reconnect();
+    };
+    document.addEventListener("click", go, true);
+  }
+}
+function fileSection(){
+  if (EMBEDDED) return `<div class="stat" style="margin-bottom:18px"><div class="k">Data file</div>
+    <div class="v" style="font-size:17px">Not available in this view</div>
+    <p class="note" style="margin:6px 0 10px">This page is open inside another app, which blocks saving to a file. Download mystudioledger.html and double-click it to open it in Chrome or Edge to turn on automatic saving. You can still load a saved data file here.</p>
+    <div class="bar" style="margin:0"><button class="btn small ghost" id="fopen">Open existing file…</button></div></div>`;
+  if (!FS_OK) return `<p class="note">Your browser can't save to a file directly. Open this page in Chrome or Edge to turn that on.</p>`;
+  return `<div class="stat" style="margin-bottom:18px"><div class="k">Data file</div>
+    <div class="v" style="font-size:17px">${fileHandle ? esc(fileHandle.name) : "Not set up yet"}</div>
+    <div class="bar" style="margin:10px 0 0"><button class="btn small" id="fcreate">Create new data file…</button><button class="btn small ghost" id="fopen">Open existing file…</button></div></div>`;
+}
+
+/* ---------- start ---------- */
+(async () => {
+  try {
+    await openDB(); await loadAll(); await normalizeLocations();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    if (FS_OK) {
+      fileHandle = await loadHandle();
+      if (fileHandle) {
+        try {
+          if (await fileHandle.queryPermission({mode:"readwrite"}) === "granted") await readFromHandle();
+          else fileState = "needs-permission";
+        } catch (e) { fileState = "unreadable"; }
+      }
+    }
+  } catch (err) {
+    $("#main").innerHTML = `<div class="empty">Storage isn't available in this browser window (${esc(err.message)}). Try opening the file in Chrome, Edge, or Firefox, not in a private window.</div>`;
+    return;
+  }
+  try { const made = await syncArchives(); if (made.length) toast("Archived " + made.join(", ") + " automatically."); }
+  catch (e) { console.warn("Archiving failed", e); }
+  render();
+})();
+</script>
+</body>
+</html>
