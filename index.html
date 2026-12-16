@@ -19,6 +19,7 @@
     --bar:#3d5e95; --on-bar:#ffffff;
     --shadow:0 1px 2px rgba(35,45,90,.07), 0 4px 14px rgba(35,45,90,.05);
     --accent-soft:color-mix(in srgb, var(--accent) 11%, var(--card));
+    --s1:#3d5e95; --s2:#c85a1c; --s3:#dba52e; --s4:#5b7a2a; --s5:#7a4a7a; --s6:#2f8f93;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -28,16 +29,18 @@
       --banner-bg:#3d3516; --banner-ink:#f3e3b0; --banner-line:#5f5122;
       --bar:#2b3350; --on-bar:#f0ece6;
       --shadow:0 1px 2px rgba(0,0,0,.35);
+      --s1:#7fa0d8; --s2:#e8854a; --s3:#e3a92c; --s4:#93b552; --s5:#b783b7; --s6:#5cc0c4;
     }
   }
   a{color:var(--accent)}
   *{box-sizing:border-box}
   body{margin:0;background:linear-gradient(180deg,var(--sky) 0,var(--bg) 420px) no-repeat,var(--bg);color:var(--ink);font:15px/1.5 Epilogue,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   /* ---- app shell: solid top bar, icon sidebar, white cards on a pale page ---- */
-  .topbar{display:flex;align-items:center;gap:16px;height:64px;padding:0 24px;background:var(--bar);color:var(--on-bar);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
-  .brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-  .brand svg{width:30px;height:30px;flex:none}
-  h1{font:500 26px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;margin:0;color:var(--on-bar);white-space:nowrap}
+  .topbar{display:flex;align-items:center;gap:16px;height:64px;padding:0 max(20px, calc((100% - 1500px) / 2 + 20px));background:var(--bar);color:var(--on-bar);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
+  .brand{display:flex;align-items:center;gap:9px;flex:none;width:232px;box-sizing:border-box;padding:0 10px 0 14px;min-width:0}
+  #yearpick{margin-left:auto}
+  .brand svg{width:26px;height:26px;flex:none}
+  h1{font:500 21px Outfit,Epilogue,system-ui,sans-serif;letter-spacing:-.01em;margin:0;color:var(--on-bar);white-space:nowrap}
   #yearpick select{width:auto;background:rgba(255,255,255,.14);color:var(--on-bar);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px}
   #yearpick select option{color:var(--ink);background:var(--card)}
   .shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;max-width:1500px;margin:0 auto;padding:16px 20px 28px;align-items:start}
@@ -48,6 +51,10 @@
   #nav button:hover{background:var(--bg);color:var(--ink)}
   #nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
   #nav .nb{margin-left:auto}
+  .support{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;color:#4a86d0;text-decoration:none}
+  .support svg{width:15px;height:15px;fill:currentColor;stroke:none}
+  .support:hover{color:#2f6db8;text-decoration:underline}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .support{color:#8db4f0} :root:not([data-theme="light"]) .support:hover{color:#b5d0f7}}
   .sidefoot{margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--line)}
   #filestatus{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:var(--muted)}
   #filestatus::before{content:"";flex:none;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--muted)}
@@ -91,6 +98,53 @@
   .cal .d.today.sale::after{background:var(--on-accent)}
   .cal-nav{display:flex;justify-content:space-between;margin-top:6px}
   .cal-nav button{padding:0 8px;background:none;border:0;color:var(--accent);font-size:24px;line-height:1;cursor:pointer}
+  .cal .d[data-date]{cursor:pointer}
+  .cal .d[data-date]:hover:not(.today){background:var(--accent-soft)}
+  .cal .d.ev::before{content:"";position:absolute;top:3px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--ok)}
+  .cal .d.ev.dl::before{background:var(--sold)}
+  .evlist{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+  .evlist .none{color:var(--muted)}
+  .evrow{display:flex;align-items:center;gap:8px;padding:5px 0}
+  .evrow .when{flex:none;min-width:64px;color:var(--muted)}
+  .evrow .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .evrow .tag{flex:none;font-size:11px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+  .evrow .tag.dl{background:color-mix(in srgb,var(--sold) 14%,var(--card));color:var(--sold)}
+  .evrow button.ib{flex:none;padding:2px 6px;background:none;border:0;color:var(--accent);cursor:pointer;font-size:13px}
+  .stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .stats-head h2{margin:0}
+  .stctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .stctl label{margin:0}.stctl select{width:auto}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .kpis .stat .v{font-size:24px}
+  .sub2{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .stwide{grid-column:1/-1}
+  .panel .sub{margin:-8px 0 12px;font-size:13px;color:var(--muted)}
+  .chartwrap{overflow-x:auto}.chartwrap svg{display:block;width:100%;height:auto;min-width:380px}
+  .chartwrap .ax{fill:var(--muted);font-size:11px}.chartwrap .gl{stroke:var(--line);stroke-width:1}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+  .nodata{padding:18px 4px;color:var(--muted);font-size:14px}
+  .hbars{display:grid;gap:8px}
+  .hb{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+  .ht{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.ht span{display:block;height:100%;background:var(--accent);border-radius:6px}
+  .hv small{color:var(--muted)}
+  .kv{display:flex;gap:22px;margin-bottom:14px}.kv b{font:500 21px Outfit,Epilogue,sans-serif;color:var(--accent)}.kv small{color:var(--muted)}
+  .outlook .olrow{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+  .olbig{font:500 44px/1 Outfit,Epilogue,sans-serif;color:var(--accent)}
+  .olverdict{padding:10px 14px;border-radius:8px;margin-bottom:6px;border:1px solid var(--line)}
+  .olverdict.ok{background:color-mix(in srgb,var(--ok) 13%,var(--card))}
+  .olverdict.tight{background:color-mix(in srgb,var(--gold) 20%,var(--card))}
+  .olverdict.low{background:color-mix(in srgb,var(--sold) 14%,var(--card))}
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stgrid{grid-template-columns:1fr}}
+  .switchrow{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  .switchrow input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+  .switchrow small{color:var(--muted)}
+  .disclaimer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border-left:4px solid var(--gold);border-radius:6px;background:var(--banner-bg);color:var(--banner-ink);font-size:13.5px;line-height:1.45}
+  .pl.noref .ln{display:none}
+  .atag{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--gold) 24%,var(--card));color:var(--ink)}
+  .atag.dl{background:color-mix(in srgb,var(--sold) 16%,var(--card));color:var(--sold)}
+  .arow .meta.over{color:var(--sold);font-weight:600}
   .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}
   .cal-legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;vertical-align:-1px}
   .srow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -106,11 +160,12 @@
   @media (max-width:900px){ .hrow1,.hrow2{grid-template-columns:1fr} .qas{grid-template-rows:none} }
   @media (max-width:860px){
     .shell{grid-template-columns:1fr;gap:12px;padding:12px}
-    .topbar{padding:0 14px} h1{font-size:20px}
+    .topbar{padding:0 14px} .brand{width:auto;flex:1;padding:0} h1{font-size:20px}
     .side{position:static;flex-direction:row;align-items:center;gap:8px;min-height:0;padding:8px;overflow-x:auto}
     #nav{flex-direction:row;gap:4px}
     #nav button{width:auto;gap:8px;padding:9px 12px;font-size:14px;white-space:nowrap}
     #nav button svg{width:18px;height:18px}
+    .support{display:none}
     .sidefoot{flex:none;margin:0 0 0 auto;padding:0 8px 0 12px;border-top:0;border-left:1px solid var(--line)}
     #filestatus{white-space:nowrap}
   }
@@ -253,9 +308,14 @@
     <button data-tab="paintings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg><span class="lbl">Paintings</span><span class="nb"></span></button>
     <button data-tab="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.1 0 3 6 1.4 6 4.3 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/></svg><span class="lbl">Sales &amp; Expenses</span><span class="nb"></span></button>
     <button data-tab="taxes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span class="lbl">Quarterly Taxes</span><span class="nb"></span></button>
+    <button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="9" width="4" height="11" rx="1"/></svg><span class="lbl">Stats</span><span class="nb"></span></button>
     <button data-tab="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="lbl">Admin</span><span class="nb"></span></button>
   </nav>
-  <div class="sidefoot"><div id="filestatus"></div></div>
+  <div class="sidefoot">
+    <a class="support" href="https://www.paypal.com/ncp/payment/JPDWDGR6YEYKS" target="_blank" rel="noopener noreferrer" title="Opens PayPal in a new tab. Nothing from this app is sent.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.5 3 5 6.4 5c2 0 3.5 1.1 4.3 2.4h2.6C14.1 6.100 15.600 5 17.600 5 21 5 22.900 8.500 21.500 11.800 19.500 16.400 12 21 12 21z"/></svg>Support this app</a>
+    <div id="filestatus"></div>
+  </div>
   </aside>
   <div class="content">
     <div id="banner"></div>
@@ -269,8 +329,8 @@
     <h2 id="dlgTitle">Add painting</h2>
     <label>Title *</label><input id="pTitle" required>
     <div class="row">
-      <div><label>Inventory number</label><input id="pInv" placeholder="e.g. 2026-014"></div>
-      <div><label>Year added</label><input id="pYear" type="number" min="1900" max="2100" step="1"></div>
+      <div><label for="pCreated">Date created</label><input id="pCreated" type="date"><div class="note" id="pCreatedNote"></div></div>
+      <div><label for="pInv">Inventory number</label><input id="pInv" placeholder="DDMMYY"><div class="note">Filled in from the date (DDMMYY). You can type your own.</div></div>
     </div>
     <div class="row3">
       <div><label>Height</label><input id="pH" type="number" step="any" min="0"></div>
@@ -279,7 +339,7 @@
     </div>
     <label>Description</label><textarea id="pDesc" placeholder="Subject, surface (canvas, panel), year painted, framing…"></textarea>
     <div class="row">
-      <div><label>Asking price ($)</label><input id="pPrice" type="number" step="0.01" min="0"></div>
+      <div><label>Asking price</label><input id="pPrice" type="number" step="0.01" min="0"></div>
       <div><label>Location</label><select id="pLoc"></select></div>
     </div>
     <label>Images (up to 3; the first is the main image)</label>
@@ -300,12 +360,12 @@
     <div class="note" id="soldName"></div>
     <div class="row">
       <div><label>Sale date</label><input id="sDate" type="date" required></div>
-      <div><label>Sale price ($)</label><input id="sPrice" type="number" step="0.01" min="0" required></div>
+      <div><label>Sale price</label><input id="sPrice" type="number" step="0.01" min="0" required></div>
     </div>
     <label>Sold through *</label><select id="sThrough" required></select>
     <div class="row">
-      <div><label>Commission ($)</label><input id="sComm" type="number" step="0.01" min="0" value="0"></div>
-      <div><label>Other fees: shipping etc. ($)</label><input id="sFees" type="number" step="0.01" min="0" value="0"></div>
+      <div><label>Commission</label><input id="sComm" type="number" step="0.01" min="0" value="0"></div>
+      <div><label>Other fees: shipping etc.</label><input id="sFees" type="number" step="0.01" min="0" value="0"></div>
     </div>
     <div class="note" id="sNote"></div>
     <label>Buyer (optional)</label><input id="sBuyer">
@@ -324,6 +384,17 @@
 </dialog>
 <input type="file" id="importInput" accept=".json,application/json" hidden>
 <div id="toast" class="noprint" role="status" aria-live="polite"></div>
+
+<!-- Calendar event -->
+<dialog id="dlgEvent">
+  <h2 id="evHead">Add event</h2>
+  <label for="evKind">Type</label>
+  <select id="evKind"><option value="show">Art show</option><option value="deadline">Deadline</option><option value="other">Other</option></select>
+  <label for="evTitle">Title</label><input id="evTitle" placeholder="e.g. Spring Art Walk, Submit entry for juried show">
+  <div class="row"><div><label for="evDate">Date</label><input id="evDate" type="date"></div>
+    <div><label for="evEnd">Ends (optional)</label><input id="evEnd" type="date"></div></div>
+  <div class="dlgactions"><button type="button" class="btn danger" id="evDel" hidden>Delete</button><button type="button" class="btn ghost" id="evCancel">Cancel</button><button type="button" class="btn" id="evSave">Save</button></div>
+</dialog>
 
 <!-- Which painting was sold? (Home quick action) -->
 <dialog id="dlgPick">
@@ -364,7 +435,20 @@
 /* ---------- tiny helpers ---------- */
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = n => (Number(n)||0).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const curCode = () => { try { return settings.currency || "USD"; } catch { return "USD"; } };
+const curSym = () => { try { return new Intl.NumberFormat("en-US", {style:"currency", currency:curCode(), currencyDisplay:"narrowSymbol"}).formatToParts(0).find(x => x.type === "currency").value; } catch { return "$"; } };
+const isOther = () => { try { return settings.region === "other"; } catch { return false; } };
+const money = n => (Number(n)||0).toLocaleString("en-US",{style:"currency",currency:curCode()});
+// The tax notice can be dismissed; it comes back in the new calendar year.
+function disclaimerBox(){
+  if (settings.taxNoticeYear === new Date().getFullYear()) return "";
+  return `<div class="disclaimer"><div><strong>Important:</strong> ${TAX_DISCLAIMER}</div><button class="btn small" id="ackTax">I understand, hide until next year</button></div>`;
+}
+function bindDisclaimer(){
+  const b = $("#ackTax"); if (!b) return;
+  b.onclick = async () => { settings.taxNoticeYear = new Date().getFullYear(); await saveSettings(); render(); };
+}
+const TAX_DISCLAIMER = "Rough estimate only. This is a simple planning guide, not tax advice and not a substitute for a tax professional. Tax rules are different for everyone and change every year, so please check your figures, and what you actually owe and when, with a qualified accountant or your tax authority.";
 const todayISO = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const yearOf = iso => Number(String(iso).slice(0,4));
 const monthOf = iso => Number(String(iso).slice(5,7)) - 1;
@@ -415,7 +499,7 @@ const clear = n => rawClear(n).then(r => { touched(); return r; });
 /* ---------- state ---------- */
 let paintings = [], expenses = [], archives = [];
 let viewArchive = null, archiveCheckYear = null;
-const defaultSettings = () => ({ seRate:15.3, fedRate:22, stateRate:5, alertDays:180, snoozeDays:90, bizName:"", taxPaid:{}, lastBackup:"", backupSince:"", backupSnooze:"", locations:[{name:"Studio", commission:0, contact:"", email:"", phone:""}] });
+const defaultSettings = () => ({ seRate:15.3, fedRate:22, stateRate:5, alertDays:180, snoozeDays:90, bizName:"", taxNoticeYear:0, region:"us", currency:"USD", setAsidePct:25, alertsOn:true, taxPaid:{}, events:[], lastBackup:"", backupSince:"", backupSnooze:"", locations:[{name:"Studio", commission:0, contact:"", email:"", phone:""}] });
 let settings = defaultSettings();
 let tab = "home";
 let adminTab = "alerts";
@@ -559,13 +643,14 @@ function render(){
     syncArchives().then(m => { if (m.length) toast("Archived " + m.join(", ") + "."); render(); });
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab===tab || (tab==="pl" && b.dataset.tab==="sales")));
   const nAlerts = alertList().length;
+  $("#nav [data-tab=taxes] .lbl").textContent = isOther() ? "Tax Set-Aside" : "Quarterly Taxes";
   $("#nav [data-tab=admin] .nb").innerHTML = nAlerts ? `<span class="navbadge">${nAlerts}</span>` : "";
   const yp = $("#yearpick");
   yp.style.display = ((tab==="sales"||tab==="taxes"||tab==="pl") && viewArchive == null) ? "" : "none";
   $("#year").innerHTML = allYears().map(y => `<option ${y===year?"selected":""}>${y}</option>`).join("");
   renderBanner(); updateStatus();
   if (fileHandle && (fileState==="needs-permission" || fileState==="unreadable")) { yp.style.display = "none"; return renderGate(); }
-  ({home:renderHome, paintings:renderPaintings, sales:renderSales, taxes:renderTaxes, pl:renderPL, admin:renderAdmin})[tab]();
+  ({home:renderHome, stats:renderStats, paintings:renderPaintings, sales:renderSales, taxes:renderTaxes, pl:renderPL, admin:renderAdmin})[tab]();
 }
 
 function sizeText(p){ return p.w && p.h ? `${p.h} × ${p.w} ${p.unit||"in"}` : ""; }  // height × width
@@ -574,7 +659,7 @@ function addedYear(p){ return p.yearAdded || (p.created ? yearOf(p.created) : ""
 
 /* ---------- Home dashboard ---------- */
 let homeMonth = null;   // {y, m}: month shown in the calendar card
-const bigMoney = n => (+n||0).toLocaleString("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+const bigMoney = n => (+n||0).toLocaleString("en-US", {style:"currency", currency:curCode(), maximumFractionDigits:0});
 const QA_ICONS = {
   add:  '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8.5v7M8.5 12h7"/>',
   sell: '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
@@ -583,34 +668,93 @@ const QA_ICONS = {
 };
 const qaSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${QA_ICONS[k]}</svg>`;
 
+const EV_KINDS = {show:"Art show", deadline:"Deadline", other:"Event"};
+const isoOf = (y, m, d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+const evSorted = () => (settings.events || []).slice().sort((a,b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+const evOn = iso => evSorted().filter(e => e.date <= iso && iso <= (e.end || e.date));
+const shortDate = iso => new Date(iso + "T00:00").toLocaleDateString("en-US", {month:"short", day:"numeric"});
+const evWhen = e => shortDate(e.date) + (e.end && e.end !== e.date ? "–" + (e.end.slice(0,7) === e.date.slice(0,7) ? Number(e.end.slice(8)) : shortDate(e.end)) : "");
+function openEvent(ev, date){
+  const d = $("#dlgEvent");
+  $("#evHead").textContent = ev ? "Edit event" : "Add event";
+  $("#evKind").value = ev ? ev.kind : "show"; $("#evTitle").value = ev ? ev.title : "";
+  $("#evDate").value = ev ? ev.date : (date || todayISO()); $("#evEnd").value = ev && ev.end ? ev.end : "";
+  $("#evDel").hidden = !ev;
+  $("#evCancel").onclick = () => d.close();
+  $("#evSave").onclick = async () => {
+    const title = $("#evTitle").value.trim(), dt = $("#evDate").value, end = $("#evEnd").value;
+    if (!title) return toast("Please give the event a title.");
+    if (!dt) return toast("Please choose a date.");
+    if (end && end < dt) return toast("The end date can't be before the start date.");
+    const rec = {id: ev ? ev.id : "e" + Date.now() + Math.random().toString(36).slice(2,6), kind:$("#evKind").value, title, date:dt, end: end && end !== dt ? end : ""};
+    settings.events = (settings.events || []).filter(x => !ev || x.id !== ev.id).concat(rec);
+    await saveSettings(); d.close();
+    const dd = new Date(dt + "T00:00"); homeMonth = {y: dd.getFullYear(), m: dd.getMonth()};
+    render();
+  };
+  $("#evDel").onclick = async () => {
+    if (!await uiConfirm(`Delete “${ev.title}”?`, "Delete")) return;
+    settings.events = (settings.events || []).filter(x => x.id !== ev.id);
+    await saveSettings(); d.close(); render();
+  };
+  d.showModal(); $("#evTitle").focus();
+}
 function calendarHTML(sales){
   const {y, m} = homeMonth, dim = new Date(y, m + 1, 0).getDate();
   const lead = (new Date(y, m, 1).getDay() + 6) % 7;                       // Monday first
   const t = new Date(), isCur = t.getFullYear() === y && t.getMonth() === m;
   const byDay = {};
   sales.forEach(p => { if (yearOf(p.soldDate) === y && monthOf(p.soldDate) === m) { const d = +p.soldDate.slice(8, 10); (byDay[d] = byDay[d] || []).push(p.title); } });
-  const taxDue = d => (m === 3 || m === 5 || m === 8 || m === 0) && d === 15;   // Apr 15, Jun 15, Sep 15, Jan 15
+  const taxDue = d => !isOther() && (m === 3 || m === 5 || m === 8 || m === 0) && d === 15;   // Apr 15, Jun 15, Sep 15, Jan 15
   let cells = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + '<div></div>'.repeat(lead);
   for (let d = 1; d <= dim; d++) {
-    const cls = ["d", isCur && t.getDate() === d ? "today" : "", byDay[d] ? "sale" : "", taxDue(d) ? "tax" : ""].join(" ").trim();
-    const tip = [byDay[d] ? "Sold: " + byDay[d].join(", ") : "", taxDue(d) ? "Estimated tax payment due" : ""].filter(Boolean).join(" · ");
-    cells += `<div class="${cls}"${tip ? ` title="${esc(tip)}"` : ""}>${d}</div>`;
+    const iso = isoOf(y, m, d), evs = evOn(iso), hasDl = evs.some(e => e.kind === "deadline");
+    const cls = ["d", isCur && t.getDate() === d ? "today" : "", byDay[d] ? "sale" : "", taxDue(d) ? "tax" : "", evs.length ? "ev" : "", hasDl ? "dl" : ""].join(" ").trim();
+    const tip = [byDay[d] ? "Sold: " + byDay[d].join(", ") : "", taxDue(d) ? "Estimated tax payment due" : "", ...evs.map(e => EV_KINDS[e.kind] + ": " + e.title), "Click to add an event"].filter(Boolean).join(" · ");
+    cells += `<div class="${cls}" data-date="${iso}" title="${esc(tip)}">${d}</div>`;
   }
   return `<div class="cal">${cells}</div>`;
 }
 
+// Tax payments and deadlines that need attention soon (shown on Home under "Needs your attention").
+function dueItems(){
+  const out = [], t0 = new Date(todayISO() + "T00:00"), cy = t0.getFullYear();
+  const when = d => { const n = Math.round((d - t0) / 86400000); return n === 0 ? "today" : n > 0 ? "in " + n + " day" + (n === 1 ? "" : "s") : -n + " day" + (n === -1 ? "" : "s") + " overdue"; };
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  if (!isOther()) {
+    [cy - 1, cy].forEach(y => quarterInfo(y).forEach((q, i) => {
+      const days = Math.round((q.due - t0) / 86400000);
+      if (days > 30 || days < -60 || paidDate(y, i)) return;
+      const x = taxQuarters(y)[i], amt = taxOn(x.gross - x.fees - x.exp, settings).total;
+      if (!(amt > 0)) return;
+      out.push({date: iso(q.due), html: `<div class="arow"><span class="t" title="Estimated tax payment, ${esc(q.name)} ${y}"><span class="atag tax">Tax</span> ${y} ${esc(q.name.split(" ")[0])} payment ≈ ${money(amt)}</span><span class="meta${days < 0 ? " over" : ""}">${shortDate(iso(q.due))} · ${when(q.due)}</span>
+        <button class="btn small" data-taxpaid="${y}:${i}">Mark paid</button><button class="btn small ghost" data-gotax="1">View</button></div>`});
+    }));
+  }
+  evSorted().filter(e => e.kind === "deadline").forEach(e => {
+    const d = new Date((e.end || e.date) + "T00:00"), days = Math.round((d - t0) / 86400000);
+    if (!(days >= 0 && days <= 30)) return;
+    out.push({date: e.end || e.date, html: `<div class="arow"><span class="t" title="${esc(e.title)}"><span class="atag dl">Deadline</span> ${esc(e.title)}</span><span class="meta">${shortDate(e.end || e.date)} · ${when(d)}</span>
+        <button class="btn small" data-evedit="${e.id}">Edit</button><span></span></div>`});
+  });
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
 function renderHome(){
   const now = new Date(), cy = now.getFullYear();
   if (!homeMonth) homeMonth = {y: cy, m: now.getMonth()};
   const hr = now.getHours(), greet = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
   const name = (settings.bizName || "").trim();
   const latest = paintings.filter(p => imgsOf(p).length).sort((a,b) => b.id - a.id)[0];
-  const alerts = alertList(), shown = alerts.slice(0, 4);
+  const alerts = alertList(), shown = alerts.slice(0, 4), dues = alertsOn() ? dueItems() : [], nAttn = dues.length + alerts.length;
   const sold = paintings.filter(p => p.status === "sold" && p.soldDate);
   const soldNow = sold.filter(p => yearOf(p.soldDate) === cy);
   const gross = soldNow.reduce((a, p) => a + (+p.soldPrice || 0), 0);
   const avail = paintings.filter(p => p.status !== "sold");
   const recent = sold.slice().sort((a,b) => b.soldDate.localeCompare(a.soldDate) || b.id - a.id).slice(0, 4);
+  const mStart = isoOf(homeMonth.y, homeMonth.m, 1), mEnd = isoOf(homeMonth.y, homeMonth.m, 31);
+  const monthEvents = evSorted().filter(e => e.date <= mEnd && (e.end || e.date) >= mStart);
+  const nextEv = evSorted().find(e => (e.end || e.date) >= todayISO());
+  const nextDays = nextEv ? Math.max(0, Math.round((new Date(nextEv.date + "T00:00") - new Date(todayISO() + "T00:00")) / 86400000)) : 0;
   const monthName = new Date(homeMonth.y, homeMonth.m, 1).toLocaleDateString("en-US", {month:"long", year:"numeric"});
 
   $("#main").innerHTML = `<div class="home">
@@ -620,10 +764,10 @@ function renderHome(){
         ${latest ? `<img class="avatar" src="${imgsOf(latest)[0]}" alt="">` : `<div class="avatar avatarph"><svg viewBox="0 0 24 24" aria-hidden="true">${QA_ICONS.brush}</svg></div>`}
         <div class="avatar-cap">${latest ? "Latest painting: " + esc(latest.title) : "Add a painting with a photo to feature it here"}</div>
         <div class="agenda">
-          <h4>Needs your attention${alerts.length ? " (" + alerts.length + ")" : ""}:</h4>
-          ${shown.length ? shown.map(p => `<div class="arow"><span class="t">${esc(p.title)}</span><span class="meta">${ageDays(p)} days</span>
+          <h4>Needs your attention${nAttn ? " (" + nAttn + ")" : ""}:</h4>
+          ${!alertsOn() ? `<div class="meta" style="padding:8px 0">Alerts are turned off. You can turn them back on in Admin → Alerts.</div>` : (shown.length || dues.length) ? dues.map(d => d.html).join("") + shown.map(p => `<div class="arow"><span class="t">${esc(p.title)}</span><span class="meta">${ageDays(p)} days</span>
               <button class="btn small" data-edit="${p.id}">Edit price</button><button class="btn small ghost" data-hsnooze="${p.id}">Snooze</button></div>`).join("")
-            : `<div class="meta" style="padding:8px 0">Nothing needs attention. No unsold painting has been here longer than ${settings.alertDays} days.</div>`}
+            : `<div class="meta" style="padding:8px 0">Nothing needs attention. No unsold painting has been here longer than ${settings.alertDays} days, and no tax payment or deadline is coming up in the next 30 days.</div>`}
           ${alerts.length > shown.length ? `<div class="meta" style="margin-top:10px"><a href="#" id="goAlerts">See all ${alerts.length} alerts</a></div>` : ""}
         </div>
       </section>
@@ -635,10 +779,13 @@ function renderHome(){
     </div>
     <div class="hrow2">
       <section class="panel">
-        <div class="cal-top"><h3>Calendar</h3><span class="mo">${monthName}</span></div>
+        <div class="cal-top"><h3>Calendar</h3><span class="mo">${monthName}</span><button class="btn small" id="addEvent">+ Event</button></div>
         ${calendarHTML(sold)}
         <div class="cal-nav"><button data-calnav="-1" aria-label="Previous month">‹</button><button data-calnav="1" aria-label="Next month">›</button></div>
-        <div class="cal-legend"><span><i style="background:var(--pop)"></i>Sale</span><span><i style="box-shadow:inset 0 0 0 2px var(--gold)"></i>Estimated tax due</span></div>
+        <div class="cal-legend"><span><i style="background:var(--pop)"></i>Sale</span>${isOther() ? "" : `<span><i style="box-shadow:inset 0 0 0 2px var(--gold)"></i>Tax due</span>`}<span><i style="background:var(--ok)"></i>Show</span><span><i style="background:var(--sold)"></i>Deadline</span></div>
+        <div class="evlist"><b>Events in ${new Date(homeMonth.y, homeMonth.m, 1).toLocaleDateString("en-US", {month:"long"})}</b>
+          ${monthEvents.length ? monthEvents.map(e => `<div class="evrow"><span class="when">${evWhen(e)}</span><span class="tt" title="${esc(e.title)}">${esc(e.title)}</span><span class="tag ${e.kind==="deadline"?"dl":""}">${EV_KINDS[e.kind]}</span><button class="ib" data-evedit="${e.id}" aria-label="Edit event">Edit</button></div>`).join("") : `<div class="none">No events. Click a day, or use + Event.</div>`}
+        </div>
       </section>
       <section class="panel">
         <h3>Recent sales</h3>
@@ -654,11 +801,15 @@ function renderHome(){
           <div class="item"><span class="lab">Paintings sold in ${cy}</span><span class="big">${soldNow.length}</span></div>
           <div class="item"><span class="lab">Gross sales in ${cy}</span><span class="big">${bigMoney(gross)}</span></div>
           <div class="item"><span class="lab">Paintings available</span><span class="big">${avail.length}</span></div>
+          ${nextEv ? `<div class="item"><span class="lab">Next: ${esc(nextEv.title)}</span><span class="big">${nextDays === 0 ? (nextEv.date <= todayISO() ? "On now" : "Today") : nextDays + (nextDays === 1 ? " day" : " days")}</span></div>` : ""}
         </div>
       </section>
     </div></div>`;
 
   $("#qaAdd").onclick = () => openPainting();
+  $("#addEvent").onclick = () => openEvent(null, isoOf(homeMonth.y, homeMonth.m, (new Date().getMonth() === homeMonth.m && new Date().getFullYear() === homeMonth.y) ? new Date().getDate() : 1));
+  document.querySelectorAll(".cal .d[data-date]").forEach(c => c.onclick = () => openEvent(null, c.dataset.date));
+  document.querySelectorAll("[data-evedit]").forEach(b => b.onclick = () => openEvent((settings.events || []).find(e => e.id === b.dataset.evedit)));
   $("#qaSell").onclick = openSellPicker;
   $("#qaExp").onclick = () => {
     viewArchive = null; year = new Date().getFullYear(); tab = "sales"; render(); window.scrollTo(0, 0);
@@ -673,6 +824,11 @@ function renderHome(){
     p.snoozedUntil = addDays(todayISO(), settings.snoozeDays); await put("paintings", p); render();
   });
   document.querySelectorAll("[data-gosale]").forEach(b => b.onclick = () => { year = +b.dataset.gosale; viewArchive = null; tab = "sales"; render(); window.scrollTo(0, 0); });
+  document.querySelectorAll("[data-taxpaid]").forEach(b => b.onclick = async () => {
+    const [y, i] = b.dataset.taxpaid.split(":").map(Number);
+    settings.taxPaid = Object.assign({}, settings.taxPaid, {[paidKey(y, i)]: todayISO()}); await saveSettings(); render();
+  });
+  document.querySelectorAll("[data-gotax]").forEach(b => b.onclick = () => { viewArchive = null; tab = "taxes"; render(); window.scrollTo(0, 0); });
   const ga = $("#goAlerts"); if (ga) ga.onclick = e => { e.preventDefault(); tab = "admin"; adminTab = "alerts"; render(); };
 }
 
@@ -685,6 +841,222 @@ function openSellPicker(){
 }
 $("#pickCancel").onclick = () => $("#dlgPick").close();
 $("#pickGo").onclick = () => { const p = paintings.find(x => x.id === +$("#pickSel").value); $("#dlgPick").close(); if (p) openSold(p); };
+
+/* ---------- Stats ---------- */
+let statsMetric = "count", statsScope = "all";
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SC = i => `var(--s${(i % 6) + 1})`;
+const kfmt = n => { const S = curSym(); return n >= 1e6 ? S + +(n/1e6).toFixed(1) + "M" : n >= 1000 ? S + +(n/1000).toFixed(n >= 10000 ? 0 : 1) + "k" : S + Math.round(n); };
+const cfmt = n => String(Math.round(n * 10) / 10);
+
+function niceScale(v, ints){
+  v = Math.max(v, ints ? 1 : 0.01);
+  const steps = [];
+  for (let k = -2; k <= 8; k++) for (const b of [1, 2, 2.5, 5]) steps.push(b * Math.pow(10, k));
+  steps.sort((a, b) => a - b);
+  const s = steps.find(s => (!ints || Number.isInteger(s)) && Math.ceil(v / s - 1e-9) <= 5);
+  const n = Math.max(1, Math.ceil(v / s - 1e-9));
+  return {step: s, n, max: s * n};
+}
+function chartGrid(W, H, L, R, T, B, sc, fmt){
+  let g = "";
+  for (let i = 0; i <= sc.n; i++) {
+    const y = T + (H - T - B) * (1 - i / sc.n);
+    g += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="gl"/><text x="${L-7}" y="${y+4}" text-anchor="end" class="ax">${fmt(i * sc.step)}</text>`;
+  }
+  return g;
+}
+const noData = msg => `<div class="nodata">${msg}</div>`;
+function legendHTML(items){
+  return `<div class="legend">${items.map(i => `<span><i style="background:${i.color}${i.dash ? ";height:0;border-top:2px dashed " + i.color + ";background:none;border-radius:0;width:16px" : ""}"></i>${esc(i.name)}</span>`).join("")}</div>`;
+}
+function lineChart({labels, series, ints, fmt, W = 620, H = 270}){
+  const L = 50, R = 14, T = 12, B = 28, iw = W - L - R, ih = H - T - B;
+  const vmax = Math.max(0, ...series.flatMap(s => s.values.filter(v => v != null)));
+  if (!vmax) return noData("No sales recorded yet.");
+  const sc = niceScale(vmax, ints), xs = i => L + iw * (labels.length === 1 ? .5 : i / (labels.length - 1)), ys = v => T + ih * (1 - v / sc.max);
+  let out = chartGrid(W, H, L, R, T, B, sc, fmt) + labels.map((l, i) => `<text x="${xs(i)}" y="${H-8}" text-anchor="middle" class="ax">${esc(l)}</text>`).join("");
+  series.forEach(s => {
+    let d = "", pen = false;
+    s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${xs(i).toFixed(1)} ${ys(v).toFixed(1)}`; pen = true; });
+    out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.bold ? 3 : 2}" ${s.dash ? 'stroke-dasharray="6 5"' : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (!s.dash) s.values.forEach((v, i) => { if (v != null) out += `<circle cx="${xs(i).toFixed(1)}" cy="${ys(v).toFixed(1)}" r="${s.bold ? 4 : 3}" fill="${s.color}"><title>${esc(s.name)} · ${esc(labels[i])}: ${fmt(v)}</title></circle>`; });
+  });
+  return `<div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img">${out}</svg></div>`;
+}
+function barChart({labels, series, stacked, ints, fmt, W = 620, H = 270}){
+  const L = 50, R = 14, T = 12, B = 28, iw = W - L - R, ih = H - T - B, n = labels.length;
+  const colMax = labels.map((_, i) => stacked ? series.reduce((a, s) => a + (s.values[i] || 0), 0) : Math.max(0, ...series.map(s => s.values[i] || 0)));
+  const vmax = Math.max(0, ...colMax);
+  if (!vmax) return noData("Nothing to show yet.");
+  const sc = niceScale(vmax, ints), gw = iw / n, ys = v => T + ih * (1 - v / sc.max);
+  let out = chartGrid(W, H, L, R, T, B, sc, fmt);
+  labels.forEach((l, i) => {
+    const cx = L + gw * i + gw / 2;
+    out += `<text x="${cx}" y="${H-8}" text-anchor="middle" class="ax">${esc(l)}</text>`;
+    if (stacked) {
+      const bw = Math.min(gw * .62, 44); let acc = 0;
+      series.forEach(s => { const v = s.values[i] || 0; if (!v) return; const y1 = ys(acc + v), y0 = ys(acc); acc += v;
+        out += `<rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0, y0-y1)}" fill="${s.color}"><title>${esc(l)} · ${esc(s.name)}: ${fmt(v)}</title></rect>`; });
+    } else {
+      const bw = Math.min(gw * .74 / series.length, 36), tot = bw * series.length;
+      series.forEach((s, k) => { const v = s.values[i] || 0; if (!v) return; const y = ys(v);
+        out += `<rect x="${cx - tot/2 + k*bw}" y="${y}" width="${bw-2}" height="${T+ih-y}" rx="2" fill="${s.color}"><title>${esc(l)} · ${esc(s.name)}: ${fmt(v)}</title></rect>`; });
+    }
+  });
+  return `<div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img">${out}</svg></div>`;
+}
+function hbars(items, fmt){
+  const mx = Math.max(0, ...items.map(i => i.value));
+  return `<div class="hbars">${items.map(i => `<div class="hb"><span class="hl">${esc(i.label)}</span><span class="ht"><span style="width:${mx ? (i.value ? Math.max(2, i.value / mx * 100) : 0) : 0}%;${i.color ? "background:" + i.color : ""}"></span></span><span class="hv">${fmt(i.value)}${i.sub ? ` <small>${esc(i.sub)}</small>` : ""}</span></div>`).join("")}</div>`;
+}
+const median = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h-1] + s[h]) / 2; };
+const sqIn = p => { if (!(p.w > 0 && p.h > 0)) return 0; const k = p.unit === "cm" ? 1 / 2.54 : 1; return p.w * k * p.h * k; };
+
+function renderStats(){
+  const now = new Date(), cy = now.getFullYear(), cm = now.getMonth(), today = todayISO();
+  if (!paintings.length && !expenses.length) {
+    $("#main").innerHTML = `<div class="panel"><h3>Stats</h3><p class="nodata">Charts appear here once you add paintings and record sales. Past sales are fine too: use <b>Mark sold</b> and set the date sold to when it really happened, and add older expenses with their real dates.</p></div>`;
+    return;
+  }
+  const sold = paintings.filter(p => p.status === "sold" && p.soldDate);
+  const val = p => statsMetric === "gross" ? (+p.soldPrice || 0) : 1;
+  const ints = statsMetric === "count", mfmt = ints ? cfmt : kfmt;
+  const mLabel = ints ? "paintings sold" : "gross sales";
+  const soldYears = [...new Set(sold.map(p => yearOf(p.soldDate)))].sort((a, b) => a - b);
+  const createdYears = [...new Set(paintings.map(p => +addedYear(p)).filter(Boolean))];
+  const scopeYears = [...new Set([...soldYears, ...createdYears])].sort((a, b) => b - a);
+  if (statsScope !== "all" && !scopeYears.includes(+statsScope)) statsScope = "all";
+  const inScope = y => statsScope === "all" || +statsScope === y;
+
+  // ---- 1. seasonal lines: one per year
+  const monthTotals = (list) => { const a = Array(12).fill(0); list.forEach(p => a[monthOf(p.soldDate)] += val(p)); return a; };
+  const shown = soldYears.slice(-5).reverse();                       // newest first
+  const lineSeries = shown.map((y, i) => {
+    const t = monthTotals(sold.filter(p => yearOf(p.soldDate) === y));
+    return {name: String(y), color: SC(i), bold: i === 0, values: t.map((v, m) => y === cy && m > cm ? null : v)};
+  });
+  const doneYears = soldYears.filter(y => y < cy);
+  if (doneYears.length >= 2) {
+    const all = doneYears.map(y => monthTotals(sold.filter(p => yearOf(p.soldDate) === y)));
+    lineSeries.push({name: "Average of past years", color: "var(--muted)", dash: true, values: MON.map((_, m) => all.reduce((a, t) => a + t[m], 0) / all.length)});
+  }
+  const chart1 = lineChart({labels: MON, series: lineSeries, ints, fmt: mfmt});
+  const leg1 = legendHTML(lineSeries.map(s => ({name: s.name, color: s.color, dash: s.dash})));
+
+  // ---- 2. by month by location (stacked)
+  const scoped = sold.filter(p => inScope(yearOf(p.soldDate)));
+  const byLoc = {};
+  scoped.forEach(p => { const k = p.soldThrough || "Unknown"; (byLoc[k] = byLoc[k] || Array(12).fill(0))[monthOf(p.soldDate)] += val(p); });
+  let locNames = Object.keys(byLoc).sort((a, b) => byLoc[b].reduce((x, y) => x + y, 0) - byLoc[a].reduce((x, y) => x + y, 0));
+  let locSeries = locNames.slice(0, 5).map((n, i) => ({name: n, color: SC(i), values: byLoc[n]}));
+  if (locNames.length > 5) locSeries.push({name: "Other", color: "var(--muted)", values: MON.map((_, m) => locNames.slice(5).reduce((a, n) => a + byLoc[n][m], 0))});
+  const chart2 = barChart({labels: MON, series: locSeries, stacked: true, ints, fmt: mfmt});
+
+  // ---- 3. created by year / by month
+  const cyears = createdYears.length ? Array.from({length: Math.max(...createdYears) - Math.min(...createdYears) + 1}, (_, i) => Math.min(...createdYears) + i) : [];
+  const chart3a = barChart({labels: cyears.map(String), series: [{name: "Paintings created", color: SC(0), values: cyears.map(y => paintings.filter(p => +addedYear(p) === y).length)}], ints: true, fmt: cfmt, W: 430, H: 260});
+  const withMonth = paintings.filter(p => +p.monthCreated >= 1 && inScope(+addedYear(p)));
+  const noMonth = paintings.filter(p => !(+p.monthCreated >= 1) && inScope(+addedYear(p))).length;
+  const cm12 = MON.map((_, m) => withMonth.filter(p => +p.monthCreated === m + 1).length);
+  const chart3b = withMonth.length ? barChart({labels: MON, series: [{name: "Paintings created", color: SC(1), values: cm12}], ints: true, fmt: cfmt, W: 430, H: 260}) : noData("Add a <b>Month created</b> to your paintings (in the painting form) and this chart fills in.");
+
+  // ---- 4. inventory outlook
+  const avail = paintings.filter(p => p.status !== "sold").length;
+  const firstSold = sold.length ? sold.map(p => p.soldDate).sort()[0] : null;
+  const recent = sold.filter(p => p.soldDate >= addDays(today, -365)).length;
+  const spanMonths = firstSold ? Math.min(12, Math.max(1, (new Date(today) - new Date(firstSold)) / 86400000 / 30.44)) : 1;
+  const avgMonthly = recent / spanMonths;
+  const pastYearsN = soldYears.length ? Math.max(0, cy - soldYears[0]) : 0;     // completed years since the first sale
+  const byYM = {}; sold.forEach(p => { const k = yearOf(p.soldDate) + "-" + monthOf(p.soldDate); byYM[k] = (byYM[k] || 0) + 1; });
+  const expectedIn = m => {
+    if (pastYearsN < 1) return avgMonthly;
+    let sum = 0; for (let y = cy - pastYearsN; y < cy; y++) sum += byYM[y + "-" + m] || 0;
+    return sum / pastYearsN;
+  };
+  const ahead = [1, 2, 3, 4, 5, 6].map(k => (cm + k) % 12);
+  const exp3 = ahead.slice(0, 3).reduce((a, m) => a + expectedIn(m), 0);
+  const peakM = ahead.reduce((b, m) => expectedIn(m) > expectedIn(b) ? m : b, ahead[0]);
+  let outlook;
+  if (!sold.length) outlook = noData("Once you have sales recorded, this shows how many paintings you may need for the coming months.");
+  else {
+    const basis = pastYearsN >= 1 ? `the same months in ${pastYearsN} previous year${pastYearsN === 1 ? "" : "s"}` : "your sales over the last year";
+    const need = Math.ceil(exp3 - avail);
+    const level = avail < exp3 ? ["low", "Running low"] : avail < exp3 * 1.5 ? ["tight", "Tight"] : ["ok", "Comfortable"];
+    outlook = `<div class="outlook">
+      <div class="olrow"><div class="olbig">${avail}</div><div>paintings available<br><span class="sub2">${avgMonthly > 0 ? "about " + cfmt(avail / avgMonthly) + " months of stock at your current pace (" + cfmt(avgMonthly) + " sold a month)" : "no sales in the last year"}</span></div></div>
+      <div class="olverdict ${level[0]}"><b>${level[1]}.</b> Based on ${basis}, you typically sell about <b>${cfmt(exp3)}</b> painting${exp3 === 1 ? "" : "s"} in ${MON[ahead[0]]}–${MON[ahead[2]]}.${need > 0 ? ` You may want to have <b>${need}</b> more ready.` : ""}</div>
+      ${expectedIn(peakM) > 0 ? `<div class="sub2" style="margin:8px 0 4px">Busiest month in the next 6: <b>${MONL[peakM]}</b> (about ${cfmt(expectedIn(peakM))}).</div>` : ""}
+      ${hbars(ahead.map(m => ({label: MON[m], value: Math.round(expectedIn(m) * 10) / 10, color: m === peakM ? "var(--pop)" : ""})), cfmt)}</div>`;
+  }
+
+  // ---- 5. sales vs expenses by tax quarter
+  const qmap = {};
+  const qOf = iso => isOther() ? Math.floor(monthOf(iso) / 3) : irsQuarter(iso);
+  const qk = iso => yearOf(iso) * 4 + qOf(iso);
+  sold.forEach(p => { const k = qk(p.soldDate); (qmap[k] = qmap[k] || {g: 0, e: 0}).g += +p.soldPrice || 0; });
+  expenses.forEach(e => { if (!e.date) return; const k = qk(e.date); (qmap[k] = qmap[k] || {g: 0, e: 0}).e += +e.amount || 0; });
+  const qkeys = Object.keys(qmap).map(Number);
+  let chart5 = noData("Record sales and expenses to compare them by quarter.");
+  if (qkeys.length) {
+    const hi = Math.max(...qkeys), lo = Math.max(Math.min(...qkeys), hi - 11), ks = Array.from({length: hi - lo + 1}, (_, i) => lo + i);
+    chart5 = barChart({labels: ks.map(k => `Q${(k % 4) + 1} '${String(Math.floor(k / 4)).slice(2)}`), series: [
+      {name: "Gross sales", color: SC(0), values: ks.map(k => (qmap[k] || {}).g || 0)},
+      {name: "Expenses", color: SC(1), values: ks.map(k => (qmap[k] || {}).e || 0)}], fmt: kfmt});
+  }
+
+  // ---- extras
+  const avgByYear = soldYears.map(y => { const l = sold.filter(p => yearOf(p.soldDate) === y); return l.reduce((a, p) => a + (+p.soldPrice || 0), 0) / l.length; });
+  const chartAvg = soldYears.length ? barChart({labels: soldYears.map(String), series: [{name: "Average sale price", color: SC(3), values: avgByYear}], fmt: kfmt, W: 430, H: 260}) : noData("No sales yet.");
+  const days = sold.map(p => { const s = ageStart(p); return s ? Math.round((new Date(p.soldDate) - new Date(String(s).slice(0, 10))) / 86400000) : null; }).filter(d => d != null && d >= 0);
+  const dBuckets = [["Under 30 days", 0, 30], ["1–3 months", 30, 90], ["3–6 months", 90, 180], ["6–12 months", 180, 365], ["Over a year", 365, 1e9]];
+  const daysHTML = days.length ? `<div class="kv"><span><b>${Math.round(median(days))}</b> days<br><small>typical (median)</small></span><span><b>${Math.min(...days)}</b> days<br><small>fastest</small></span><span><b>${Math.max(...days)}</b> days<br><small>slowest</small></span></div>` +
+    hbars(dBuckets.map(([l, a, b]) => ({label: l, value: days.filter(d => d >= a && d < b).length})), cfmt) : noData("No sales yet.");
+  const sizeB = [["Small (under 250 sq in)", 0, 250], ["Medium (250–600)", 250, 600], ["Large (over 600)", 600, 1e9]];
+  const sized = sold.filter(p => sqIn(p) > 0);
+  const sizeHTML = sized.length ? hbars(sizeB.map(([l, a, b]) => { const g = sized.filter(p => sqIn(p) >= a && sqIn(p) < b); return {label: l, value: g.length, sub: g.length ? "avg " + kfmt(g.reduce((x, p) => x + (+p.soldPrice || 0), 0) / g.length) : ""}; }), cfmt) +
+    `<div class="sub2" style="margin-top:6px">${sold.length - sized.length ? (sold.length - sized.length) + " sold painting(s) have no size entered. " : ""}Sizes in cm are converted to inches.</div>` : noData("Enter sizes on your paintings to see this.");
+  const S = curSym(), n0 = v => S + v.toLocaleString("en-US");
+  const priceB = [[`Under ${n0(500)}`, 0, 500], [`${n0(500)}–${n0(999)}`, 500, 1000], [`${n0(1000)}–${n0(2499)}`, 1000, 2500], [`${n0(2500)}–${n0(4999)}`, 2500, 5000], [`${n0(5000)} and up`, 5000, 1e12]];
+  const priceHTML = sold.length ? hbars(priceB.map(([l, a, b]) => ({label: l, value: sold.filter(p => (+p.soldPrice || 0) >= a && (+p.soldPrice || 0) < b).length})), cfmt) : noData("No sales yet.");
+
+  // ---- headline cards
+  const totByM = Array(12).fill(0); sold.forEach(p => totByM[monthOf(p.soldDate)]++);
+  const busiest = sold.length ? totByM.indexOf(Math.max(...totByM)) : -1;
+  const locGross = {}; sold.forEach(p => { const k = p.soldThrough || "Unknown"; locGross[k] = (locGross[k] || 0) + (+p.soldPrice || 0); });
+  const topLoc = Object.keys(locGross).sort((a, b) => locGross[b] - locGross[a])[0];
+  const lastY = soldYears.length ? soldYears[soldYears.length - 1] : null;
+  const kpi = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="sub2">${s}</div>` : ""}</div>`;
+  const kpis = `<div class="kpis">
+    ${kpi("Busiest month", busiest >= 0 ? MONL[busiest] : "–", busiest >= 0 ? totByM[busiest] + " sale" + (totByM[busiest] === 1 ? "" : "s") + " in total" : "")}
+    ${kpi("Top location", topLoc ? esc(topLoc) : "–", topLoc ? kfmt(locGross[topLoc]) + " in sales" : "")}
+    ${kpi("Average sale", lastY ? kfmt(avgByYear[avgByYear.length - 1]) : "–", lastY ? "in " + lastY : "")}
+    ${kpi("Available now", avail, sold.length && avgMonthly > 0 ? "≈ " + cfmt(avail / avgMonthly) + " months of stock" : "")}
+  </div>`;
+
+  const scopeOpts = `<option value="all">All years</option>` + scopeYears.map(y => `<option value="${y}" ${String(statsScope) === String(y) ? "selected" : ""}>${y}</option>`).join("");
+  $("#main").innerHTML = `<div class="stats-page">
+    <div class="stats-head"><h2>Stats</h2>
+      <div class="stctl"><label>Show</label><div class="seg" style="margin-left:0"><button data-stmetric="count" class="${statsMetric === "count" ? "on" : ""}">Paintings sold</button><button data-stmetric="gross" class="${statsMetric === "gross" ? "on" : ""}">Sales ${curSym()}</button></div>
+      <label for="stScope">Year (month charts)</label><select id="stScope">${scopeOpts}</select></div></div>
+    ${kpis}
+    <div class="stgrid">
+      <section class="panel stwide"><h3>Seasonal sales: ${mLabel} by month</h3><p class="sub">One line per year, so you can see which months repeat. The dashed line is the average of past full years.</p>${chart1}${leg1}</section>
+      <section class="panel stwide"><h3>${ints ? "Paintings sold" : "Sales"} by month and location${statsScope === "all" ? "" : " (" + statsScope + ")"}</h3><p class="sub">${statsScope === "all" ? "Totals across all years." : ""} Hover a bar for details.</p>${chart2}${legendHTML(locSeries.map(s => ({name: s.name, color: s.color})))}</section>
+      <section class="panel stwide"><h3>Inventory outlook</h3><p class="sub">Do you have enough paintings for the months ahead?</p>${outlook}</section>
+      <section class="panel"><h3>Paintings created by year</h3><p class="sub">Your output over time.</p>${chart3a}</section>
+      <section class="panel"><h3>Paintings created by month${statsScope === "all" ? "" : " (" + statsScope + ")"}</h3><p class="sub">${noMonth && withMonth.length ? noMonth + " painting(s) have no month set and aren't counted." : "When in the year you tend to paint."}</p>${chart3b}</section>
+      <section class="panel stwide"><h3>Sales and expenses by quarter</h3><p class="sub">${isOther() ? "Calendar quarters: Q1 Jan–Mar, Q2 Apr–Jun, Q3 Jul–Sep, Q4 Oct–Dec." : "Tax quarters: Q1 Jan–Mar, Q2 Apr–May, Q3 Jun–Aug, Q4 Sep–Dec."} Latest 12 quarters.</p>${chart5}${legendHTML([{name: "Gross sales", color: SC(0)}, {name: "Expenses", color: SC(1)}])}</section>
+      <section class="panel"><h3>Average sale price by year</h3>${chartAvg}</section>
+      <section class="panel"><h3>How long paintings take to sell</h3><p class="sub">From created to sold. Approximate when only the year created is known.</p>${daysHTML}</section>
+      <section class="panel"><h3>Sales by size</h3>${sizeHTML}</section>
+      <section class="panel"><h3>Sales by price range</h3>${priceHTML}</section>
+    </div></div>`;
+
+  document.querySelectorAll("[data-stmetric]").forEach(b => b.onclick = () => { statsMetric = b.dataset.stmetric; renderStats(); });
+  $("#stScope").onchange = e => { statsScope = e.target.value; renderStats(); };
+}
 
 function renderPaintings(){
   let list = paintings.slice();
@@ -699,12 +1071,16 @@ function renderPaintings(){
   };
   list.sort(sorters[filter.sort]);
   const avail = paintings.filter(p=>p.status!=="sold");
+  const cyNow = new Date().getFullYear(), allSold = paintings.filter(p => p.status === "sold");
+  const soldIn = y => allSold.filter(p => p.soldDate && yearOf(p.soldDate) === y).length;
+  const soldThisYear = soldIn(cyNow);
+  const soldTip = `Sold in ${cyNow}: ${soldThisYear}\nSold in ${cyNow-1}: ${soldIn(cyNow-1)}\nTotal sold (all time): ${allSold.length}`;
   const inv = avail.reduce((a,p)=>a+(+p.price||0),0);
   $("#main").innerHTML = `
     <div class="stats">
       <div class="stat"><div class="k">Paintings</div><div class="v">${paintings.length}</div></div>
       <div class="stat"><div class="k">Available</div><div class="v">${avail.length}</div></div>
-      <div class="stat"><div class="k">Sold</div><div class="v">${paintings.length-avail.length}</div></div>
+      <div class="stat" title="${esc(soldTip)}" style="cursor:help"><div class="k">Sold in ${cyNow}</div><div class="v">${soldThisYear}</div></div>
       <div class="stat"><div class="k">Inventory potential</div><div class="v">${money(inv)}</div></div>
     </div>
     <div class="bar">
@@ -750,7 +1126,7 @@ function tableView(list){
       </td></tr>`;
   }).join("");
   return `<div class="tablewrap"><table>
-    <thead><tr><th></th><th>Inv. #</th><th>Title</th><th>Size</th><th>Location</th><th class="num">Price</th><th>Status</th><th>Added</th><th></th></tr></thead>
+    <thead><tr><th></th><th>Inv. #</th><th>Title</th><th>Size</th><th>Location</th><th class="num">Price</th><th>Status</th><th>Created</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table></div>`;
 }
 function card(p){
@@ -759,7 +1135,7 @@ function card(p){
     <div class="thumb" data-view="${p.id}">${imgsOf(p).length ? `<img src="${imgsOf(p)[0]}" alt="${esc(p.title)}">` : "No image"}${imgsOf(p).length > 1 ? `<span class="count">${imgsOf(p).length} photos</span>` : ""}</div>
     <div class="body">
       <h3>${esc(p.title)}</h3>
-      ${(p.inv || addedYear(p)) ? `<div class="meta">${p.inv ? "Inv. #" + esc(p.inv) : ""}${p.inv && addedYear(p) ? " · " : ""}${addedYear(p) ? "Added " + addedYear(p) : ""}</div>` : ""}
+      ${(p.inv || addedYear(p)) ? `<div class="meta">${p.inv ? "Inv. #" + esc(p.inv) : ""}${p.inv && addedYear(p) ? " · " : ""}${addedYear(p) ? "Created " + addedYear(p) : ""}</div>` : ""}
       <div class="meta">${esc(sizeText(p))}${p.location ? (sizeText(p)?" · ":"")+"📍 "+esc(p.location) : ""}</div>
       ${p.description ? `<div class="meta" style="margin-top:6px">${esc(p.description.length>110 ? p.description.slice(0,110)+"…" : p.description)}</div>` : ""}
       <div class="price">${sold ? `Sold ${money(p.soldPrice)} <span class="meta">on ${esc(p.soldDate)}</span>` : (p.price ? money(p.price) : "No price set")}
@@ -817,7 +1193,7 @@ function renderSales(){
   $("#csv").onclick = () => downloadCSV(year, src);
   $("#xlsx").onclick = () => downloadXLSX(year, src);
   $("#plbtn").onclick = () => { tab = "pl"; render(); window.scrollTo(0, 0); };
-  bindArchiveBar();
+  bindArchiveBar(); bindDisclaimer();
   if ($("#fExp")) $("#fExp").onsubmit = async e => {
     e.preventDefault();
     await put("expenses", {date:$("#eDate").value, desc:$("#eDesc").value.trim(), cat:$("#eCat").value, amount:+$("#eAmt").value});
@@ -855,7 +1231,49 @@ function paidSummary(y, rows){
   const amt = rows.reduce((a, r, i) => a + (paidDate(y, i) ? r.t.total : 0), 0);
   return `${n} of 4 paid<br><small>${money(amt)}</small>`;
 }
+function calQuarters(y, src){
+  const q = [0,1,2,3].map(() => ({gross:0, fees:0, exp:0}));
+  src.paintings.forEach(p => { if (p.status === "sold" && p.soldDate && yearOf(p.soldDate) === y) { const k = Math.floor(monthOf(p.soldDate) / 3); q[k].gross += +p.soldPrice || 0; q[k].fees += +p.fees || 0; } });
+  src.expenses.forEach(e => { if (e.date && yearOf(e.date) === y) q[Math.floor(monthOf(e.date) / 3)].exp += +e.amount || 0; });
+  return q;
+}
+function renderTaxesOther(){
+  const year = curYear(), src = curSrc(), ro = !!src.archive, d = yearData(year, src);
+  const pct = Math.max(0, +settings.setAsidePct || 0), names = ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec"];
+  const rows = calQuarters(year, src).map((x, i) => { const net = x.gross - x.fees - x.exp; return {name: "Q" + (i+1) + " (" + names[i] + ")", ...x, net, aside: Math.max(0, net) * pct / 100}; });
+  const total = rows.reduce((a, r) => a + r.aside, 0);
+  $("#main").innerHTML = `
+    ${archiveBar(src)}
+    ${disclaimerBox()}
+    <h2 style="margin-top:0">Tax set-aside</h2>
+    <div class="settings">
+      <div><label>Percent of profit to set aside for taxes (%)</label><input id="tPct" type="number" min="0" max="100" step="0.5" value="${pct}"${ro ? " disabled" : ""}></div>
+    </div>
+    <p class="note">Pick a percentage with your accountant or tax authority's guidance, then set that share of each quarter's profit (sales − fees − expenses) aside. Quarters with a loss count as zero. You can change the percentage any time under this page or in Admin → Region &amp; Tax.</p>
+    <div class="stats">
+      <div class="stat"><div class="k">${year} net profit</div><div class="v">${money(d.net)}</div></div>
+      <div class="stat"><div class="k">Set-aside rate</div><div class="v">${pct}%</div></div>
+      <div class="stat"><div class="k">Suggested set-aside for ${year}</div><div class="v">${money(total)}</div></div>
+    </div>
+    <h2>Quarterly breakdown</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Quarter</th><th class="num">Sales</th><th class="num">Fees</th><th class="num">Expenses</th><th class="num">Net</th><th class="num">Suggested set-aside</th><th class="paidh">Set aside / paid</th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr class="${paidDate(year,i) ? "ispaid" : ""}"><td>${r.name}</td><td class="num">${money(r.gross)}</td><td class="num">${money(r.fees)}</td><td class="num">${money(r.exp)}</td><td class="num">${money(r.net)}</td><td class="num">${money(r.aside)}</td><td class="paidc">${paidCell(year, i)}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td>Year total</td><td class="num">${money(d.gross)}</td><td class="num">${money(d.fees)}</td><td class="num">${money(d.expenses)}</td><td class="num">${money(d.net)}</td><td class="num">${money(total)}</td><td class="paidc paidsum">${paidSummary(year, rows.map(r => ({t: {total: r.aside}})))}</td></tr></tfoot>
+    </table></div>
+    <p class="note">Tick the box when you've set the money aside or paid it, and the date fills in. Payment dates differ by country, so this page doesn't show any due dates. Keep track of yours separately.</p>`;
+  bindArchiveBar(); bindDisclaimer();
+  const setPaid = async (i, val) => {
+    settings.taxPaid = Object.assign({}, settings.taxPaid);
+    if (val) settings.taxPaid[paidKey(year, i)] = val; else delete settings.taxPaid[paidKey(year, i)];
+    await saveSettings(); renderTaxes();
+  };
+  document.querySelectorAll("[data-paid]").forEach(c => c.onchange = () => setPaid(+c.dataset.paid, c.checked ? todayISO() : ""));
+  document.querySelectorAll("[data-paiddate]").forEach(c => c.onchange = () => setPaid(+c.dataset.paiddate, c.value));
+  if ($("#tPct")) $("#tPct").onchange = async e => { settings.setAsidePct = Math.min(100, Math.max(0, +e.target.value || 0)); await saveSettings(); render(); };
+}
 function renderTaxes(){
+  if (isOther()) return renderTaxesOther();
   const year = curYear(), src = curSrc(), ro = !!src.archive, set = src.settings;   // ro: viewing an archive
   const d = yearData(year, src);
   const annual = taxOn(d.net, set);
@@ -873,6 +1291,7 @@ function renderTaxes(){
     </div></td></tr>`;
   $("#main").innerHTML = `
     ${archiveBar(src)}
+    ${disclaimerBox()}
     <h2 style="margin-top:0">Estimate settings</h2>
     <div class="settings">
       <div><label>Self-employment tax rate (%)</label><input id="tSE" type="number" step="0.1" value="${set.seRate}"${ro ? " disabled" : ""}></div>
@@ -912,7 +1331,7 @@ function renderTaxes(){
   document.querySelectorAll("[data-paiddate]").forEach(c => c.onchange = () => setPaid(+c.dataset.paiddate, c.value));
   const bind = (id,key) => $(id).onchange = async e => { settings[key] = +e.target.value||0; await saveSettings(); renderTaxes(); };
   if (!ro) { bind("#tSE","seRate"); bind("#tFed","fedRate"); bind("#tState","stateRate"); }
-  bindArchiveBar();
+  bindArchiveBar(); bindDisclaimer();
 }
 
 function downloadBackup(){
@@ -984,22 +1403,44 @@ async function downloadXLSX(y, src = liveSrc()){
   d.exp.forEach(e => ex.push([e.date,e.desc,catName(e.cat),+e.amount||0]));
   ex.push(["Total","","",fcell(sumF("D",d.exp.length), d.expenses)]);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ex), `Expenses ${y}`);
+  if (isOther()) {
+    const pct = Math.max(0, +settings.setAsidePct || 0), cq = calQuarters(y, src);
+    const tx2 = [["Quarter","Sales","Fees","Expenses","Net profit","Suggested set-aside"]];
+    cq.forEach((x, i) => { const net = x.gross - x.fees - x.exp; tx2.push(["Q" + (i+1), x.gross, x.fees, x.exp, net, +(Math.max(0, net) * pct / 100).toFixed(2)]); });
+    tx2.push([]); tx2.push(["Set-aside rate (%)", pct]); tx2.push([TAX_DISCLAIMER]);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tx2), `Tax set-aside ${y}`);
+    XLSX.writeFile(wb, `Painting-sales-${y}.xlsx`); return;
+  }
   const tx = [["Quarter","Due","Sales","Fees","Expenses","Net profit","Est. SE tax","Est. income tax","Est. payment","Est. federal (SE + income)","Est. state"]];
   qs.forEach((x,i) => { const net=x.gross-x.fees-x.exp, t=taxOn(net, src.settings);
     tx.push([info[i].name, info[i].due.toISOString().slice(0,10), x.gross, x.fees, x.exp, net, +t.se.toFixed(2), +t.income.toFixed(2), +t.total.toFixed(2), +t.federal.toFixed(2), +t.state.toFixed(2)]); });
   tx.push([]); tx.push(["Rates used (%)", "SE", src.settings.seRate, "Federal", src.settings.fedRate, "State", src.settings.stateRate]);
-  tx.push(["Planning estimate only; not tax advice."]);
+  tx.push([TAX_DISCLAIMER]);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tx), `Tax estimate ${y}`);
   XLSX.writeFile(wb, `Painting-sales-${y}.xlsx`);
 }
 
 /* ---------- dialogs ---------- */
 let editingId = null, editImgs = [];
+let invTouched = false;
+// Inventory number suggestion: the created date as DDMMYY. If that number is already used by another
+// painting (two made on the same day), "-2", "-3"... is added so every number stays unique.
+function invFromDate(iso){
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-"), base = d + m + y.slice(2);
+  const taken = new Set(paintings.filter(x => x.id !== editingId).map(x => String(x.inv || "").trim()));
+  let cand = base, n = 1;
+  while (taken.has(cand)) cand = base + "-" + (++n);
+  return cand;
+}
 function openPainting(p){
   editingId = p ? p.id : null;
   $("#dlgTitle").textContent = p ? "Edit painting" : "Add painting";
   $("#pTitle").value = p?.title || "";
-  $("#pInv").value = p?.inv || ""; $("#pYear").value = (p && addedYear(p)) || new Date().getFullYear(); $("#pW").value = p?.w ?? ""; $("#pH").value = p?.h ?? "";
+  invTouched = !!(p && p.inv);
+  $("#pCreated").value = p ? (p.createdDate || "") : todayISO();
+  $("#pCreatedNote").textContent = (p && !p.createdDate && addedYear(p)) ? "Recorded so far: " + (p.monthCreated ? MONL[p.monthCreated - 1] + " " : "") + addedYear(p) + ". Pick a date to be exact." : "";
+  $("#pInv").value = p ? (p.inv || (p.createdDate ? invFromDate(p.createdDate) : "")) : invFromDate(todayISO()); $("#pW").value = p?.w ?? ""; $("#pH").value = p?.h ?? "";
   $("#pU").value = p?.unit || "in"; $("#pDesc").value = p?.description || "";
   $("#pPrice").value = p?.price ?? ""; fillLocationSelect(p?.location || "");
   $("#pImg").value = "";
@@ -1007,6 +1448,8 @@ function openPainting(p){
   $("#dlgPainting").showModal();
 }
 $("#pCancel").onclick = () => $("#dlgPainting").close();
+$("#pCreated").oninput = () => { if (!invTouched) $("#pInv").value = invFromDate($("#pCreated").value); };
+$("#pInv").oninput = () => { invTouched = $("#pInv").value.trim() !== ""; };
 function renderImgStrip(){
   $("#pImgs").innerHTML = editImgs.map((src,i) => `<div class="imgslot"><img src="${src}" alt=""><div class="slotbar">${i===0 ? "<span>Main</span>" : `<button type="button" data-main="${i}">Make main</button>`}<button type="button" data-rm="${i}">Remove</button></div></div>`).join("");
   $("#pImg").disabled = editImgs.length >= 3;
@@ -1032,7 +1475,9 @@ $("#fPainting").onsubmit = async e => {
   const rec = Object.assign({status:"available"}, old || {}, {
     title: $("#pTitle").value.trim(),
     inv: $("#pInv").value.trim(),
-    yearAdded: Math.round(+$("#pYear").value) || new Date().getFullYear(),
+    createdDate: $("#pCreated").value,
+    yearAdded: $("#pCreated").value ? +$("#pCreated").value.slice(0, 4) : ((old && old.yearAdded) || new Date().getFullYear()),
+    monthCreated: $("#pCreated").value ? +$("#pCreated").value.slice(5, 7) : ((old && old.monthCreated) || null),
     w: $("#pW").value==="" ? null : +$("#pW").value,
     h: $("#pH").value==="" ? null : +$("#pH").value,
     unit: $("#pU").value, description: $("#pDesc").value.trim(),
@@ -1184,12 +1629,12 @@ function renderPL(){
     ${ro ? archiveNotice(src.archive, false) : ""}
     ${(!ro && pl.uncCount) ? `<div class="banner noprint" style="border:1px solid var(--banner-line);border-radius:8px;margin-bottom:14px"><div><strong>${pl.uncCount} expense${pl.uncCount===1?" has":"s have"} no category.</strong> ${pl.uncCount===1?"It is":"They are"} listed as “Uncategorized” below. Choose a category for each on the Sales &amp; Expenses page so they land on the right line.</div></div>` : ""}
     <div class="noprint" style="max-width:420px;margin-bottom:16px"><label style="margin-top:0">Name or business (printed on the report)</label><input id="plName" value="${esc(name)}" placeholder="Optional"${ro ? " disabled" : ""}></div>
-    <article class="pl">
+    <article class="pl${isOther() ? " noref" : ""}">
       <div class="plt">Profit &amp; Loss Statement</div>
       <div class="plwho" id="plWho">${esc(name)}</div>
       <div class="meta">Tax year ${y} · Prepared ${prepared}${ro ? " · From the archive saved " + esc(archiveDate(src.archive.archivedAt)) : ""}</div>
       <table>
-        <thead><tr><th>Description</th><th>Schedule C ref.</th><th class="num">Amount</th></tr></thead>
+        <thead><tr><th>Description</th><th class="ln">Schedule C ref.</th><th class="num">Amount</th></tr></thead>
         <tbody>
           <tr class="sec"><td colspan="3">Income</td></tr>
           <tr><td>Gross receipts from sales of paintings</td><td class="ln">Line 1</td><td class="num">${money(pl.gross)}</td></tr>
@@ -1225,7 +1670,7 @@ function renderPL(){
 
       <div class="plnotes meta">
         Cash basis: a sale counts in the year of its sale date, and an expense in the year of its expense date.<br>
-        Prepared from your own records to help complete your tax return (for example IRS Schedule C, Profit or Loss From Business). Line numbers are for reference only and can change from year to year, so confirm them against the current form or with a tax professional. This is not tax advice.
+        ${isOther() ? "Prepared from your own records to help you complete your tax return. Please check everything with a tax professional or your tax authority. This is not tax advice." : "Prepared from your own records to help complete your tax return (for example IRS Schedule C, Profit or Loss From Business). Line numbers are for reference only and can change from year to year, so confirm them against the current form or with a tax professional. This is not tax advice."}
         ${pl.lines.some(l => l.id === "meals") ? "<br>Meals are generally only partly deductible; your tax preparer will apply the limit." : ""}
       </div>
     </article>`;
@@ -1238,26 +1683,26 @@ function renderPL(){
 
 function buildPLWorkbook(y, src = liveSrc()){
   const pl = plData(y, src), wb = XLSX.utils.book_new();
-  const money$ = '$#,##0.00;($#,##0.00)';
+  const money$ = `"${curSym()}"#,##0.00;("${curSym()}"#,##0.00)`;
   const fmt = (ws, cols) => Object.keys(ws).forEach(a => {
     const m = /^([A-Z]+)\d+$/.exec(a);
     if (m && cols.includes(m[1]) && ws[a].t === "n") ws[a].z = money$;
   });
 
   // Sheet 1: the P&L itself, with live formulas for the totals
-  const rows = [["Profit & Loss Statement"], [src.settings.bizName || "", "Tax year " + y], [], ["INCOME", "Schedule C line", "Amount"]];
+  const rows = [["Profit & Loss Statement"], [src.settings.bizName || "", "Tax year " + y], [], ["INCOME", isOther() ? "" : "Schedule C line", "Amount"]];
   const gRow = rows.length + 1;
-  rows.push(["Gross receipts from sales of paintings", "1", r2(pl.gross)]);
+  rows.push(["Gross receipts from sales of paintings", isOther() ? "" : "1", r2(pl.gross)]);
   const giRow = rows.length + 1;
-  rows.push(["Gross income", "7", fcell(`C${gRow}`, pl.gross)]);
+  rows.push(["Gross income", isOther() ? "" : "7", fcell(`C${gRow}`, pl.gross)]);
   rows.push([]);
-  rows.push(["EXPENSES", "Schedule C line", "Amount"]);
+  rows.push(["EXPENSES", isOther() ? "" : "Schedule C line", "Amount"]);
   const first = rows.length + 1;
-  pl.lines.forEach(l => rows.push([l.name, l.line, r2(l.amount)]));
+  pl.lines.forEach(l => rows.push([l.name, isOther() ? "" : l.line, r2(l.amount)]));
   const last = rows.length, teRow = rows.length + 1;
-  rows.push(["Total expenses", "28", fcell(pl.lines.length ? `SUM(C${first}:C${last})` : "0", pl.totalExp)]);
+  rows.push(["Total expenses", isOther() ? "" : "28", fcell(pl.lines.length ? `SUM(C${first}:C${last})` : "0", pl.totalExp)]);
   rows.push([]);
-  rows.push(["NET PROFIT (LOSS)", "31", fcell(`C${giRow}-C${teRow}`, pl.net)]);
+  rows.push(["NET PROFIT (LOSS)", isOther() ? "" : "31", fcell(`C${giRow}-C${teRow}`, pl.net)]);
   rows.push([]);
   rows.push(["SALES BY LOCATION", "Sold", "Gross sales", "Commission", "Other fees", "Net received"]);
   Object.entries(pl.byLoc).sort((a,b) => b[1].sales - a[1].sales).forEach(([k,r]) =>
@@ -1298,10 +1743,29 @@ async function downloadPL(y, src = liveSrc()){
 }
 
 /* ---------- Admin: alerts, locations, backup ---------- */
+const CURRENCIES = [["USD","US dollar"],["GBP","British pound"],["EUR","Euro"],["CAD","Canadian dollar"],["AUD","Australian dollar"],["NZD","New Zealand dollar"],["CHF","Swiss franc"],["SEK","Swedish krona"],["NOK","Norwegian krone"],["DKK","Danish krone"]];
+function renderRegion(){
+  const other = isOther();
+  $("#main").innerHTML = `
+    <h2 style="margin-top:0">Region &amp; tax</h2>
+    ${disclaimerBox()}
+    <div class="settings">
+      <div><label for="rgRegion">Region</label><select id="rgRegion"><option value="us" ${other ? "" : "selected"}>United States (US federal and state estimates)</option><option value="other" ${other ? "selected" : ""}>Other (set aside a simple percentage)</option></select></div>
+      <div><label for="rgCur">Currency</label><select id="rgCur">${CURRENCIES.map(([c, n]) => `<option value="${c}" ${curCode() === c ? "selected" : ""}>${n} (${c})</option>`).join("")}</select></div>
+      ${other ? `<div><label for="rgPct">Percent of profit to set aside for taxes (%)</label><input id="rgPct" type="number" min="0" max="100" step="0.5" value="${Math.max(0, +settings.setAsidePct || 0)}"></div>` : ""}
+    </div>
+    <p class="note">${other
+      ? "With <strong>Other</strong>, the tax page becomes a simple set-aside tracker: it takes the percentage you choose of each quarter's profit. It doesn't know your country's tax rules, rates or due dates. Ask your accountant or tax authority which percentage to use."
+      : "<strong>United States</strong> uses flat self-employment, federal and state rates on the Quarterly Taxes page, with the IRS quarterly due dates. Choose <strong>Other</strong> if you're outside the US."}</p>`;
+  bindDisclaimer();
+  $("#rgRegion").onchange = async e => { settings.region = e.target.value; await saveSettings(); render(); };
+  $("#rgCur").onchange = async e => { settings.currency = e.target.value; await saveSettings(); render(); };
+  if ($("#rgPct")) $("#rgPct").onchange = async e => { settings.setAsidePct = Math.min(100, Math.max(0, +e.target.value || 0)); await saveSettings(); render(); };
+}
 function renderAdmin(){
-  ({alerts:renderAlerts, locations:renderLocations, backup:renderBackup})[adminTab]();
+  ({alerts:renderAlerts, locations:renderLocations, region:renderRegion, backup:renderBackup})[adminTab]();
   const n = alertList().length;
-  const items = [["alerts", "Alerts" + (n ? ` <span class="navbadge">${n}</span>` : "")], ["locations", "Locations"], ["backup", "Backup &amp; Restore"]];
+  const items = [["alerts", "Alerts" + (n ? ` <span class="navbadge">${n}</span>` : "")], ["locations", "Locations"], ["region", "Region &amp; Tax"], ["backup", "Backup &amp; Restore"]];
   $("#main").insertAdjacentHTML("afterbegin",
     `<div class="subnav">${items.map(([k,l]) => `<button data-sub="${k}" class="${k===adminTab?"on":""}">${l}</button>`).join("")}</div>`);
   document.querySelectorAll(".subnav button").forEach(b => b.onclick = () => { adminTab = b.dataset.sub; render(); });
@@ -1315,6 +1779,7 @@ function addDays(iso, n){
 // Age starts the day the painting was added. If you set "Year added" earlier than the year it was entered
 // (cataloging older work), the age counts from the middle of that earlier year.
 function ageStart(p){
+  if (p.createdDate) return p.createdDate;
   const cy = p.created ? yearOf(p.created) : null;
   if (p.yearAdded && (!cy || p.yearAdded < cy)) return p.yearAdded + "-07-01";
   return p.created || null;
@@ -1328,7 +1793,9 @@ function ageText(d){
   if (d < 730) return d + " days (about " + Math.round(d/30.4) + " months)";
   return d + " days (about " + (d/365).toFixed(1) + " years)";
 }
+const alertsOn = () => settings.alertsOn !== false;
 function alertList(){
+  if (!alertsOn()) return [];
   const today = todayISO();
   return paintings.filter(p => {
     const a = ageDays(p);
@@ -1352,6 +1819,8 @@ function renderAlerts(){
   }).join("");
   $("#main").innerHTML = `
     <h2 style="margin-top:0">Alerts</h2>
+    <label class="switchrow"><input type="checkbox" id="aOn" ${alertsOn() ? "checked" : ""}> <span><strong>Use alerts</strong><br><small>Untick to turn alerts off. The Home reminders (old paintings, tax payments and deadlines) and the number beside Admin will disappear. Your settings below are kept.</small></span></label>
+    ${!alertsOn() ? `<div class="empty">Alerts are turned off.</div>` : `
     <p class="note">Unsold paintings show up here once they've been in your inventory for the number of days below. Use <strong>Edit</strong> to lower the price or move one to another location, or plan a sale. Then <strong>Snooze</strong> it to be reminded again later.</p>
     <div class="settings" style="margin-bottom:18px">
       <div><label>Alert me when an unsold painting is this many days old</label><input id="aDays" type="number" min="1" step="1" value="${settings.alertDays}"></div>
@@ -1361,7 +1830,9 @@ function renderAlerts(){
       <thead><tr><th></th><th>Inv. #</th><th>Title</th><th>Location</th><th class="num">Price</th><th>Time in inventory</th><th></th></tr></thead>
       <tbody>${rows}</tbody></table></div>`
       : `<div class="empty">No alerts right now. Every unsold painting is under ${settings.alertDays} days old${snoozed.length ? " or snoozed" : ""}.</div>`}
-    ${snoozed.length ? `<p class="note">${snoozed.length} painting${snoozed.length===1?" is":"s are"} snoozed. <button class="btn small ghost" id="clearSnooze">Clear all snoozes</button></p>` : ""}`;
+    ${snoozed.length ? `<p class="note">${snoozed.length} painting${snoozed.length===1?" is":"s are"} snoozed. <button class="btn small ghost" id="clearSnooze">Clear all snoozes</button></p>` : ""}`}`;
+  $("#aOn").onchange = async e => { settings.alertsOn = e.target.checked; await saveSettings(); render(); };
+  if (!alertsOn()) return;
   const bindNum = (id, key, dflt) => $(id).onchange = async e => {
     settings[key] = Math.max(1, Math.round(+e.target.value) || dflt); await saveSettings(); render();
   };
