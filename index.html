@@ -59,7 +59,7 @@
   #filestatus{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:var(--muted)}
   #filestatus::before{content:"";flex:none;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--muted)}
   #filestatus.ok{color:var(--ok)} #filestatus.ok::before{background:var(--ok)}
-  #filestatus.warn{color:var(--sold)} #filestatus.warn::before{background:var(--sold)}
+  #filestatus.warn{color:var(--alert-c,var(--sold))} #filestatus.warn::before{background:var(--alert-c,var(--sold))}
   .content{min-width:0}
   #banner:not(:empty){margin-bottom:16px}
   main{padding:4px 0 0}
@@ -101,14 +101,14 @@
   .cal .d[data-date]{cursor:pointer}
   .cal .d[data-date]:hover:not(.today){background:var(--accent-soft)}
   .cal .d.ev::before{content:"";position:absolute;top:3px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--ok)}
-  .cal .d.ev.dl::before{background:var(--sold)}
+  .cal .d.ev.dl::before{background:var(--alert-c,var(--sold))}
   .evlist{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
   .evlist .none{color:var(--muted)}
   .evrow{display:flex;align-items:center;gap:8px;padding:5px 0}
   .evrow .when{flex:none;min-width:64px;color:var(--muted)}
   .evrow .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .evrow .tag{flex:none;font-size:11px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
-  .evrow .tag.dl{background:color-mix(in srgb,var(--sold) 14%,var(--card));color:var(--sold)}
+  .evrow .tag.dl{background:color-mix(in srgb,var(--alert-c,var(--sold)) 14%,var(--card));color:var(--alert-c,var(--sold))}
   .evrow button.ib{flex:none;padding:2px 6px;background:none;border:0;color:var(--accent);cursor:pointer;font-size:13px}
   .stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
   .stats-head h2{margin:0}
@@ -135,7 +135,7 @@
   .olverdict{padding:10px 14px;border-radius:8px;margin-bottom:6px;border:1px solid var(--line)}
   .olverdict.ok{background:color-mix(in srgb,var(--ok) 13%,var(--card))}
   .olverdict.tight{background:color-mix(in srgb,var(--gold) 20%,var(--card))}
-  .olverdict.low{background:color-mix(in srgb,var(--sold) 14%,var(--card))}
+  .olverdict.low{background:color-mix(in srgb,var(--alert-c,var(--sold)) 14%,var(--card))}
   @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stgrid{grid-template-columns:1fr}}
   .switchrow{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
   .switchrow input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
@@ -143,8 +143,17 @@
   .disclaimer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border-left:4px solid var(--gold);border-radius:6px;background:var(--banner-bg);color:var(--banner-ink);font-size:13.5px;line-height:1.45}
   .pl.noref .ln{display:none}
   .atag{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--gold) 24%,var(--card));color:var(--ink)}
-  .atag.dl{background:color-mix(in srgb,var(--sold) 16%,var(--card));color:var(--sold)}
-  .arow .meta.over{color:var(--sold);font-weight:600}
+  .atag.dl{background:color-mix(in srgb,var(--alert-c,var(--sold)) 16%,var(--card));color:var(--alert-c,var(--sold))}
+  .arow .meta.over{color:var(--alert-c,var(--sold));font-weight:600}
+  .stylegrid{display:grid;gap:14px;max-width:620px}
+  .strow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .strow input[type=color]{width:56px;height:40px;padding:2px;border-radius:8px;cursor:pointer}
+  .strow .nm{font-weight:600}.strow small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+  .strow .warnc{color:var(--alert-c,var(--sold));font-size:12.5px;margin-top:3px}
+  .presets{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+  .preset{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--card);border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:13px}
+  .preset:hover{border-color:var(--accent)}
+  .preset i{display:inline-block;width:14px;height:14px;border-radius:50%}
   .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}
   .cal-legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;vertical-align:-1px}
   .srow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -191,7 +200,12 @@
   .meta{color:var(--muted);font-size:13px}
   .price{font-weight:600;margin-top:6px}
   .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid currentColor}
-  .badge.available{color:var(--ok)} .badge.sold{color:var(--sold)}
+  .badge.available{color:var(--ok)} .badge.sold{color:var(--sold)} .badge.nfs{color:var(--muted)}
+  .pricehead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .pricehead label{margin-bottom:0}
+  .nfslabel{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;font-weight:400}
+  .nfslabel input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+  .nfsnote{padding:9px 0;font-size:13px;color:var(--muted)}
   .actions{display:flex;gap:6px;padding:0 14px 12px;flex-wrap:wrap}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
   th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
@@ -271,7 +285,7 @@
     .pl tr{break-inside:avoid}
     @page{margin:16mm}
   }
-  .navbadge{background:var(--pop);color:#fff;border-radius:20px;padding:1px 7px;font-size:12px;margin-left:4px}
+  .navbadge{background:var(--alert-badge,var(--pop));color:var(--alert-badge-ink,#fff);border-radius:20px;padding:1px 7px;font-size:12px;margin-left:4px}
 
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto}
   .seg button{background:var(--card);border:0;padding:7px 14px;cursor:pointer;color:var(--muted)}
@@ -339,7 +353,7 @@
     </div>
     <label>Description</label><textarea id="pDesc" placeholder="Subject, surface (canvas, panel), year painted, framing…"></textarea>
     <div class="row">
-      <div><label>Asking price</label><input id="pPrice" type="number" step="0.01" min="0"></div>
+      <div><div class="pricehead"><label for="pPrice">Asking price</label><label class="nfslabel"><input type="checkbox" id="pNFS"> Not for sale</label></div><input id="pPrice" type="number" step="0.01" min="0"><div class="nfsnote" id="pNFSnote" hidden>Kept in your collection, so no price is needed.</div></div>
       <div><label>Location</label><select id="pLoc"></select></div>
     </div>
     <label>Images (up to 3; the first is the main image)</label>
@@ -499,7 +513,7 @@ const clear = n => rawClear(n).then(r => { touched(); return r; });
 /* ---------- state ---------- */
 let paintings = [], expenses = [], archives = [];
 let viewArchive = null, archiveCheckYear = null;
-const defaultSettings = () => ({ seRate:15.3, fedRate:22, stateRate:5, alertDays:180, snoozeDays:90, bizName:"", taxNoticeYear:0, region:"us", currency:"USD", setAsidePct:25, alertsOn:true, taxPaid:{}, events:[], lastBackup:"", backupSince:"", backupSnooze:"", locations:[{name:"Studio", commission:0, contact:"", email:"", phone:""}] });
+const defaultSettings = () => ({ seRate:15.3, fedRate:22, stateRate:5, alertDays:180, snoozeDays:90, bizName:"", style:{}, taxNoticeYear:0, region:"us", currency:"USD", setAsidePct:25, alertsOn:true, taxPaid:{}, events:[], lastBackup:"", backupSince:"", backupSnooze:"", locations:[{name:"Studio", commission:0, contact:"", email:"", phone:""}] });
 let settings = defaultSettings();
 let tab = "home";
 let adminTab = "alerts";
@@ -639,6 +653,7 @@ function allYears(){
 
 /* ---------- rendering ---------- */
 function render(){
+  applyStyle();
   if (archiveCheckYear !== null && archiveCheckYear !== new Date().getFullYear())
     syncArchives().then(m => { if (m.length) toast("Archived " + m.join(", ") + "."); render(); });
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab===tab || (tab==="pl" && b.dataset.tab==="sales")));
@@ -654,6 +669,9 @@ function render(){
 }
 
 function sizeText(p){ return p.w && p.h ? `${p.h} × ${p.w} ${p.unit||"in"}` : ""; }  // height × width
+// "For sale" = not sold and not marked Not for sale (gifted or kept by the artist).
+const forSale = p => p.status !== "sold" && !p.notForSale;
+const isNFS = p => p.status !== "sold" && !!p.notForSale;
 const imgsOf = p => (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
 function addedYear(p){ return p.yearAdded || (p.created ? yearOf(p.created) : ""); }
 
@@ -749,7 +767,7 @@ function renderHome(){
   const sold = paintings.filter(p => p.status === "sold" && p.soldDate);
   const soldNow = sold.filter(p => yearOf(p.soldDate) === cy);
   const gross = soldNow.reduce((a, p) => a + (+p.soldPrice || 0), 0);
-  const avail = paintings.filter(p => p.status !== "sold");
+  const avail = paintings.filter(forSale);
   const recent = sold.slice().sort((a,b) => b.soldDate.localeCompare(a.soldDate) || b.id - a.id).slice(0, 4);
   const mStart = isoOf(homeMonth.y, homeMonth.m, 1), mEnd = isoOf(homeMonth.y, homeMonth.m, 31);
   const monthEvents = evSorted().filter(e => e.date <= mEnd && (e.end || e.date) >= mStart);
@@ -833,7 +851,7 @@ function renderHome(){
 }
 
 function openSellPicker(){
-  const avail = paintings.filter(p => p.status !== "sold").sort((a,b) => a.title.localeCompare(b.title));
+  const avail = paintings.filter(forSale).sort((a,b) => a.title.localeCompare(b.title));
   if (!avail.length) return toast("There are no available paintings to mark sold yet.");
   if (avail.length === 1) return openSold(avail[0]);
   $("#pickSel").innerHTML = avail.map(p => `<option value="${p.id}">${esc(p.title)}${p.inv ? " · #" + esc(p.inv) : ""}</option>`).join("");
@@ -963,7 +981,7 @@ function renderStats(){
   const chart3b = withMonth.length ? barChart({labels: MON, series: [{name: "Paintings created", color: SC(1), values: cm12}], ints: true, fmt: cfmt, W: 430, H: 260}) : noData("Add a <b>Month created</b> to your paintings (in the painting form) and this chart fills in.");
 
   // ---- 4. inventory outlook
-  const avail = paintings.filter(p => p.status !== "sold").length;
+  const avail = paintings.filter(forSale).length;
   const firstSold = sold.length ? sold.map(p => p.soldDate).sort()[0] : null;
   const recent = sold.filter(p => p.soldDate >= addDays(today, -365)).length;
   const spanMonths = firstSold ? Math.min(12, Math.max(1, (new Date(today) - new Date(firstSold)) / 86400000 / 30.44)) : 1;
@@ -1062,7 +1080,7 @@ function renderPaintings(){
   let list = paintings.slice();
   const q = filter.q.trim().toLowerCase();
   if (q) list = list.filter(p => [p.title,p.inv,p.description,p.location,addedYear(p)].join(" ").toLowerCase().includes(q));
-  if (filter.status!=="all") list = list.filter(p => p.status===filter.status);
+  if (filter.status==="available") list = list.filter(forSale); else if (filter.status==="nfs") list = list.filter(isNFS); else if (filter.status!=="all") list = list.filter(p => p.status===filter.status);
   if (filter.loc!=="all") list = list.filter(p => (p.location||"") === (filter.loc==="__none" ? "" : filter.loc));
   const sorters = {
     newest:(a,b)=>b.id-a.id, oldest:(a,b)=>a.id-b.id,
@@ -1070,7 +1088,7 @@ function renderPaintings(){
     inv:(a,b)=>String(a.inv||"￿").localeCompare(String(b.inv||"￿"), undefined, {numeric:true})
   };
   list.sort(sorters[filter.sort]);
-  const avail = paintings.filter(p=>p.status!=="sold");
+  const avail = paintings.filter(forSale), nfsCount = paintings.filter(isNFS).length;
   const cyNow = new Date().getFullYear(), allSold = paintings.filter(p => p.status === "sold");
   const soldIn = y => allSold.filter(p => p.soldDate && yearOf(p.soldDate) === y).length;
   const soldThisYear = soldIn(cyNow);
@@ -1081,12 +1099,13 @@ function renderPaintings(){
       <div class="stat"><div class="k">Paintings</div><div class="v">${paintings.length}</div></div>
       <div class="stat"><div class="k">Available</div><div class="v">${avail.length}</div></div>
       <div class="stat" title="${esc(soldTip)}" style="cursor:help"><div class="k">Sold in ${cyNow}</div><div class="v">${soldThisYear}</div></div>
+      ${nfsCount ? `<div class="stat"><div class="k">Not for sale</div><div class="v">${nfsCount}</div></div>` : ""}
       <div class="stat"><div class="k">Inventory potential</div><div class="v">${money(inv)}</div></div>
     </div>
     <div class="bar">
       <button class="btn" id="add">+ Add painting</button>
       <input type="search" id="q" placeholder="Search title, inventory #, description, location, year" value="${esc(filter.q)}">
-      <select id="fs"><option value="all">All</option><option value="available">Available</option><option value="sold">Sold</option></select>
+      <select id="fs"><option value="all">All</option><option value="available">Available</option><option value="sold">Sold</option><option value="nfs">Not for sale</option></select>
       <select id="fl"><option value="all">All locations</option>${locOptions()}<option value="__none">No location</option></select>
       <select id="so"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option><option value="price">Price high–low</option><option value="inv">Inventory #</option></select>
       <div class="seg"><button data-mode="tiles" class="${viewMode==='tiles'?'on':''}">Tiles</button><button data-mode="table" class="${viewMode==='table'?'on':''}">Table</button></div>
@@ -1116,12 +1135,12 @@ function tableView(list){
       <td><strong>${esc(p.title)}</strong>${desc ? `<div class="meta">${esc(desc)}</div>` : ""}</td>
       <td>${esc(sizeText(p))}</td>
       <td>${esc(p.location||"")}</td>
-      <td class="num">${sold ? money(p.soldPrice) : (p.price ? money(p.price) : "")}</td>
-      <td><span class="badge ${sold?"sold":"available"}">${sold?"Sold":"Available"}</span>${sold ? `<div class="meta">${esc(p.soldDate||"")}${p.soldThrough ? " · " + esc(p.soldThrough) : ""}</div>` : ""}</td>
+      <td class="num">${sold ? money(p.soldPrice) : p.notForSale ? "" : (p.price ? money(p.price) : "")}</td>
+      <td><span class="badge ${sold?"sold":p.notForSale?"nfs":"available"}">${sold?"Sold":p.notForSale?"Not for sale":"Available"}</span>${sold ? `<div class="meta">${esc(p.soldDate||"")}${p.soldThrough ? " · " + esc(p.soldThrough) : ""}</div>` : ""}</td>
       <td>${esc(addedYear(p))}</td>
       <td class="acts">
         <button class="btn small ghost" data-edit="${p.id}">Edit</button>
-        ${sold ? `<button class="btn small ghost" data-unsell="${p.id}">Undo sale</button>` : `<button class="btn small" data-sell="${p.id}">Mark sold</button>`}
+        ${sold ? `<button class="btn small ghost" data-unsell="${p.id}">Undo sale</button>` : p.notForSale ? "" : `<button class="btn small" data-sell="${p.id}">Mark sold</button>`}
         <button class="btn small danger" data-del="${p.id}">Delete</button>
       </td></tr>`;
   }).join("");
@@ -1138,13 +1157,13 @@ function card(p){
       ${(p.inv || addedYear(p)) ? `<div class="meta">${p.inv ? "Inv. #" + esc(p.inv) : ""}${p.inv && addedYear(p) ? " · " : ""}${addedYear(p) ? "Created " + addedYear(p) : ""}</div>` : ""}
       <div class="meta">${esc(sizeText(p))}${p.location ? (sizeText(p)?" · ":"")+"📍 "+esc(p.location) : ""}</div>
       ${p.description ? `<div class="meta" style="margin-top:6px">${esc(p.description.length>110 ? p.description.slice(0,110)+"…" : p.description)}</div>` : ""}
-      <div class="price">${sold ? `Sold ${money(p.soldPrice)} <span class="meta">on ${esc(p.soldDate)}</span>` : (p.price ? money(p.price) : "No price set")}
-        <span class="badge ${sold?"sold":"available"}" style="float:right">${sold?"Sold":"Available"}</span></div>
+      <div class="price">${sold ? `Sold ${money(p.soldPrice)} <span class="meta">on ${esc(p.soldDate)}</span>` : (p.notForSale ? `<span class="meta">In my collection</span>` : p.price ? money(p.price) : "No price set")}
+        <span class="badge ${sold?"sold":p.notForSale?"nfs":"available"}" style="float:right">${sold?"Sold":p.notForSale?"Not for sale":"Available"}</span></div>
     </div>
     <div class="actions">
       <button class="btn small ghost" data-edit="${p.id}">Edit</button>
       ${sold ? `<button class="btn small ghost" data-unsell="${p.id}">Undo sale</button>`
-             : `<button class="btn small" data-sell="${p.id}">Mark sold</button>`}
+             : p.notForSale ? "" : `<button class="btn small" data-sell="${p.id}">Mark sold</button>`}
       <button class="btn small danger" data-del="${p.id}">Delete</button>
     </div></div>`;
 }
@@ -1433,6 +1452,11 @@ function invFromDate(iso){
   while (taken.has(cand)) cand = base + "-" + (++n);
   return cand;
 }
+function syncNFS(){
+  const on = $("#pNFS").checked;
+  $("#pPrice").hidden = on; $("#pNFSnote").hidden = !on;
+}
+$("#pNFS").onchange = syncNFS;
 function openPainting(p){
   editingId = p ? p.id : null;
   $("#dlgTitle").textContent = p ? "Edit painting" : "Add painting";
@@ -1443,6 +1467,7 @@ function openPainting(p){
   $("#pInv").value = p ? (p.inv || (p.createdDate ? invFromDate(p.createdDate) : "")) : invFromDate(todayISO()); $("#pW").value = p?.w ?? ""; $("#pH").value = p?.h ?? "";
   $("#pU").value = p?.unit || "in"; $("#pDesc").value = p?.description || "";
   $("#pPrice").value = p?.price ?? ""; fillLocationSelect(p?.location || "");
+  $("#pNFS").checked = !!(p && p.notForSale && p.status !== "sold"); $("#pNFS").disabled = !!(p && p.status === "sold"); syncNFS();
   $("#pImg").value = "";
   editImgs = p ? imgsOf(p).slice() : []; renderImgStrip();
   $("#dlgPainting").showModal();
@@ -1481,7 +1506,8 @@ $("#fPainting").onsubmit = async e => {
     w: $("#pW").value==="" ? null : +$("#pW").value,
     h: $("#pH").value==="" ? null : +$("#pH").value,
     unit: $("#pU").value, description: $("#pDesc").value.trim(),
-    price: $("#pPrice").value==="" ? null : +$("#pPrice").value,
+    notForSale: $("#pNFS").checked && !(old && old.status === "sold"),
+    price: ($("#pNFS").checked || $("#pPrice").value==="") ? null : +$("#pPrice").value,
     location: $("#pLoc").value === "__new" ? "" : $("#pLoc").value
   });
   rec.images = editImgs.slice(0, 3); delete rec.image;
@@ -1743,6 +1769,75 @@ async function downloadPL(y, src = liveSrc()){
 }
 
 /* ---------- Admin: alerts, locations, backup ---------- */
+/* ---------- Style: user-chosen colors ---------- */
+const hexRGB = h => { h = String(h || "").replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const rgbHex = a => "#" + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+const mixHex = (a, b, t) => { const x = hexRGB(a), y = hexRGB(b); return rgbHex(x.map((v, i) => v * (1 - t) + y[i] * t)); };
+const lumOf = h => { const [r, g, b] = hexRGB(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrastOf = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const readableOn = c => contrastOf(c, "#ffffff") >= contrastOf(c, "#1b1b1b") ? "#ffffff" : "#1b1b1b";
+const isDarkMode = () => { try { return matchMedia("(prefers-color-scheme: dark)").matches; } catch { return false; } };
+const STYLE_DEF = {light: {bar:"#3d5e95", accent:"#3d5e95", ink:"#27283a", alert:"#dba52e"}, dark: {bar:"#2b3350", accent:"#e3a92c", ink:"#f0ece6", alert:"#dba52e"}};
+function textSafe(c, bg, min){ let x = c, k = 0; const dir = lumOf(bg) > .5 ? "#000000" : "#ffffff"; while (contrastOf(x, bg) < min && k++ < 12) x = mixHex(x, dir, .12); return x; }
+function applyStyle(){
+  const root = document.documentElement.style, st = settings.style || {}, dark = isDarkMode(), card = dark ? "#272a3b" : "#fcfbf8";
+  ["--bar","--on-bar","--accent","--accent2","--on-accent","--s1","--ink","--muted","--banner-bg","--banner-ink","--banner-line","--alert-c","--alert-badge","--alert-badge-ink"].forEach(v => root.removeProperty(v));
+  if (st.bar) { root.setProperty("--bar", st.bar); root.setProperty("--on-bar", readableOn(st.bar)); }
+  if (st.accent) {
+    root.setProperty("--accent", st.accent); root.setProperty("--accent2", mixHex(st.accent, dark ? "#ffffff" : "#000000", .18));
+    root.setProperty("--on-accent", readableOn(st.accent)); root.setProperty("--s1", st.accent);
+  }
+  if (st.ink && !dark) { root.setProperty("--ink", st.ink); root.setProperty("--muted", mixHex(st.ink, card, .35)); }
+  if (st.alert) {
+    const c = st.alert;
+    root.setProperty("--banner-bg", dark ? mixHex(c, "#1c1f2d", .7) : mixHex(c, "#ffffff", .72));
+    root.setProperty("--banner-ink", dark ? mixHex(c, "#ffffff", .8) : mixHex(c, "#000000", .66));
+    root.setProperty("--banner-line", dark ? mixHex(c, "#1c1f2d", .45) : mixHex(c, "#ffffff", .4));
+    root.setProperty("--alert-c", textSafe(c, card, 4.5)); root.setProperty("--alert-badge", c); root.setProperty("--alert-badge-ink", readableOn(c));
+  }
+}
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyStyle); } catch {}
+const STYLE_PRESETS = [["Studio blue (default)", null, null], ["Forest", "#2f5d4a", "#2f7d5b"], ["Plum", "#5a3a6b", "#7a4a8c"], ["Terracotta", "#8a3f26", "#b5532e"], ["Slate", "#34404f", "#4a6078"]];
+function renderStyle(){
+  const st = settings.style || {}, dark = isDarkMode(), def = STYLE_DEF[dark ? "dark" : "light"];
+  const rows = [
+    ["bar", "Header bar", "The bar across the top of every page."],
+    ["accent", "Buttons and highlights", "Buttons, links, active menu item and chart color."],
+    ["ink", "Text", dark ? "Text color applies in light mode. Dark mode keeps its own light text so it stays readable." : "The main text color (headings keep their orange)."],
+    ["alert", "Alerts", "Alert banners, reminders, deadline tags and the red number beside Admin."]
+  ];
+  $("#main").innerHTML = `
+    <h2 style="margin-top:0">Style</h2>
+    <p class="note">Choose colors for the app. Changes show right away and are saved with your data. Text on the header and buttons switches between white and black automatically so it stays readable.</p>
+    <b>Quick looks</b>
+    <div class="presets">${STYLE_PRESETS.map(([n, b, a], i) => `<button type="button" class="preset" data-preset="${i}"><i style="background:${b || STYLE_DEF.light.bar}"></i><i style="background:${a || STYLE_DEF.light.accent}"></i>${n}</button>`).join("")}</div>
+    <div class="stylegrid">${rows.map(([k, n, d]) => `<div class="strow"><input type="color" id="st_${k}" value="${st[k] || def[k]}"${k === "ink" && dark ? " disabled" : ""}>
+        <div><div class="nm">${n}${st[k] ? "" : ` <small style="display:inline">(default)</small>`}</div><small>${d}</small><div class="warnc" id="stw_${k}"></div></div>
+        <button type="button" class="btn small ghost" data-streset="${k}"${st[k] ? "" : " hidden"}>Reset</button></div>`).join("")}
+    </div>
+    <p style="margin-top:16px"><button type="button" class="btn ghost" id="stAll"${Object.keys(st).some(k => st[k]) ? "" : " hidden"}>Reset all to default</button></p>`;
+  const hint = k => {
+    const el = $("#stw_" + k); if (!el) return; const v = (settings.style || {})[k] || def[k], card = dark ? "#272a3b" : "#fcfbf8";
+    el.textContent = (k === "ink" && !dark && contrastOf(v, card) < 4.5) ? "Low contrast: this text may be hard to read on the white cards."
+      : (k === "accent" && contrastOf(v, card) < 3) ? "Very light: links and numbers in this color may be hard to read. A darker shade is easier on the eyes." : "";
+  };
+  rows.forEach(([k]) => {
+    hint(k);
+    const inp = $("#st_" + k);
+    inp.oninput = () => { settings.style = Object.assign({}, settings.style, {[k]: inp.value}); applyStyle(); hint(k); };
+    inp.onchange = async () => { await saveSettings(); renderStyle(); };
+  });
+  document.querySelectorAll("[data-streset]").forEach(b => b.onclick = async () => {
+    const x = Object.assign({}, settings.style); delete x[b.dataset.streset]; settings.style = x; await saveSettings(); applyStyle(); renderStyle();
+  });
+  document.querySelectorAll("[data-preset]").forEach(b => b.onclick = async () => {
+    const [, bar, acc] = STYLE_PRESETS[+b.dataset.preset], x = Object.assign({}, settings.style);
+    if (bar) { x.bar = bar; x.accent = acc; } else { delete x.bar; delete x.accent; }
+    settings.style = x; await saveSettings(); applyStyle(); renderStyle();
+  });
+  if ($("#stAll")) $("#stAll").onclick = async () => { settings.style = {}; await saveSettings(); applyStyle(); renderStyle(); };
+}
+
 const CURRENCIES = [["USD","US dollar"],["GBP","British pound"],["EUR","Euro"],["CAD","Canadian dollar"],["AUD","Australian dollar"],["NZD","New Zealand dollar"],["CHF","Swiss franc"],["SEK","Swedish krona"],["NOK","Norwegian krone"],["DKK","Danish krone"]];
 function renderRegion(){
   const other = isOther();
@@ -1763,9 +1858,9 @@ function renderRegion(){
   if ($("#rgPct")) $("#rgPct").onchange = async e => { settings.setAsidePct = Math.min(100, Math.max(0, +e.target.value || 0)); await saveSettings(); render(); };
 }
 function renderAdmin(){
-  ({alerts:renderAlerts, locations:renderLocations, region:renderRegion, backup:renderBackup})[adminTab]();
+  ({alerts:renderAlerts, locations:renderLocations, region:renderRegion, style:renderStyle, backup:renderBackup})[adminTab]();
   const n = alertList().length;
-  const items = [["alerts", "Alerts" + (n ? ` <span class="navbadge">${n}</span>` : "")], ["locations", "Locations"], ["region", "Region &amp; Tax"], ["backup", "Backup &amp; Restore"]];
+  const items = [["alerts", "Alerts" + (n ? ` <span class="navbadge">${n}</span>` : "")], ["locations", "Locations"], ["region", "Region &amp; Tax"], ["style", "Style"], ["backup", "Backup &amp; Restore"]];
   $("#main").insertAdjacentHTML("afterbegin",
     `<div class="subnav">${items.map(([k,l]) => `<button data-sub="${k}" class="${k===adminTab?"on":""}">${l}</button>`).join("")}</div>`);
   document.querySelectorAll(".subnav button").forEach(b => b.onclick = () => { adminTab = b.dataset.sub; render(); });
@@ -1799,12 +1894,12 @@ function alertList(){
   const today = todayISO();
   return paintings.filter(p => {
     const a = ageDays(p);
-    return p.status !== "sold" && a !== null && a >= settings.alertDays && !(p.snoozedUntil && p.snoozedUntil > today);
+    return forSale(p) && a !== null && a >= settings.alertDays && !(p.snoozedUntil && p.snoozedUntil > today);
   }).sort((a,b) => ageDays(b) - ageDays(a));
 }
 function renderAlerts(){
   const list = alertList(), today = todayISO();
-  const snoozed = paintings.filter(p => p.status !== "sold" && p.snoozedUntil && p.snoozedUntil > today);
+  const snoozed = paintings.filter(p => forSale(p) && p.snoozedUntil && p.snoozedUntil > today);
   const rows = list.map(p => {
     const im = imgsOf(p);
     return `<tr>
@@ -1911,13 +2006,13 @@ async function normalizeLocations(){
 }
 
 function renderLocations(){
-  const counts = {}; paintings.forEach(p => { if (p.location) counts[p.location] = (counts[p.location]||0)+1; });
+  const counts = {}; paintings.forEach(p => { if (p.location && forSale(p)) counts[p.location] = (counts[p.location]||0)+1; });
   $("#main").innerHTML = `
     <h2 style="margin-top:0">Locations</h2>
     <p class="note">Your studio, galleries, and shows. These fill the Location drop-down when you add a painting and the “Sold through” drop-down when you mark one sold. The commission % is the share the location keeps, and it's applied automatically to the sale.</p>
     <div class="bar"><button class="btn" id="addLoc">+ Add location</button></div>
     <div class="tablewrap"><table>
-      <thead><tr><th>Location</th><th class="num">Commission</th><th>Contact</th><th>Email</th><th>Phone</th><th class="num">Paintings</th><th></th></tr></thead>
+      <thead><tr><th>Location</th><th class="num">Commission</th><th>Contact</th><th>Email</th><th>Phone</th><th class="num">Available paintings</th><th></th></tr></thead>
       <tbody>${settings.locations.length ? settings.locations.map((l,i) => `<tr><td>${esc(l.name)}</td><td class="num">${esc(l.commission)}%</td>
         <td>${esc(l.contact||"")}</td><td>${l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : ""}</td><td>${esc(l.phone||"")}</td>
         <td class="num">${counts[l.name]||0}</td>

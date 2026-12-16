@@ -123,6 +123,7 @@ Your list of artwork.
 
 - **Add a painting:** Click **Add painting**. You can enter the title, the **date created** (pick it from a calendar), inventory number, height, width (and inches or centimeters), description, price, location and up to **3 photos**. Only the title is really needed. The rest is optional.
 - **Sold count:** The **Sold in (year)** box counts paintings sold this calendar year. Hover over it to see last year's count and the all-time total.
+- **Not for sale:** Tick **Not for sale** next to the price for paintings you've gifted or are keeping. The price box disappears and the painting is listed as **Not for sale**. This makes the program a catalog of all your work, not just what's for sale. These paintings don't count as Available, don't add to Inventory potential, never trigger age alerts, and don't appear in the Mark sold list. Use the **Not for sale** filter to see them. If you change your mind, edit the painting, untick the box and enter a price.
 - **Inventory numbers:** When you pick the date created, the inventory number fills in automatically from that date as **DDMMYY** (for example, March 7, 2025 becomes `070325`). If two paintings share a date, the second becomes `070325-2`, and so on. You can type over the number with your own system at any time, and the app won't change it after that.
 - **Search and filters:** Type in the search box to find a painting by title, inventory number, description, location or the year it was created. Use the menus to show only available or sold work, to pick a location, or to change the sort order.
 - **Tiles or Table:** Switch between a picture grid and a simple list.
@@ -167,7 +168,7 @@ Charts that show how your sales and work have gone over the years, so you can pl
 
 ### Admin
 
-Settings and housekeeping. It has four parts:
+Settings and housekeeping. It has five parts:
 
 - **Alerts:** Tick or untick **Use alerts** at the top to turn alerts on or off. When they're off, the reminders on Home and the red number beside Admin disappear, and your settings are kept. When on, choose how many days an unsold painting can sit before it appears on your Home page (the default is 180). Choose how long **Snooze** hides it. Here you can also see snoozed paintings and clear all snoozes. The idea is to remind you when it may be time to lower a price, run a sale or try a new location. A small red number beside **Admin** in the menu shows how many alerts are waiting.
 - **Locations:** The places you sell or store work. **Studio** (0% commission) is already there. To add a gallery, click **+ Add location**, give it a name and a **commission percentage** (required). Contact name, email and phone are optional. You can edit or remove locations later.
@@ -175,6 +176,7 @@ Settings and housekeeping. It has four parts:
   - **United States** is the default, with US federal, state and self-employment estimates and IRS quarterly dates.
   - **Other** is for anywhere else. Pick your currency (pounds, euros and others), and type the **percent of profit to set aside for taxes** that your accountant or tax authority suggests. The Quarterly Taxes page then turns into **Tax Set-Aside**: it shows each quarter's profit and the suggested amount to put aside, with a tick box and date for when you've done it. It doesn't show due dates or know any country's tax rules, and the Profit & Loss report leaves out the US tax-form line numbers.
   - A reminder that these are rough estimates is shown on this page too.
+- **Style:** Choose your own colors for the **header bar**, **buttons and highlights**, **text** and **alerts**. Click a colored square to pick a color, and you'll see the change straight away. Or try a **Quick look** (Forest, Plum, Terracotta, Slate). Text on the header and buttons switches between white and black by itself so it stays readable. Custom text color applies in light mode (dark mode keeps its own light text). Each color has a **Reset** button, and **Reset all to default** puts everything back. Your colors are saved with your data file.
 - **Backup & Restore:** Shows which data file you're using, lets you create a new one or open an existing one, and has the backup and restore buttons (see below).
 
 ---
