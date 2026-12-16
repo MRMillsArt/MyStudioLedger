@@ -8,6 +8,14 @@ A free, simple program for artists to keep track of their paintings, sales, expe
 
 ---
 
+## Important: this is not a professional tax tool
+
+My Studio Ledger is a **record-keeping and planning aid**. The tax numbers it shows (the Quarterly Taxes page, the tax set-aside page and the Profit & Loss report) are **rough estimates only**. They use simple flat percentages and don't know your personal situation, deductions, credits, or the tax rules in your country or state, which change from year to year.
+
+**Please don't rely on these figures alone.** Before you file a return or make a tax payment, **check your numbers and what you actually owe and when with a qualified tax professional** (an accountant or tax preparer) or your official tax authority. The program's authors aren't responsible for tax decisions made from it.
+
+---
+
 ## Contents
 
 1. [What you need](#1-what-you-need)
@@ -30,15 +38,15 @@ A free, simple program for artists to keep track of their paintings, sales, expe
 
 ### Step 1: Download the file
 
-1. On this GitHub page, click the file named `index.html` in the list of files.
+1. On this GitHub page, click the file named **`mystudioledger.html`** (or `index.html`) in the list of files.
 2. Look for the **download button** (a small arrow pointing down, usually near the top right of the file view) and click it. If you see **"Download raw file"**, choose that.
 3. Your browser saves the file in your **Downloads** folder.
 
 > Tip: if you see a lot of code on the screen instead of a download, don't copy it. Use the download button instead.
 
-### Step 2: Rename the file
+### Step 2: Rename the file (only if needed)
 
-The file is called `index.html`, rename it so it's easy to find:
+If the file is called `index.html`, rename it so it's easy to find:
 
 1. Open your **Downloads** folder.
 2. Right-click the file and choose **Rename** (on a Mac: right-click, then **Rename**).
@@ -101,11 +109,11 @@ The menu is on the left side of the screen. (On a small screen it becomes a row 
 
 Your starting page, a quick look at how things are going.
 
-- **Greeting and "Needs your attention":** Lists paintings that have been unsold for a long time, with **Edit price** and **Snooze** buttons.
+- **Greeting and "Needs your attention":** Lists paintings that have been unsold for a long time (with **Edit price** and **Snooze** buttons), estimated tax payments coming due in the next 30 days that you haven't marked paid (with a **Mark paid** button; US region only), and any **Deadline** events from your calendar due in the next 30 days. Turning off **Use alerts** in Admin hides all of these.
 - **Quick buttons:** **Add a painting**, **Mark a painting sold** and **Add an expense**.
-- **Calendar:** Today is circled. A small orange dot marks a day you made a sale. A gold ring marks a date an estimated tax payment is due. Use the **‹ ›** arrows to change months.
+- **Calendar:** Today is circled. A small orange dot marks a day you made a sale. A gold ring marks a date a tax payment is due. Use the **‹ ›** arrows to change months. Click **+ Event** (or click any day) to add an **art show**, a **deadline** or another event, with an optional end date for shows that last several days. Events are marked with a green dot (shows) or a red dot (deadlines) and are listed under the calendar, where you can click **Edit** to change or delete them.
 - **Recent sales:** Your last few sales. Click **View** to see that year's sales.
-- **Insights:** Paintings sold this year, total sales this year, and paintings still available.
+- **Insights:** Paintings sold this year, total sales this year, paintings still available, and a countdown to your next event.
 
 *Nothing to adjust here. It fills in from the other pages.*
 
@@ -113,8 +121,10 @@ Your starting page, a quick look at how things are going.
 
 Your list of artwork.
 
-- **Add a painting:** Click **Add painting**. You can enter the title, inventory number, height, width (and inches or centimeters), description, price, location, the year added and up to **3 photos**. Only the title is really needed. The rest is optional.
-- **Search and filters:** Type in the search box to find a painting by title, inventory number, description, location or the year it was added. Use the menus to show only available or sold work, to pick a location, or to change the sort order.
+- **Add a painting:** Click **Add painting**. You can enter the title, the **date created** (pick it from a calendar), inventory number, height, width (and inches or centimeters), description, price, location and up to **3 photos**. Only the title is really needed. The rest is optional.
+- **Sold count:** The **Sold in (year)** box counts paintings sold this calendar year. Hover over it to see last year's count and the all-time total.
+- **Inventory numbers:** When you pick the date created, the inventory number fills in automatically from that date as **DDMMYY** (for example, March 7, 2025 becomes `070325`). If two paintings share a date, the second becomes `070325-2`, and so on. You can type over the number with your own system at any time, and the app won't change it after that.
+- **Search and filters:** Type in the search box to find a painting by title, inventory number, description, location or the year it was created. Use the menus to show only available or sold work, to pick a location, or to change the sort order.
 - **Tiles or Table:** Switch between a picture grid and a simple list.
 - **Edit or delete:** Use the buttons on each painting.
 - **Mark sold:** Click **Mark sold** on a painting. A box asks **where it was sold** (for example, your studio or a gallery), the price, the date and the buyer. The commission is filled in automatically based on the location, and you can change it. You can also enter other fees. The sale then moves to your sales records.
@@ -134,20 +144,37 @@ Your yearly money records.
 
 ### Quarterly Taxes
 
-A rough guide to the tax payments the IRS expects during the year.
+A rough guide to the tax payments the IRS expects during the year. *(If you chose the **Other** region in Admin, this page becomes the simpler **Tax Set-Aside** page. See Admin below.)*
 
 - **Estimate settings:** Three boxes for the **self-employment tax rate**, **federal income tax rate** and **state income tax rate**. Change them to match your situation and the estimates update at once.
 - **Quarterly breakdown:** Shows each quarter's sales, fees, expenses, net profit, the due date and the estimated payment.
 - **The ▸ arrow** next to a payment opens a split between federal and state tax.
 - **Paid:** Tick the box when you've made a payment. Today's date fills in, and you can change it to the day you actually paid. The bottom row shows how many payments are done.
-- **Please note:** These are rough estimates, not tax advice. Check the figures with a tax professional or IRS Form 1040-ES.
+- **Please note:** These are rough estimates, not tax advice, and a reminder to that effect is shown at the top of the page. Click **I understand, hide until next year** to hide the reminder; it comes back after January 1. Check the figures with a tax professional or IRS Form 1040-ES.
+
+### Stats
+
+Charts that show how your sales and work have gone over the years, so you can plan ahead. Use **Paintings sold / Sales $** at the top to switch the charts between counts and dollars, and the **Year** menu to focus the month charts on one year. Hover over any bar or dot to see its exact number.
+
+- **Seasonal sales:** One line per year, month by month, plus a dashed average of past years. Months where the lines rise together are your busy season.
+- **Sales by month and location:** Stacked bars showing which location sold the work in each month.
+- **Inventory outlook:** Compares the paintings you have available with how many usually sell in the next three months, and says whether you're comfortable, tight or running low. It also points out the busiest month coming up.
+- **Paintings created:** By year, and by month (both come from the **Date created** on each painting).
+- **Sales and expenses by quarter:** Side by side, using the same tax quarters as the Quarterly Taxes page.
+- **Extras:** Average sale price by year, how long paintings take to sell, sales by size, and sales by price range.
+
+*Tip: to see your history here, enter older paintings and use **Mark sold** with the real date sold. Add older expenses with their real dates. The more years you add, the better the seasonal charts get.*
 
 ### Admin
 
-Settings and housekeeping. It has three parts:
+Settings and housekeeping. It has four parts:
 
-- **Alerts:** Choose how many days an unsold painting can sit before it appears on your Home page (the default is 180). Choose how long **Snooze** hides it. Here you can also see snoozed paintings and clear all snoozes. The idea is to remind you when it may be time to lower a price, run a sale or try a new location. A small red number beside **Admin** in the menu shows how many alerts are waiting.
+- **Alerts:** Tick or untick **Use alerts** at the top to turn alerts on or off. When they're off, the reminders on Home and the red number beside Admin disappear, and your settings are kept. When on, choose how many days an unsold painting can sit before it appears on your Home page (the default is 180). Choose how long **Snooze** hides it. Here you can also see snoozed paintings and clear all snoozes. The idea is to remind you when it may be time to lower a price, run a sale or try a new location. A small red number beside **Admin** in the menu shows how many alerts are waiting.
 - **Locations:** The places you sell or store work. **Studio** (0% commission) is already there. To add a gallery, click **+ Add location**, give it a name and a **commission percentage** (required). Contact name, email and phone are optional. You can edit or remove locations later.
+- **Region & Tax:** Choose your **region** and **currency**.
+  - **United States** is the default, with US federal, state and self-employment estimates and IRS quarterly dates.
+  - **Other** is for anywhere else. Pick your currency (pounds, euros and others), and type the **percent of profit to set aside for taxes** that your accountant or tax authority suggests. The Quarterly Taxes page then turns into **Tax Set-Aside**: it shows each quarter's profit and the suggested amount to put aside, with a tick box and date for when you've done it. It doesn't show due dates or know any country's tax rules, and the Profit & Loss report leaves out the US tax-form line numbers.
+  - A reminder that these are rough estimates is shown on this page too.
 - **Backup & Restore:** Shows which data file you're using, lets you create a new one or open an existing one, and has the backup and restore buttons (see below).
 
 ---
@@ -190,3 +217,5 @@ Yes, if the folder is in a cloud service, but use only one computer at a time an
 ---
 
 *Made for artists. Free to use and share.*
+
+If this program helps you, you can [support it with a tip here](https://www.paypal.com/ncp/payment/JPDWDGR6YEYKS). It's completely optional, and the app works exactly the same either way.
